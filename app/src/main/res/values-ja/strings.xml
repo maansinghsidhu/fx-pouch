@@ -81,7 +81,7 @@
     <string name="insights_category_title">カテゴリ別支出</string>
     <string name="insights_no_expenses">有効な旅行で支出を記録すると、カテゴリおよびFXスプレッドのテレメトリが表示されます。</string>
     <string name="insights_multi_trip_title">マルチトリップFXポートフォリオ</string>
-    <string name="insights_multi_trip_summary">%1$d 回の旅行  •  %2$s 件のエントリ  •  回避したDCC推定額: %3$s</string>
+    <string name="insights_multi_trip_summary">%1$d 回の旅行  •  %2$d 件のエントリ  •  回避したDCC推定額: %3$s</string>
     <string name="export_section_title">台帳エクスポート &amp; バックアップ</string>
     <string name="action_export_csv">CSV台帳をエクスポート (無料)</string>
     <string name="action_export_pdf_pro">ブランド付PDF監査レポートをエクスポート</string>

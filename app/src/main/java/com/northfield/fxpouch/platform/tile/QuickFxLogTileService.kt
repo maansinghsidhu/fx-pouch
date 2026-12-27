@@ -1,5 +1,6 @@
 package com.northfield.fxpouch.platform.tile
 
+import android.annotation.SuppressLint
 import android.app.PendingIntent
 import android.content.Intent
 import android.os.Build
@@ -32,8 +33,14 @@ class QuickFxLogTileService : TileService() {
             )
             startActivityAndCollapse(pendingIntent)
         } else {
-            @Suppress("DEPRECATION")
-            startActivityAndCollapse(intent)
+            launchPreApi34TileIntent(intent)
         }
+    }
+
+    // Pre-API 34 devices lack startActivityAndCollapse(PendingIntent); guarded by SDK_INT >= 34 check above.
+    @SuppressLint("StartActivityAndCollapseDeprecated")
+    @Suppress("DEPRECATION")
+    private fun launchPreApi34TileIntent(intent: Intent) {
+        startActivityAndCollapse(intent)
     }
 }
