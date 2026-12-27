@@ -2,6 +2,7 @@ package com.northfield.fxpouch.data.local
 
 import android.content.Context
 import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.doublePreferencesKey
@@ -9,16 +10,27 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
-import androidx.datastore.preferences.preferencesDataStore
+import androidx.datastore.preferences.preferencesDataStoreFile
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
+import java.util.concurrent.ConcurrentHashMap
 
-private val Context.fxPreferencesDataStore: DataStore<Preferences> by preferencesDataStore(
-    name = "fxpouch_prefs",
-)
+private object DataStoreRegistry {
+    private val stores = ConcurrentHashMap<String, DataStore<Preferences>>()
+
+    fun get(context: Context): DataStore<Preferences> {
+        val appContext = context.applicationContext
+        val key = appContext.filesDir.absolutePath
+        return stores.getOrPut(key) {
+            PreferenceDataStoreFactory.create(
+                produceFile = { appContext.preferencesDataStoreFile("fxpouch_prefs") },
+            )
+        }
+    }
+}
 
 enum class ThemePreference {
     SYSTEM,
@@ -44,7 +56,9 @@ data class AppPreferences(
         get() = playEntitledPro || debugProOverride
 }
 
-class PreferencesStore(private val context: Context) {
+class PreferencesStore(context: Context) {
+
+    private val dataStore: DataStore<Preferences> = DataStoreRegistry.get(context)
 
     private object Keys {
         val ACTIVE_TRIP_ID = stringPreferencesKey("active_trip_id")
@@ -62,7 +76,7 @@ class PreferencesStore(private val context: Context) {
         val WIDGET_REMAINING_DAYS = intPreferencesKey("widget_remaining_days")
     }
 
-    val preferencesFlow: Flow<AppPreferences> = context.fxPreferencesDataStore.data.map { prefs ->
+    val preferencesFlow: Flow<AppPreferences> = dataStore.data.map { prefs ->
         AppPreferences(
             activeTripId = prefs[Keys.ACTIVE_TRIP_ID],
             themePreference = prefs[Keys.THEME_MODE]?.let { raw ->
@@ -86,7 +100,7 @@ class PreferencesStore(private val context: Context) {
     }
 
     suspend fun setActiveTripId(tripId: String?) = withContext(Dispatchers.IO) {
-        context.fxPreferencesDataStore.edit { prefs ->
+        dataStore.edit { prefs ->
             if (tripId.isNullOrBlank()) {
                 prefs.remove(Keys.ACTIVE_TRIP_ID)
             } else {
@@ -96,31 +110,31 @@ class PreferencesStore(private val context: Context) {
     }
 
     suspend fun setThemePreference(theme: ThemePreference) = withContext(Dispatchers.IO) {
-        context.fxPreferencesDataStore.edit { prefs ->
+        dataStore.edit { prefs ->
             prefs[Keys.THEME_MODE] = theme.name
         }
     }
 
     suspend fun setDynamicColor(enabled: Boolean) = withContext(Dispatchers.IO) {
-        context.fxPreferencesDataStore.edit { prefs ->
+        dataStore.edit { prefs ->
             prefs[Keys.DYNAMIC_COLOR] = enabled
         }
     }
 
     suspend fun setDebugProOverride(enabled: Boolean) = withContext(Dispatchers.IO) {
-        context.fxPreferencesDataStore.edit { prefs ->
+        dataStore.edit { prefs ->
             prefs[Keys.DEBUG_PRO_OVERRIDE] = enabled
         }
     }
 
     suspend fun setPlayEntitledPro(entitled: Boolean) = withContext(Dispatchers.IO) {
-        context.fxPreferencesDataStore.edit { prefs ->
+        dataStore.edit { prefs ->
             prefs[Keys.PLAY_ENTITLED_PRO] = entitled
         }
     }
 
     suspend fun setLastSyncEpochMs(epochMs: Long) = withContext(Dispatchers.IO) {
-        context.fxPreferencesDataStore.edit { prefs ->
+        dataStore.edit { prefs ->
             prefs[Keys.LAST_SYNC_MS] = epochMs
         }
     }
@@ -134,7 +148,7 @@ class PreferencesStore(private val context: Context) {
         homeCurrency: String,
         remainingDays: Int,
     ) = withContext(Dispatchers.IO) {
-        context.fxPreferencesDataStore.edit { prefs ->
+        dataStore.edit { prefs ->
             prefs[Keys.WIDGET_TRIP_NAME] = tripName
             prefs[Keys.WIDGET_ALLOWANCE_LOCAL] = allowanceLocal
             prefs[Keys.WIDGET_CURRENCY_CODE] = currencyCode

@@ -1,5 +1,7 @@
 package com.northfield.fxpouch.data.repository
 
+import android.appwidget.AppWidgetManager
+import android.content.ComponentName
 import android.content.Context
 import androidx.glance.appwidget.updateAll
 import com.northfield.fxpouch.data.local.AtmExchangeEntity
@@ -19,10 +21,12 @@ import com.northfield.fxpouch.domain.model.FxBackupPayload
 import com.northfield.fxpouch.domain.model.FxExpense
 import com.northfield.fxpouch.domain.model.Trip
 import com.northfield.fxpouch.platform.widget.FxPouchGlanceWidget
+import com.northfield.fxpouch.platform.widget.FxPouchWidgetReceiver
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import java.time.Clock
 import java.time.LocalDate
 import java.time.ZoneId
@@ -301,7 +305,15 @@ class FxPouchRepository(
             remainingDays = metrics.remainingDays,
         )
         runCatching {
-            FxPouchGlanceWidget().updateAll(context)
+            val manager = AppWidgetManager.getInstance(context)
+            val ids = manager.getAppWidgetIds(
+                ComponentName(context, FxPouchWidgetReceiver::class.java),
+            )
+            if (ids.isNotEmpty()) {
+                withTimeoutOrNull(500L) {
+                    FxPouchGlanceWidget().updateAll(context)
+                }
+            }
         }
     }
 }

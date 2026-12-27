@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import java.util.concurrent.ConcurrentHashMap
 
 @Database(
     entities = [
@@ -19,18 +20,18 @@ abstract class FxPouchDatabase : RoomDatabase() {
     abstract fun fxDao(): FxDao
 
     companion object {
-        @Volatile
-        private var instance: FxPouchDatabase? = null
+        private val instances = ConcurrentHashMap<String, FxPouchDatabase>()
 
         fun getInstance(context: Context): FxPouchDatabase {
-            return instance ?: synchronized(this) {
-                instance ?: Room.databaseBuilder(
-                    context.applicationContext,
+            val appContext = context.applicationContext
+            val key = appContext.filesDir.absolutePath
+            return instances.getOrPut(key) {
+                Room.databaseBuilder(
+                    appContext,
                     FxPouchDatabase::class.java,
                     "fxpouch.db",
                 ).fallbackToDestructiveMigration(dropAllTables = true)
                     .build()
-                    .also { instance = it }
             }
         }
     }
