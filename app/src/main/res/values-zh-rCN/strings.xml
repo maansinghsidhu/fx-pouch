@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FXPouch</string>
+    <string name="tile_quick_fx_log">快速外汇记账</string>
+    <string name="widget_name">FXPouch 每日旅行预算</string>
+    <string name="widget_description">显示今日当地货币旅行预算与汇率</string>
+    <string name="widget_empty_trip">暂无进行中的旅行</string>
+    <string name="widget_tap_to_start">点击创建旅行</string>
+    <string name="widget_daily_allowance_label">今日当地预算额度</string>
+    <string name="shortcut_quick_log_short">快速记账</string>
+    <string name="shortcut_quick_log_long">记录外汇旅行支出</string>
+    <string name="shortcut_dcc_short">DCC 检查</string>
+    <string name="shortcut_dcc_long">检查隐藏的刷卡汇率溢价</string>
+
+    <string name="tab_envelopes">信封钱包</string>
+    <string name="tab_dcc_rates">DCC 与汇率</string>
+    <string name="tab_insights">洞察与分析</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="cd_open_pro_vault">打开 FXPouch Pro</string>
+    <string name="cd_open_settings">打开设置与同步</string>
+    <string name="cd_quick_log_dial">切换快速记账转盘</string>
+    <string name="cd_cycle_envelope">下一个货币信封</string>
+    <string name="cd_edit_rate">编辑信封汇率</string>
+    <string name="cd_delete_expense">删除支出记录</string>
+
+    <string name="dial_log_expense">记录支出</string>
+    <string name="dial_atm_exchange">ATM 取现 / 现金兑换</string>
+    <string name="dial_scan_receipt">扫描收据 (AI)</string>
+
+    <string name="empty_badge_offline" formatted="false">100% 离线可用</string>
+    <string name="empty_hero_title">您的多币种旅行钱包</string>
+    <string name="empty_hero_subtitle">分离管理现金口袋与卡片信封，摊销 ATM 手续费，无强制登录即可识别隐藏的 DCC 动态货币转换陷阱。</string>
+    <string name="action_create_first_trip">创建首个旅行与信封</string>
+    <string name="action_new_trip">新建旅行</string>
+
+    <string name="metric_remaining_home">本国货币剩余</string>
+    <string name="metric_daily_allowance">今日预算</string>
+    <string name="metric_burn_rate">日均消耗</string>
+    <string name="metric_runway_days">可用天数</string>
+    <string name="metric_runway_days_value">剩余 %1$s 天</string>
+
+    <string name="deck_section_title">货币信封组合</string>
+    <string name="action_add_envelope">添加口袋</string>
+    <string name="empty_envelopes_title">此旅行暂无货币信封。</string>
+    <string name="kind_cash_stamp">现金口袋</string>
+    <string name="kind_card_stamp">卡片信封</string>
+    <string name="kind_cash_label">现金口袋</string>
+    <string name="kind_card_label">卡片信封</string>
+    <string name="envelope_home_equiv_format">%1$s  •  %2$s</string>
+    <string name="badge_effective_amortized_rate">已应用自定义 / ATM 摊销汇率</string>
+    <string name="action_log_expense_from_envelope">从信封记录支出</string>
+
+    <string name="slider_title">触觉双币预览</string>
+    <string name="action_use_split_amount">应用于快速记账</string>
+
+    <string name="ledger_section_title">旅行外汇账本</string>
+    <string name="empty_ledger_message">暂无支出记录。点击快速转盘或信封记录您的第一笔消费。</string>
+    <string name="ledger_amortized_fee_note">包含 %1$s 已摊销的 ATM 费用与点差</string>
+
+    <string name="dcc_screen_title">DCC 与 ATM 点差转盘</string>
+    <string name="action_dcc_sample_trap">机场陷阱</string>
+    <string name="dcc_dial_markup_caption">对比中间市场汇率</string>
+    <string name="dcc_verdict_pay_local">以 %1$s 支付 (当地货币)</string>
+    <string name="dcc_verdict_fair">公允汇率 — 放心支付</string>
+    <string name="dcc_loss_savings_format">以 %2$s 支付，避免 %1$s 的隐藏 DCC 溢价</string>
+    <string name="dcc_fair_detail_format">真实市场价值: %1$s</string>
+    <string name="dcc_true_mid_label">真实中间市场价</string>
+    <string name="dcc_bank_fee_total_label">含卡片外汇费</string>
+    <string name="dcc_inputs_title">POS机 / ATM 报价对比</string>
+    <string name="label_dcc_local_bill">当地账单 (%1$s)</string>
+    <string name="label_dcc_mid_rate">中间市场汇率</string>
+    <string name="label_dcc_offered_home">报价金额 (%1$s)</string>
+    <string name="label_dcc_card_fee_pct" formatted="false">刷卡外汇费 %</string>
+    <string name="rates_envelope_card_title">信封汇率: %1$s</string>
+    <string name="rates_envelope_detail">中间: %1$s\n实际: %2$s</string>
+    <string name="action_override_booth_rate">柜台汇率覆盖</string>
+    <string name="action_atm_fee_calc">ATM 手续费计算</string>
+
+    <string name="insights_title">洞察与审计导出</string>
+    <string name="insights_category_title">按类别统计支出</string>
+    <string name="insights_no_expenses">在当前旅行中记录支出以查看类别与外汇点差统计。</string>
+    <string name="insights_multi_trip_title">多旅行外汇资产组合</string>
+    <string name="insights_multi_trip_summary">%1$d 个旅行  •  %2$d 条记录  •  预估避免 DCC 损失: %3$s</string>
+    <string name="export_section_title">账本导出与备份</string>
+    <string name="action_export_csv">导出 CSV 账本 (免费)</string>
+    <string name="action_export_pdf_pro">导出品牌化 PDF 审计报告</string>
+    <string name="action_export_pdf_locked">PDF 报销报告 (Pro)</string>
+    <string name="action_export_json">JSON 备份</string>
+    <string name="action_import_json">恢复 JSON</string>
+
+    <string name="sheet_create_trip_title">新建多币种旅行</string>
+    <string name="label_trip_name">旅行名称</string>
+    <string name="label_home_currency">本国货币</string>
+    <string name="label_local_currency">首要当地货币</string>
+    <string name="label_envelope_kind">初始信封类型</string>
+    <string name="label_initial_local_budget">初始预算 (%1$s)</string>
+    <string name="label_trip_days">天数</string>
+    <string name="action_save_trip">创建旅行</string>
+
+    <string name="sheet_create_envelope_title">添加货币信封</string>
+    <string name="label_envelope_name">信封标签</string>
+    <string name="action_save_envelope">保存信封</string>
+
+    <string name="sheet_quick_expense_title">快速外汇支出</string>
+    <string name="label_expense_amount_local">金额 (%1$s)</string>
+    <string name="expense_home_preview">折合本国: %1$s (@ %2$s)</string>
+    <string name="label_expense_merchant">商户或说明</string>
+    <string name="label_expense_note">可选备注</string>
+    <string name="action_save_expense">记录支出</string>
+
+    <string name="sheet_atm_title">ATM 取现与费用摊销</string>
+    <string name="label_atm_target_cash">目标现金口袋</string>
+    <string name="label_atm_withdrawn">取现金额 (%1$s)</string>
+    <string name="label_atm_bank_rate">银行汇率</string>
+    <string name="label_atm_flat_fee">固定手续费 (%1$s)</string>
+    <string name="label_atm_pct_fee" formatted="false">外汇溢价 %</string>
+    <string name="atm_amortized_preview">实际汇率: %1$s (总计 %2$s)</string>
+    <string name="action_apply_atm_swap">应用 ATM 取现</string>
+
+    <string name="sheet_rate_override_title">外汇汇率与柜台覆盖 (%1$s)</string>
+    <string name="label_mid_market_pair">中间市场 (1 %1$s = ? %2$s)</string>
+    <string name="label_custom_booth_override">自定义市面/柜台汇率覆盖 (可选)</string>
+    <string name="action_save_rates">保存汇率</string>
+
+    <string name="scanner_sheet_title">Gemini 收据与凭条扫描仪</string>
+    <string name="scanner_sheet_subtitle">从任何外国收据或 ATM 小票中提取币种、商户、税费/小费和 ATM 手续费。</string>
+    <string name="scanner_pro_gate_body">由 Gemini 2.5 Flash 驱动的 CameraX 多语言收据及 ATM 小票提取功能包含在 FXPouch Pro 中。</string>
+    <string name="action_unlock_pro">解锁 FXPouch Pro</string>
+    <string name="action_enable_camera">启用相机预览</string>
+    <string name="action_capture_receipt">拍摄并扫描收据</string>
+    <string name="label_receipt_slip_text">收据或 ATM 小票文本 (离线 / 测试)</string>
+    <string name="action_extract_with_gemini">提取结构化字段</string>
+    <string name="action_apply_receipt_to_log">用于快速支出日志</string>
+
+    <string name="paywall_title">FXPouch Pro</string>
+    <string name="paywall_subtitle">解锁 Gemini 2.5 Flash 收据 OCR、加密多设备 Firebase 同步、品牌化 PDF 审计报告及多旅行分析功能。</string>
+    <string name="plan_yearly_title">年度通行证 (超值推荐)</string>
+    <string name="plan_yearly_badge" formatted="false">相比月付节省 48%</string>
+    <string name="plan_monthly_title">月度通行证</string>
+    <string name="plan_monthly_sub">按次旅行灵活订阅</string>
+    <string name="plan_lifetime_title">终身通行证</string>
+    <string name="plan_lifetime_sub">一次购买，终身免续费</string>
+    <string name="action_restore_purchases">恢复 Google Play 购买</string>
+    <string name="label_debug_pro_preview">Pro 预览模式 (离线测试)</string>
+    <string name="subtitle_debug_pro_preview">本地预览 Pro OCR、PDF 报告与云同步界面</string>
+
+    <string name="settings_title">设置与云端金库</string>
+    <string name="settings_theme_label">外观</string>
+    <string name="settings_dynamic_color">Material You 动态色彩</string>
+    <string name="settings_cloud_sync_title">多设备云端备份</string>
+    <string name="settings_cloud_sync_optional_desc" formatted="false">100% 可选。核心 FX 信封与 DCC 工具完全离线运行，无需强制登录。</string>
+    <string name="settings_signed_in_as">已登录为 %1$s</string>
+    <string name="action_google_signin">使用 Google 登录</string>
+    <string name="action_sync_now">立即同步账本</string>
+    <string name="action_sign_out">退出登录</string>
+    <string name="action_privacy_policy">隐私政策</string>
+
+    <string name="msg_csv_exported">CSV 账本已导出。</string>
+    <string name="msg_json_exported">JSON 备份已导出。</string>
+    <string name="msg_import_unreadable">无法读取所选备份文件。</string>
+    <string name="msg_import_too_large">备份文件超过 2 MB 安全限制。</string>
+    <string name="msg_pdf_ready">品牌化 PDF 审计报告已就绪。</string>
+</resources>

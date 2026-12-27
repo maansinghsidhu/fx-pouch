@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FXPouch</string>
+    <string name="tile_quick_fx_log">Schnell-FX-Protokoll</string>
+    <string name="widget_name">FXPouch Tagesbudget</string>
+    <string name="widget_description">Zeigt das heutige lokale Reisebudget und den FX-Kurs an</string>
+    <string name="widget_empty_trip">Keine aktive Reise</string>
+    <string name="widget_tap_to_start">Tippen zum Erstellen einer Reise</string>
+    <string name="widget_daily_allowance_label">Heutiges lokales Budget</string>
+    <string name="shortcut_quick_log_short">Schnellprotokoll</string>
+    <string name="shortcut_quick_log_long">Reise-FX-Ausgabe protokollieren</string>
+    <string name="shortcut_dcc_short">DCC-Prüfung</string>
+    <string name="shortcut_dcc_long">Versteckte Kartengebühren prüfen</string>
+
+    <string name="tab_envelopes">Umschläge</string>
+    <string name="tab_dcc_rates">DCC &amp; Kurse</string>
+    <string name="tab_insights">Einblicke</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="cd_open_pro_vault">FXPouch Pro öffnen</string>
+    <string name="cd_open_settings">Einstellungen &amp; Synchronisierung öffnen</string>
+    <string name="cd_quick_log_dial">Schnellprotokoll-Rad umschalten</string>
+    <string name="cd_cycle_envelope">Nächster Währungsumschlag</string>
+    <string name="cd_edit_rate">Umschlag-FX-Kurs bearbeiten</string>
+    <string name="cd_delete_expense">Ausgabeneintrag löschen</string>
+
+    <string name="dial_log_expense">Ausgabe erfassen</string>
+    <string name="dial_atm_exchange">Geldautomat / Bargeldtausch</string>
+    <string name="dial_scan_receipt">Beleg scannen (KI)</string>
+
+    <string name="empty_badge_offline" formatted="false">100% Offline-bereit</string>
+    <string name="empty_hero_title">Ihr Reise-Portfolio in mehreren Währungen</string>
+    <string name="empty_hero_subtitle">Verwalten Sie Bargeldumschläge und Karten, amortisieren Sie ATM-Gebühren und entlarven Sie versteckte DCC-Aufschläge ohne Anmeldezwang.</string>
+    <string name="action_create_first_trip">Erste Reise &amp; Umschlag erstellen</string>
+    <string name="action_new_trip">Neue Reise</string>
+
+    <string name="metric_remaining_home">Restbetrag (Heimat)</string>
+    <string name="metric_daily_allowance">Heutiges Budget</string>
+    <string name="metric_burn_rate">Tägliche Rate</string>
+    <string name="metric_runway_days">Resttage</string>
+    <string name="metric_runway_days_value">%1$s Tage</string>
+
+    <string name="deck_section_title">Währungsumschlag-Stapel</string>
+    <string name="action_add_envelope">Umschlag hinzufügen</string>
+    <string name="empty_envelopes_title">Noch keine Währungsumschläge auf dieser Reise.</string>
+    <string name="kind_cash_stamp">BARGELD-UMSCHLAG</string>
+    <string name="kind_card_stamp">KARTEN-UMSCHLAG</string>
+    <string name="kind_cash_label">Bargeld-Umschlag</string>
+    <string name="kind_card_label">Karten-Umschlag</string>
+    <string name="envelope_home_equiv_format">%1$s  •  %2$s</string>
+    <string name="badge_effective_amortized_rate">Benutzerdefinierter / ATM-amortisierter Kurs aktiv</string>
+    <string name="action_log_expense_from_envelope">Ausgabe aus Umschlag erfassen</string>
+
+    <string name="slider_title">Taktile Split-Währungs-Vorschau</string>
+    <string name="action_use_split_amount">Für Schnellprotokoll übernehmen</string>
+
+    <string name="ledger_section_title">Reise-FX-Kassenbuch</string>
+    <string name="empty_ledger_message">Noch keine Ausgaben erfasst. Tippen Sie auf das Schnellwahl-Rad oder einen Umschlag für Ihre erste Ausgabe.</string>
+    <string name="ledger_amortized_fee_note">Enthält %1$s amortisierte ATM-/Wechselkursgebühr</string>
+
+    <string name="dcc_screen_title">DCC- &amp; ATM-Gebühren-Rad</string>
+    <string name="action_dcc_sample_trap">Flughafen-Falle</string>
+    <string name="dcc_dial_markup_caption">vs. Devisenmittelkurs</string>
+    <string name="dcc_verdict_pay_local">IN %1$s BEZAHLEN (LOKALE WÄHRUNG)</string>
+    <string name="dcc_verdict_fair">FAIRER KURS — SICHER ZU BEZAHLEN</string>
+    <string name="dcc_loss_savings_format">Vermeiden Sie %1$s versteckten DCC-Aufschlag durch Zahlung in %2$s</string>
+    <string name="dcc_fair_detail_format">Echter Devisenmittelwert: %1$s</string>
+    <string name="dcc_true_mid_label">Echter Devisenmittelkurs</string>
+    <string name="dcc_bank_fee_total_label">Mit Karten-FX-Gebühr</string>
+    <string name="dcc_inputs_title">Terminal- / ATM-Angebotsvergleich</string>
+    <string name="label_dcc_local_bill">Lokaler Betrag (%1$s)</string>
+    <string name="label_dcc_mid_rate">Devisenmittelkurs</string>
+    <string name="label_dcc_offered_home">Angeboten (%1$s)</string>
+    <string name="label_dcc_card_fee_pct" formatted="false">Karten-FX-Gebühr %</string>
+    <string name="rates_envelope_card_title">Umschlagkurs: %1$s</string>
+    <string name="rates_envelope_detail">Mittel: %1$s\nEffektiv: %2$s</string>
+    <string name="action_override_booth_rate">Wechselstuben-Override</string>
+    <string name="action_atm_fee_calc">ATM-Gebühren-Rechner</string>
+
+    <string name="insights_title">Einblicke &amp; Audit-Exporte</string>
+    <string name="insights_category_title">Ausgaben nach Kategorie</string>
+    <string name="insights_no_expenses">Erfassen Sie Ausgaben in der aktiven Reise, um Kategorien und FX-Spreads zu sehen.</string>
+    <string name="insights_multi_trip_title">Reiseübergreifendes FX-Portfolio</string>
+    <string name="insights_multi_trip_summary">%1$d Reisen  •  %2$d Einträge  •  Vermiedenes DCC geschätzt: %3$s</string>
+    <string name="export_section_title">Kassenbuch-Exporte &amp; Backups</string>
+    <string name="action_export_csv">CSV-Kassenbuch exportieren (Kostenlos)</string>
+    <string name="action_export_pdf_pro">Geprüften PDF-Audit-Bericht exportieren</string>
+    <string name="action_export_pdf_locked">PDF-Spesenbericht (Pro)</string>
+    <string name="action_export_json">JSON-Backup</string>
+    <string name="action_import_json">JSON wiederherstellen</string>
+
+    <string name="sheet_create_trip_title">Neue Multiwährungsreise</string>
+    <string name="label_trip_name">Reisename</string>
+    <string name="label_home_currency">Heimatwährung</string>
+    <string name="label_local_currency">Primäre Landeswährung</string>
+    <string name="label_envelope_kind">Anfänglicher Umschlagtyp</string>
+    <string name="label_initial_local_budget">Anfangsbudget (%1$s)</string>
+    <string name="label_trip_days">Tage</string>
+    <string name="action_save_trip">Reise erstellen</string>
+
+    <string name="sheet_create_envelope_title">Währungsumschlag hinzufügen</string>
+    <string name="label_envelope_name">Umschlagbezeichnung</string>
+    <string name="action_save_envelope">Umschlag speichern</string>
+
+    <string name="sheet_quick_expense_title">Schnelle FX-Ausgabe</string>
+    <string name="label_expense_amount_local">Betrag (%1$s)</string>
+    <string name="expense_home_preview">Heimatkosten: %1$s (@ %2$s)</string>
+    <string name="label_expense_merchant">Händler oder Beschreibung</string>
+    <string name="label_expense_note">Optionale Notiz</string>
+    <string name="action_save_expense">Ausgabe speichern</string>
+
+    <string name="sheet_atm_title">ATM-Bargeldbezug &amp; Gebührenamortisation</string>
+    <string name="label_atm_target_cash">Ziel-Bargeldumschlag</string>
+    <string name="label_atm_withdrawn">Abgehoben (%1$s)</string>
+    <string name="label_atm_bank_rate">Bankkurs</string>
+    <string name="label_atm_flat_fee">Pauschale Gebühr (%1$s)</string>
+    <string name="label_atm_pct_fee" formatted="false">FX-Aufschlag %</string>
+    <string name="atm_amortized_preview">Effektiver Kurs: %1$s (Gesamt %2$s)</string>
+    <string name="action_apply_atm_swap">ATM-Abhebung anwenden</string>
+
+    <string name="sheet_rate_override_title">FX-Kurs &amp; Schalter-Override (%1$s)</string>
+    <string name="label_mid_market_pair">Devisenmittel (1 %1$s = ? %2$s)</string>
+    <string name="label_custom_booth_override">Benutzerdefinierter Schalter-Override (optional)</string>
+    <string name="action_save_rates">Kurse speichern</string>
+
+    <string name="scanner_sheet_title">Gemini Beleg- &amp; Quittungsscanner</string>
+    <string name="scanner_sheet_subtitle">Extrahieren Sie Währung, Händler, Steuern/Trinkgeld und ATM-Gebühren aus jedem ausländischen Beleg.</string>
+    <string name="scanner_pro_gate_body">Mehrsprachige CameraX-Beleg- und Quittungsextraktion unterstützt durch Gemini 2.5 Flash ist in FXPouch Pro enthalten.</string>
+    <string name="action_unlock_pro">FXPouch Pro freischalten</string>
+    <string name="action_enable_camera">Kameravorschau aktivieren</string>
+    <string name="action_capture_receipt">Beleg erfassen &amp; scannen</string>
+    <string name="label_receipt_slip_text">Beleg- oder Quittungstext (Offline / Test)</string>
+    <string name="action_extract_with_gemini">Strukturierte Felder extrahieren</string>
+    <string name="action_apply_receipt_to_log">Für Schnellprotokoll verwenden</string>
+
+    <string name="paywall_title">FXPouch Pro</string>
+    <string name="paywall_subtitle">Schalten Sie Gemini 2.5 Flash Beleg-OCR, verschlüsselte Multi-Device-Cloud-Sicherung, PDF-Audit-Berichte und Reiseanalysen frei.</string>
+    <string name="plan_yearly_title">Jahrespass (Bester Wert)</string>
+    <string name="plan_yearly_badge" formatted="false">48% sparen vs. Monat</string>
+    <string name="plan_monthly_title">Monatspass</string>
+    <string name="plan_monthly_sub">Flexibler Schutz reiseübergreifend</string>
+    <string name="plan_lifetime_title">Lebenslanger Pass</string>
+    <string name="plan_lifetime_sub">Einmalig freischalten, keine Verlängerung</string>
+    <string name="action_restore_purchases">Play-Käufe wiederherstellen</string>
+    <string name="label_debug_pro_preview">Pro-Vorschau-Modus (Offline-Test)</string>
+    <string name="subtitle_debug_pro_preview">Pro-OCR, PDF-Berichte und Cloud-Sync lokal testen</string>
+
+    <string name="settings_title">Einstellungen &amp; Cloud-Tresor</string>
+    <string name="settings_theme_label">Erscheinungsbild</string>
+    <string name="settings_dynamic_color">Material You Dynamische Farbe</string>
+    <string name="settings_cloud_sync_title">Multi-Device-Cloud-Backup</string>
+    <string name="settings_cloud_sync_optional_desc" formatted="false">100% optional. Umschläge und DCC-Tools bleiben offline-fähig ohne Registrierungszwang.</string>
+    <string name="settings_signed_in_as">Angemeldet als %1$s</string>
+    <string name="action_google_signin">Mit Google anmelden</string>
+    <string name="action_sync_now">Kassenbuch jetzt synchronisieren</string>
+    <string name="action_sign_out">Abmelden</string>
+    <string name="action_privacy_policy">Datenschutzrichtlinie</string>
+
+    <string name="msg_csv_exported">CSV-Kassenbuch exportiert.</string>
+    <string name="msg_json_exported">JSON-Backup exportiert.</string>
+    <string name="msg_import_unreadable">Ausgewählte Backup-Datei konnte nicht gelesen werden.</string>
+    <string name="msg_import_too_large">Backup-Datei überschreitet 2-MB-Sicherheitslimit.</string>
+    <string name="msg_pdf_ready">Geprüfter PDF-Audit-Bericht bereit.</string>
+</resources>

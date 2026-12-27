@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FXPouch</string>
+    <string name="tile_quick_fx_log">빠른 FX 기록</string>
+    <string name="widget_name">FXPouch 일일 예산</string>
+    <string name="widget_description">오늘의 현지 통화 여행 예산 및 환율 표시</string>
+    <string name="widget_empty_trip">활성 여행 없음</string>
+    <string name="widget_tap_to_start">탭하여 여행 만들기</string>
+    <string name="widget_daily_allowance_label">오늘의 현지 예산</string>
+    <string name="shortcut_quick_log_short">빠른 기록</string>
+    <string name="shortcut_quick_log_long">여행 외화 지출 기록</string>
+    <string name="shortcut_dcc_short">DCC 확인</string>
+    <string name="shortcut_dcc_long">숨겨진 카드 환전 수수료 확인</string>
+
+    <string name="tab_envelopes">봉투</string>
+    <string name="tab_dcc_rates">DCC 및 환율</string>
+    <string name="tab_insights">인사이트</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="cd_open_pro_vault">FXPouch Pro 열기</string>
+    <string name="cd_open_settings">설정 및 동기화 열기</string>
+    <string name="cd_quick_log_dial">빠른 기록 다이얼 전환</string>
+    <string name="cd_cycle_envelope">다음 통화 봉투</string>
+    <string name="cd_edit_rate">봉투 환율 편집</string>
+    <string name="cd_delete_expense">지출 항목 삭제</string>
+
+    <string name="dial_log_expense">지출 기록</string>
+    <string name="dial_atm_exchange">ATM / 현금 환전</string>
+    <string name="dial_scan_receipt">영수증 스캔 (AI)</string>
+
+    <string name="empty_badge_offline" formatted="false">100% 오프라인 지원</string>
+    <string name="empty_hero_title">멀티 통화 여행 지갑</string>
+    <string name="empty_hero_subtitle">현금 파우치와 카드 봉투를 분리 관리하고, ATM 수수료를 상쇄하며, 로그인 강제 없이 숨겨된 DCC 수수료를 방지합니다.</string>
+    <string name="action_create_first_trip">첫 여행 및 봉투 만들기</string>
+    <string name="action_new_trip">새 여행</string>
+
+    <string name="metric_remaining_home">본국 통화 잔액</string>
+    <string name="metric_daily_allowance">오늘의 예산</string>
+    <string name="metric_burn_rate">일일 지출</string>
+    <string name="metric_runway_days">잔여 기간</string>
+    <string name="metric_runway_days_value">%1$s일</string>
+
+    <string name="deck_section_title">통화 봉투 덱</string>
+    <string name="action_add_envelope">파우치 추가</string>
+    <string name="empty_envelopes_title">이 여행에 통화 봉투가 없습니다.</string>
+    <string name="kind_cash_stamp">현금 파우치</string>
+    <string name="kind_card_stamp">카드 봉투</string>
+    <string name="kind_cash_label">현금 파우치</string>
+    <string name="kind_card_label">카드 봉투</string>
+    <string name="envelope_home_equiv_format">%1$s  •  %2$s</string>
+    <string name="badge_effective_amortized_rate">맞춤형 / ATM 상쇄 환율 적용 중</string>
+    <string name="action_log_expense_from_envelope">봉투에서 지출 기록</string>
+
+    <string name="slider_title">터치 분할 통화 미리보기</string>
+    <string name="action_use_split_amount">빠른 기록에 적용</string>
+
+    <string name="ledger_section_title">여행 FX 장부</string>
+    <string name="empty_ledger_message">기록된 지출이 없습니다. 빠른 다이얼이나 봉투를 탭하여 첫 지출을 기록하세요.</string>
+    <string name="ledger_amortized_fee_note">%1$s 의 상쇄된 ATM 수수료 및 스프레드 포함</string>
+
+    <string name="dcc_screen_title">DCC 및 ATM 스프레드 다이얼</string>
+    <string name="action_dcc_sample_trap">공항 함정</string>
+    <string name="dcc_dial_markup_caption">기준 환율 대비</string>
+    <string name="dcc_verdict_pay_local">%1$s (으)로 결제 (현지 통화)</string>
+    <string name="dcc_verdict_fair">공정 환율 — 결제 안전</string>
+    <string name="dcc_loss_savings_format">%2$s (으)로 결제하여 숨겨진 DCC 수수료 %1$s 절약</string>
+    <string name="dcc_fair_detail_format">실제 시장 가치: %1$s</string>
+    <string name="dcc_true_mid_label">실제 기준 환율</string>
+    <string name="dcc_bank_fee_total_label">카드 FX 수수료 포함</string>
+    <string name="dcc_inputs_title">단말기 / ATM 제안 비교</string>
+    <string name="label_dcc_local_bill">현지 청구액 (%1$s)</string>
+    <string name="label_dcc_mid_rate">기준 환율</string>
+    <string name="label_dcc_offered_home">제안 금액 (%1$s)</string>
+    <string name="label_dcc_card_fee_pct" formatted="false">카드 FX 수수료 %</string>
+    <string name="rates_envelope_card_title">봉투 환율: %1$s</string>
+    <string name="rates_envelope_detail">기준: %1$s\n실효: %2$s</string>
+    <string name="action_override_booth_rate">환전소 환율 수정</string>
+    <string name="action_atm_fee_calc">ATM 수수료 계산</string>
+
+    <string name="insights_title">인사이트 및 감사 내보내기</string>
+    <string name="insights_category_title">카테고리별 지출</string>
+    <string name="insights_no_expenses">활성 여행에서 지출을 기록하면 카테고리 및 FX 스프레드 통계가 표시됩니다.</string>
+    <string name="insights_multi_trip_title">다중 여행 FX 포트폴리오</string>
+    <string name="insights_multi_trip_summary">%1$d개 여행  •  %2$d개 항목  •  회피한 DCC 추정액: %3$s</string>
+    <string name="export_section_title">장부 내보내기 및 백업</string>
+    <string name="action_export_csv">CSV 장부 내보내기 (무료)</string>
+    <string name="action_export_pdf_pro">브랜드 PDF 감사 보고서 내보내기</string>
+    <string name="action_export_pdf_locked">PDF 경비 청구 보고서 (Pro)</string>
+    <string name="action_export_json">JSON 백업</string>
+    <string name="action_import_json">JSON 복원</string>
+
+    <string name="sheet_create_trip_title">새로운 멀티 통화 여행</string>
+    <string name="label_trip_name">여행 이름</string>
+    <string name="label_home_currency">본국 통화</string>
+    <string name="label_local_currency">주요 현지 통화</string>
+    <string name="label_envelope_kind">초기 봉투 유형</string>
+    <string name="label_initial_local_budget">초기 예산 (%1$s)</string>
+    <string name="label_trip_days">일수</string>
+    <string name="action_save_trip">여행 만들기</string>
+
+    <string name="sheet_create_envelope_title">통화 봉투 추가</string>
+    <string name="label_envelope_name">봉투 이름</string>
+    <string name="action_save_envelope">봉투 저장</string>
+
+    <string name="sheet_quick_expense_title">빠른 FX 지출</string>
+    <string name="label_expense_amount_local">금액 (%1$s)</string>
+    <string name="expense_home_preview">본국 비용: %1$s (@ %2$s)</string>
+    <string name="label_expense_merchant">가맹점 또는 설명</string>
+    <string name="label_expense_note">선택 메모</string>
+    <string name="action_save_expense">지출 기록</string>
+
+    <string name="sheet_atm_title">ATM 인출 및 수수료 상쇄</string>
+    <string name="label_atm_target_cash">대상 현금 파우치</string>
+    <string name="label_atm_withdrawn">인출액 (%1$s)</string>
+    <string name="label_atm_bank_rate">은행 환율</string>
+    <string name="label_atm_flat_fee">고정 수수료 (%1$s)</string>
+    <string name="label_atm_pct_fee" formatted="false">FX 수수료 %</string>
+    <string name="atm_amortized_preview">실효 환율: %1$s (총 %2$s)</string>
+    <string name="action_apply_atm_swap">ATM 인출 적용</string>
+
+    <string name="sheet_rate_override_title">FX 환율 및 환전소 수정 (%1$s)</string>
+    <string name="label_mid_market_pair">기준 환율 (1 %1$s = ? %2$s)</string>
+    <string name="label_custom_booth_override">맞춤형 사설/환전소 환율 수정 (선택)</string>
+    <string name="action_save_rates">환율 저장</string>
+
+    <string name="scanner_sheet_title">Gemini 영수증 및 전표 스캐너</string>
+    <string name="scanner_sheet_subtitle">해외 영수증이나 ATM 전표에서 통화, 가맹점, 세금/팁, ATM 수수료를 추출합니다.</string>
+    <string name="scanner_pro_gate_body">Gemini 2.5 Flash 기반 CameraX 다국어 영수증 및 ATM 전표 추출은 FXPouch Pro에 포함되어 있습니다.</string>
+    <string name="action_unlock_pro">FXPouch Pro 잠금 해제</string>
+    <string name="action_enable_camera">카메라 미리보기 활성화</string>
+    <string name="action_capture_receipt">영수증 촬영 및 스캔</string>
+    <string name="label_receipt_slip_text">영수증 또는 ATM 전표 텍스트 (오프라인 / 테스트)</string>
+    <string name="action_extract_with_gemini">구조화된 필드 추출</string>
+    <string name="action_apply_receipt_to_log">빠른 지출 로그에 사용</string>
+
+    <string name="paywall_title">FXPouch Pro</string>
+    <string name="paywall_subtitle">Gemini 2.5 Flash 영수증 OCR, 암호화된 멀티디바이스 Firebase 동기화, 브랜드 PDF 감사 보고서 및 다중 여행 분석을 잠금 해제하세요.</string>
+    <string name="plan_yearly_title">연간 패스 (최고 가성비)</string>
+    <string name="plan_yearly_badge" formatted="false">월간 대비 48% 절약</string>
+    <string name="plan_monthly_title">월간 패스</string>
+    <string name="plan_monthly_sub">여행별 유연한 구독</string>
+    <string name="plan_lifetime_title">평생 패스포트</string>
+    <string name="plan_lifetime_sub">1회 구매, 갱신 없음</string>
+    <string name="action_restore_purchases">Google Play 구매 복원</string>
+    <string name="label_debug_pro_preview">Pro 미리보기 모드 (오프라인 테스트)</string>
+    <string name="subtitle_debug_pro_preview">로컬에서 Pro OCR, PDF 보고서 및 클라우드 동기화 UI 미리보기</string>
+
+    <string name="settings_title">설정 및 클라우드 볼트</string>
+    <string name="settings_theme_label">외관</string>
+    <string name="settings_dynamic_color">Material You 다이내믹 컬러</string>
+    <string name="settings_cloud_sync_title">멀티디바이스 클라우드 백업</string>
+    <string name="settings_cloud_sync_optional_desc" formatted="false">100% 선택 사항. 핵심 FX 봉투와 DCC 툴은 강제 로그인 없이 오프라인으로 작동합니다.</string>
+    <string name="settings_signed_in_as">%1$s (으)로 로그인됨</string>
+    <string name="action_google_signin">Google로 로그인</string>
+    <string name="action_sync_now">지금 장부 동기화</string>
+    <string name="action_sign_out">로그아웃</string>
+    <string name="action_privacy_policy">개인정보 처리방침</string>
+
+    <string name="msg_csv_exported">CSV 장부가 내보내기되었습니다.</string>
+    <string name="msg_json_exported">JSON 백업이 내보내기되었습니다.</string>
+    <string name="msg_import_unreadable">선택한 백업 파일을 읽을 수 없습니다.</string>
+    <string name="msg_import_too_large">백업 파일이 2MB 보안 한도를 초과합니다.</string>
+    <string name="msg_pdf_ready">브랜드 PDF 감사 보고서가 준비되었습니다.</string>
+</resources>

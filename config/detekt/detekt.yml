@@ -1,0 +1,36 @@
+config:
+  validation: true
+
+complexity:
+  LongMethod:
+    active: true
+    threshold: 160
+  LongParameterList:
+    active: true
+    functionThreshold: 14
+    constructorThreshold: 12
+  TooManyFunctions:
+    active: true
+    thresholdInFiles: 40
+    thresholdInClasses: 45
+    thresholdInInterfaces: 25
+    thresholdInObjects: 25
+  CyclomaticComplexMethod:
+    active: true
+    threshold: 25
+
+naming:
+  FunctionNaming:
+    active: true
+    ignoreAnnotated:
+      - Composable
+
+style:
+  MagicNumber:
+    active: false
+  MaxLineLength:
+    active: true
+    maxLineLength: 120
+    excludeCommentStatements: true
+  WildcardImport:
+    active: false

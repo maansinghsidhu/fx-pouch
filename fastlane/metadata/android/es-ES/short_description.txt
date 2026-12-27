@@ -1,0 +1,1 @@
+Controla sobres de efectivo y tarjetas, amortiza comisiones y evita timos DCC.

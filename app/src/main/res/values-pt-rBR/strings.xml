@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FXPouch</string>
+    <string name="tile_quick_fx_log">Registro Rápido Câmbio</string>
+    <string name="widget_name">Orçamento Diário FXPouch</string>
+    <string name="widget_description">Mostra o orçamento de viagem em moeda local e taxa de câmbio de hoje</string>
+    <string name="widget_empty_trip">Nenhuma Viagem Ativa</string>
+    <string name="widget_tap_to_start">Toque para criar viagem</string>
+    <string name="widget_daily_allowance_label">Orçamento Local de Hoje</string>
+    <string name="shortcut_quick_log_short">Registro Rápido</string>
+    <string name="shortcut_quick_log_long">Registrar despesa de viagem em câmbio</string>
+    <string name="shortcut_dcc_short">Auditoria DCC</string>
+    <string name="shortcut_dcc_long">Verificar taxa oculta de cartão</string>
+
+    <string name="tab_envelopes">Envelopes</string>
+    <string name="tab_dcc_rates">DCC e Taxas</string>
+    <string name="tab_insights">Insights</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="cd_open_pro_vault">Abrir FXPouch Pro</string>
+    <string name="cd_open_settings">Abrir Configurações e Sincronização</string>
+    <string name="cd_quick_log_dial">Alternar Disco de Registro Rápido</string>
+    <string name="cd_cycle_envelope">Próximo envelope de moeda</string>
+    <string name="cd_edit_rate">Editar taxa de câmbio do envelope</string>
+    <string name="cd_delete_expense">Excluir registro de despesa</string>
+
+    <string name="dial_log_expense">Registrar Despesa</string>
+    <string name="dial_atm_exchange">Caixa Eletrônico / Troca de Espécie</string>
+    <string name="dial_scan_receipt">Escanear Recibo (IA)</string>
+
+    <string name="empty_badge_offline" formatted="false">100% Pronto Offline</string>
+    <string name="empty_hero_title">Sua Carteira de Viagem Multimoeda</string>
+    <string name="empty_hero_subtitle">Monitore envelopes de dinheiro físico versus cartões, amortize taxas de caixas eletrônicos e exponha taxas DCC ocultas sem login obrigatório.</string>
+    <string name="action_create_first_trip">Criar Primeira Viagem e Envelope</string>
+    <string name="action_new_trip">Nova Viagem</string>
+
+    <string name="metric_remaining_home">Restante na Origem</string>
+    <string name="metric_daily_allowance">Orçamento de Hoje</string>
+    <string name="metric_burn_rate">Gasto Diário</string>
+    <string name="metric_runway_days">Autonomia</string>
+    <string name="metric_runway_days_value">%1$s dias</string>
+
+    <string name="deck_section_title">Baralho de Envelopes de Moeda</string>
+    <string name="action_add_envelope">Adicionar Envelope</string>
+    <string name="empty_envelopes_title">Ainda não há envelopes de moeda nesta viagem.</string>
+    <string name="kind_cash_stamp">ENVELOPE DE ESPÉCIE</string>
+    <string name="kind_card_stamp">ENVELOPE DE CARTÃO</string>
+    <string name="kind_cash_label">Envelope de Espécie</string>
+    <string name="kind_card_label">Envelope de Cartão</string>
+    <string name="envelope_home_equiv_format">%1$s  •  %2$s</string>
+    <string name="badge_effective_amortized_rate">Taxa Personalizada / Amortizada de Caixa Ativa</string>
+    <string name="action_log_expense_from_envelope">Registrar Despesa do Envelope</string>
+
+    <string name="slider_title">Visualização Tátil de Câmbio Dividido</string>
+    <string name="action_use_split_amount">Aplicar ao Registro Rápido</string>
+
+    <string name="ledger_section_title">Livro-Razão de Viagem em Câmbio</string>
+    <string name="empty_ledger_message">Nenhuma despesa registrada. Toque no disco rápido ou em um envelope para registrar seu primeiro gasto.</string>
+    <string name="ledger_amortized_fee_note">Inclui %1$s de taxa amortizada de caixa ou conversão</string>
+
+    <string name="dcc_screen_title">Seletor DCC e Taxas de Caixa</string>
+    <string name="action_dcc_sample_trap">Armadilha de Aeroporto</string>
+    <string name="dcc_dial_markup_caption">vs Taxa Interbancária</string>
+    <string name="dcc_verdict_pay_local">PAGAR EM %1$s (MOEDA LOCAL)</string>
+    <string name="dcc_verdict_fair">TAXA JUSTA — SEGURO PARA PAGAR</string>
+    <string name="dcc_loss_savings_format">Evite %1$s de taxa oculta DCC pagando em %2$s</string>
+    <string name="dcc_fair_detail_format">Valor interbancário real: %1$s</string>
+    <string name="dcc_true_mid_label">Taxa Interbancária Real</string>
+    <string name="dcc_bank_fee_total_label">Com Taxa FX do Cartão</string>
+    <string name="dcc_inputs_title">Comparação de Oferta em Terminal / Caixa</string>
+    <string name="label_dcc_local_bill">Fatura Local (%1$s)</string>
+    <string name="label_dcc_mid_rate">Taxa Interbancária</string>
+    <string name="label_dcc_offered_home">Oferecido (%1$s)</string>
+    <string name="label_dcc_card_fee_pct" formatted="false">Taxa FX do Cartão %</string>
+    <string name="rates_envelope_card_title">Taxa do Envelope: %1$s</string>
+    <string name="rates_envelope_detail">Médio: %1$s\nEfetivo: %2$s</string>
+    <string name="action_override_booth_rate">Substituição de Casa de Câmbio</string>
+    <string name="action_atm_fee_calc">Cálculo de Taxa de Caixa</string>
+
+    <string name="insights_title">Insights e Relatórios de Auditoria</string>
+    <string name="insights_category_title">Gastos por Categoria</string>
+    <string name="insights_no_expenses">Registre despesas na viagem ativa para ver telemetria de categorias e margens de câmbio.</string>
+    <string name="insights_multi_trip_title">Portfólio de Câmbio Multiviagem</string>
+    <string name="insights_multi_trip_summary">%1$d viagens  •  %2$d registros  •  DCC evitado est.: %3$s</string>
+    <string name="export_section_title">Exportações e Backups</string>
+    <string name="action_export_csv">Exportar Livro CSV (Grátis)</string>
+    <string name="action_export_pdf_pro">Exportar Relatório PDF Auditado</string>
+    <string name="action_export_pdf_locked">Relatório de Reembolso em PDF (Pro)</string>
+    <string name="action_export_json">Backup JSON</string>
+    <string name="action_import_json">Restaurar JSON</string>
+
+    <string name="sheet_create_trip_title">Nova Viagem Multimoeda</string>
+    <string name="label_trip_name">Nome da Viagem</string>
+    <string name="label_home_currency">Moeda de Origem</string>
+    <string name="label_local_currency">Moeda Local Principal</string>
+    <string name="label_envelope_kind">Tipo de Envelope Inicial</string>
+    <string name="label_initial_local_budget">Orçamento Inicial (%1$s)</string>
+    <string name="label_trip_days">Dias</string>
+    <string name="action_save_trip">Criar Viagem</string>
+
+    <string name="sheet_create_envelope_title">Adicionar Envelope de Moeda</string>
+    <string name="label_envelope_name">Nome do Envelope</string>
+    <string name="action_save_envelope">Salvar Envelope</string>
+
+    <string name="sheet_quick_expense_title">Despesa Rápida em Câmbio</string>
+    <string name="label_expense_amount_local">Valor (%1$s)</string>
+    <string name="expense_home_preview">Custo na origem: %1$s (@ %2$s)</string>
+    <string name="label_expense_merchant">Estabelecimento ou Descrição</string>
+    <string name="label_expense_note">Nota Opcional</string>
+    <string name="action_save_expense">Registrar Despesa</string>
+
+    <string name="sheet_atm_title">Saque em Caixa e Amortização de Taxa</string>
+    <string name="label_atm_target_cash">Envelope de Espécie de Destino</string>
+    <string name="label_atm_withdrawn">Sacado (%1$s)</string>
+    <string name="label_atm_bank_rate">Taxa do Banco</string>
+    <string name="label_atm_flat_fee">Taxa Fixa (%1$s)</string>
+    <string name="label_atm_pct_fee" formatted="false">Markup de Câmbio %</string>
+    <string name="atm_amortized_preview">Taxa efetiva: %1$s (Total %2$s)</string>
+    <string name="action_apply_atm_swap">Aplicar Saque do Caixa</string>
+
+    <string name="sheet_rate_override_title">Substituição de Taxa e Câmbio (%1$s)</string>
+    <string name="label_mid_market_pair">Interbancário (1 %1$s = ? %2$s)</string>
+    <string name="label_custom_booth_override">Substituição de Casa de Câmbio (opcional)</string>
+    <string name="action_save_rates">Salvar Taxas</string>
+
+    <string name="scanner_sheet_title">Leitor de Recibos e Comprovantes Gemini</string>
+    <string name="scanner_sheet_subtitle">Extraia moeda, estabelecimento, impostos/gorjeta e taxas de saque de qualquer recibo ou comprovante estrangeiro.</string>
+    <string name="scanner_pro_gate_body">A extração multilíngue CameraX de recibos e comprovantes de caixa com Gemini 2.5 Flash está inclusa no FXPouch Pro.</string>
+    <string name="action_unlock_pro">Desbloquear FXPouch Pro</string>
+    <string name="action_enable_camera">Ativar Câmera</string>
+    <string name="action_capture_receipt">Capturar e Escanear Recibo</string>
+    <string name="label_receipt_slip_text">Texto do Recibo ou Comprovante (Offline / Teste)</string>
+    <string name="action_extract_with_gemini">Extrair Campos Estruturados</string>
+    <string name="action_apply_receipt_to_log">Usar no Registro Rápido</string>
+
+    <string name="paywall_title">FXPouch Pro</string>
+    <string name="paywall_subtitle">Desbloqueie OCR de recibos com Gemini 2.5 Flash, sincronização criptografada no Firebase, relatórios de auditoria em PDF e análise multiviagem.</string>
+    <string name="plan_yearly_title">Passe Anual (Melhor Valor)</string>
+    <string name="plan_yearly_badge" formatted="false">Economize 48% vs mensal</string>
+    <string name="plan_monthly_title">Passe Mensal</string>
+    <string name="plan_monthly_sub">Cobertura flexível viagem a viagem</string>
+    <string name="plan_lifetime_title">Passaporte Vitalício</string>
+    <string name="plan_lifetime_sub">Desbloqueio único, sem renovações</string>
+    <string name="action_restore_purchases">Restaurar Compras do Google Play</string>
+    <string name="label_debug_pro_preview">Modo Pré-visualização Pro (Teste Offline)</string>
+    <string name="subtitle_debug_pro_preview">Pré-visualize OCR Pro, relatórios PDF e sincronização em nuvem localmente</string>
+
+    <string name="settings_title">Configurações e Cofre na Nuvem</string>
+    <string name="settings_theme_label">Aparência</string>
+    <string name="settings_dynamic_color">Cor Dinâmica Material You</string>
+    <string name="settings_cloud_sync_title">Backup em Nuvem Multi-Dispositivo</string>
+    <string name="settings_cloud_sync_optional_desc" formatted="false">100% opcional. Envelopes e ferramentas DCC funcionam offline com login obrigatoriamente zero.</string>
+    <string name="settings_signed_in_as">Conectado como %1$s</string>
+    <string name="action_google_signin">Entrar com Google</string>
+    <string name="action_sync_now">Sincronizar Livro Agora</string>
+    <string name="action_sign_out">Sair</string>
+    <string name="action_privacy_policy">Política de Privacidade</string>
+
+    <string name="msg_csv_exported">Livro-razão CSV exportado.</string>
+    <string name="msg_json_exported">Backup JSON exportado.</string>
+    <string name="msg_import_unreadable">Não foi possível ler o arquivo de backup selecionado.</string>
+    <string name="msg_import_too_large">O arquivo excede o limite de segurança de 2 MB.</string>
+    <string name="msg_pdf_ready">Relatório de auditoria em PDF pronto.</string>
+</resources>

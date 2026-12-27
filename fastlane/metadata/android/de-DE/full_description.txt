@@ -1,0 +1,22 @@
+FXPouch ist die Offline-Reisebudget- und Devisen-App für internationale Reisende, die volle Kontrolle über Bargeldumschläge, Kartenguthaben, Geldautomatengebühren (ATM) und versteckte DCC-Wechselkursaufschläge (Dynamic Currency Conversion) wünschen.
+
+Im Gegensatz zu Trackern, die Ihre erste Reise einschränken oder für CSV-Exporte bezahlen lassen, bietet FXPouch unbegrenzte Offline-Reisen, Währungsumschläge und vollständige CSV-/JSON-Datenportabilität kostenlos – ganz ohne Werbung und ohne Registrierungszwang.
+
+WELTKLASSE KOSTENLOSE FUNKTIONEN
+• Währungsumschlag-Stapel: Trennen Sie physische Bargeldumschläge von Kartenkonten in über 20 Währungen mit sofortiger Heimatwährungs-Umrechnung.
+• Live-DCC-Preisvergleich: Verlangt ein Terminal oder ATM Abrechnung in Heimatwährung? Geben Sie den Betrag ein und erkennen Sie den versteckten Aufschlag sofort.
+• ATM-Gebühren-Amortisation: Erfassen Sie Abhebungen mit Fixgebühren und Prozenten. FXPouch rechnet diese automatisch in den echten effektiven Kurs ein.
+• Wechselstuben-Override: Überschreiben Sie Devisenmittelkurse mit genauen Schalterkursen vor Ort.
+• Zeitzonen-gerechtes Tagesbudget: Berechnen Sie Ihr lokales Tagesbudget und verbleibende Tage in Ihrer Zeitzone vor Ort.
+• Android-Superkräfte: Homescreen-Widget für das Tagesbudget + Schnelleinstellungen-Kachel (Schnellprotokoll) + App-Verknüpfungen.
+• CSV- & JSON-Portabilität: Exportieren Sie tabellenkompatible CSV-Bücher und JSON-Backups jederzeit.
+
+FXPOUCH PRO (OPTIONALES UPGRADE)
+• Gemini 2.5 Flash Mehrsprachiger Beleg-OCR: Scannen Sie ausländische Belege oder ATM-Quittungen per CameraX in strukturierte Felder ein.
+• Verschlüsseltes Cloud-Backup: Optionaler Google-Login und isolierte Cloud Firestore Synchronisation über Geräte hinweg.
+• Geprüfte PDF-Spesenberichte: Erstellen Sie mehrseitige PDF-Audit-Berichte für Geschäftsreisen oder Spesenabrechnungen.
+• Reiseübergreifende FX-Analysen: Verfolgen Sie vermiedene DCC-Aufschläge und Kategoriensummen über alle Reisen hinweg.
+
+DATENSCHUTZ- & OFFLINE-GARANTIE
+• Funktioniert zu 100% offline im Flugzeug und ohne mobiles Roaming.
+• Keine Werbung, keine Tracker, kein erzwungener Anmeldezwang.

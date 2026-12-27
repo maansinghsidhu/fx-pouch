@@ -1,0 +1,22 @@
+FXPouch é o aplicativo offline de orçamento de viagens e livro de câmbio projetado para viajantes internacionais que desejam clareza sobre envelopes de dinheiro físico, cartões, taxas de caixas eletrônicos (ATM) e margens ocultas de Conversão Dinâmica de Moeda (DCC).
+
+Ao contrário de rastreadores que limitam sua primeira viagem ou cobram por exportações CSV, o FXPouch oferece viagens offline ilimitadas, envelopes multimoeda e total portabilidade de dados CSV/JSON gratuitamente, sem anúncios e sem login obrigatório.
+
+RECURSOS GRATUITOS DE CLASSE MUNDIAL
+• Baralho de Envelopes de Moeda: Separe dinheiro físico de cartões em mais de 20 moedas com equivalências instantâneas na moeda de origem.
+• Seletor DCC ao Vivo: Um caixa eletrônico ou terminal cobra na sua moeda? Insira o valor oferecido e veja a taxa oculta instantaneamente para saber quando pagar na moeda local.
+• Amortização de Taxas ATM: Registre saques com taxas fixas e percentuais bancários. O FXPouch incorpora as taxas na taxa efetiva real automaticamente.
+• Substituição de Câmbio de Rua: Substitua estimativas interbancárias por taxas exatas de casas de câmbio locais offline.
+• Autonomia Diária no Fuso Horário: Consulte seu orçamento diário local e dias restantes de autonomia no seu destino.
+• Superpoderes Nativos Android: Widget de tela inicial para orçamento diário + Atalho de Configurações Rápidas (Registro FX) + Atalhos de aplicativo.
+• Portabilidade CSV e JSON: Exporta planilhas CSV seguras e backups JSON quando quiser.
+
+FXPOUCH PRO (ATUALIZAÇÃO OPCIONAL)
+• OCR Multilíngue com Gemini 2.5 Flash: Escaneie recibos em papel ou comprovantes ATM via CameraX extraindo moeda, estabelecimento, impostos/gorjeta e taxas estruturadas.
+• Backup em Nuvem Multi-Dispositivo: Login opcional com Google e sincronização isolada no Cloud Firestore.
+• Relatórios de Auditoria e Reembolso em PDF: Gere relatórios detalhados em PDF para viagens de negócios ou faturamento de clientes.
+• Análise Histórica Multiviagem: Monitore o total de margens DCC evitadas e totais por categoria em cada jornada.
+
+GARANTIA DE PRIVACIDADE E OFFLINE
+• Funciona 100% offline em voos e sem roaming de dados.
+• Zero anúncios, zero rastreadores comportamentais, zero barreiras de cadastro forçado.

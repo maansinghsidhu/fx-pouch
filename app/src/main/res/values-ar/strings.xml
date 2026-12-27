@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FXPouch</string>
+    <string name="tile_quick_fx_log">سجل العملات السريع</string>
+    <string name="widget_name">مبدل FXPouch اليومي</string>
+    <string name="widget_description">يعرض بدل السفر بالعملة المحلية وسعر الصرف اليوم</string>
+    <string name="widget_empty_trip">لا توجد رحلة نشطة</string>
+    <string name="widget_tap_to_start">انقر لإنشاء رحلة</string>
+    <string name="widget_daily_allowance_label">البدل المحلي اليوم</string>
+    <string name="shortcut_quick_log_short">سجل العملات السريع</string>
+    <string name="shortcut_quick_log_long">تسجيل مصروف سفر العملات الأجنبية</string>
+    <string name="shortcut_dcc_short">فحص DCC</string>
+    <string name="shortcut_dcc_long">فحص هوامش تحويل العملات المخفية للبطاقة</string>
+
+    <string name="tab_envelopes">الأظرف</string>
+    <string name="tab_dcc_rates">DCC والأسعار</string>
+    <string name="tab_insights">الرؤى</string>
+
+    <string name="badge_pro">احترافي</string>
+    <string name="cd_open_pro_vault">فتح FXPouch Pro</string>
+    <string name="cd_open_settings">فتح الإعدادات والمزامنة</string>
+    <string name="cd_quick_log_dial">تبديل قرص التسجيل السريع</string>
+    <string name="cd_cycle_envelope">ظرف العملة التالي</string>
+    <string name="cd_edit_rate">تعديل سعر صرف الظرف</string>
+    <string name="cd_delete_expense">حذف إدخال المصروف</string>
+
+    <string name="dial_log_expense">تسجيل مصروف</string>
+    <string name="dial_atm_exchange">صراف آلي / تبادل نقدي</string>
+    <string name="dial_scan_receipt">مسح الإيصال (ذكاء اصطناعي)</string>
+
+    <string name="empty_badge_offline" formatted="false">جاهز بلا إنترنت 100%</string>
+    <string name="empty_hero_title">محفظة السفر متعددة العملات</string>
+    <string name="empty_hero_subtitle">تتبع أكياس النقد الفعلية مقابل أظرف البطاقات، وقم بتوزيع رسوم الصراف الآلي، واكشف هوامش تحويل العملات الديناميكية (DCC) المخفية بدون جدار تسجيل.</string>
+    <string name="action_create_first_trip">إنشاء الرحلة والظرف الأول</string>
+    <string name="action_new_trip">رحلة جديدة</string>
+
+    <string name="metric_remaining_home">المتبقي بالعملة الأساسية</string>
+    <string name="metric_daily_allowance">البدل اليومي</string>
+    <string name="metric_burn_rate">المعدل اليومي</string>
+    <string name="metric_runway_days">المدة المتبقية</string>
+    <string name="metric_runway_days_value">%1$s أيام</string>
+
+    <string name="deck_section_title">حزمة أظرف العملات</string>
+    <string name="action_add_envelope">إضافة كيس</string>
+    <string name="empty_envelopes_title">لا توجد أظرف عملات في هذه الرحلة حتى الآن.</string>
+    <string name="kind_cash_stamp">كيس نقد</string>
+    <string name="kind_card_stamp">ظرف بطاقة</string>
+    <string name="kind_cash_label">كيس نقد</string>
+    <string name="kind_card_label">ظرف بطاقة</string>
+    <string name="envelope_home_equiv_format">%1$s  •  %2$s</string>
+    <string name="badge_effective_amortized_rate">معدل مخصص / موزع للصراف الآلي نشط</string>
+    <string name="action_log_expense_from_envelope">تسجيل مصروف من الظرف</string>
+
+    <string name="slider_title">معاينة تقسيم العملات اللمسية</string>
+    <string name="action_use_split_amount">تطبيق على السجل السريع</string>
+
+    <string name="ledger_section_title">دفتر حسابات رحلات FX</string>
+    <string name="empty_ledger_message">لم يتم تسجيل أي مصروفات بعد. انقر على قرص التسجيل السريع أو الظرف لتسجيل إنفاقك الأول.</string>
+    <string name="ledger_amortized_fee_note">يشمل %1$s هامش صراف آلي / مكتب الصرافة موزع</string>
+
+    <string name="dcc_screen_title">قرص هامش DCC والصراف الآلي</string>
+    <string name="action_dcc_sample_trap">فخ المطار</string>
+    <string name="dcc_dial_markup_caption">مقابل سعر السوق المتوسط</string>
+    <string name="dcc_verdict_pay_local">ادفع بـ %1$s (العملة المحلية)</string>
+    <string name="dcc_verdict_fair">سعر عادل — آمن للدفع</string>
+    <string name="dcc_loss_savings_format">تجنب هامش DCC المخفي بقيمة %1$s عن طريق الدفع بـ %2$s</string>
+    <string name="dcc_fair_detail_format">قيمة السوق المتوسط الحقيقية: %1$s</string>
+    <string name="dcc_true_mid_label">السوق المتوسط الحقيقي</string>
+    <string name="dcc_bank_fee_total_label">مع رسوم بطاقة FX</string>
+    <string name="dcc_inputs_title">مقارنة عروض المحطة / الصراف الآلي</string>
+    <string name="label_dcc_local_bill">الفاتورة المحلية (%1$s)</string>
+    <string name="label_dcc_mid_rate">سعر السوق المتوسط</string>
+    <string name="label_dcc_offered_home">المعروض (%1$s)</string>
+    <string name="label_dcc_card_fee_pct" formatted="false">نسبة رسوم بطاقة FX %</string>
+    <string name="rates_envelope_card_title">سعر الظرف: %1$s</string>
+    <string name="rates_envelope_detail">المتوسط: %1$s\nالفعلي: %2$s</string>
+    <string name="action_override_booth_rate">تجاوز سعر المكتب</string>
+    <string name="action_atm_fee_calc">حاسبة رسوم الصراف الآلي</string>
+
+    <string name="insights_title">الرؤى وصادرات التدقيق</string>
+    <string name="insights_category_title">الإنفاق حسب الفئة</string>
+    <string name="insights_no_expenses">سجل المصروفات في الرحلة النشطة لعرض الفئات ومقاييس هوامش العملات.</string>
+    <string name="insights_multi_trip_title">محفظة رحلات FX المتعددة</string>
+    <string name="insights_multi_trip_summary">%1$d رحلات  •  %2$d إدخالات  •  تقدير DCC المتجنب: %3$s</string>
+    <string name="export_section_title">صادرات دفتر الحسابات والنسخ الاحتياطي</string>
+    <string name="action_export_csv">تصدير دفتر CSV (مجاني)</string>
+    <string name="action_export_pdf_pro">تصدير تقرير تدقيق PDF بشعار العلامة التجارية</string>
+    <string name="action_export_pdf_locked">تقرير استرداد المصروفات PDF (احترافي)</string>
+    <string name="action_export_json">نسخة احتياطية JSON</string>
+    <string name="action_import_json">استعادة JSON</string>
+
+    <string name="sheet_create_trip_title">رحلة جديدة متعددة العملات</string>
+    <string name="label_trip_name">اسم الرحلة</string>
+    <string name="label_home_currency">العملة الأساسية</string>
+    <string name="label_local_currency">العملة المحلية الرئيسية</string>
+    <string name="label_envelope_kind">نوع الظرف الأولي</string>
+    <string name="label_initial_local_budget">الميزانية الأولية (%1$s)</string>
+    <string name="label_trip_days">الأيام</string>
+    <string name="action_save_trip">إنشاء الرحلة</string>
+
+    <string name="sheet_create_envelope_title">إضافة ظرف عملة</string>
+    <string name="label_envelope_name">تسمية الظرف</string>
+    <string name="action_save_envelope">حفظ الظرف</string>
+
+    <string name="sheet_quick_expense_title">مصروف FX سريع</string>
+    <string name="label_expense_amount_local">المبلغ (%1$s)</string>
+    <string name="expense_home_preview">التكلفة الأساسية: %1$s (بسعر %2$s)</string>
+    <string name="label_expense_merchant">التاجر أو الوصف</string>
+    <string name="label_expense_note">ملاحظة اختيارية</string>
+    <string name="action_save_expense">تسجيل المصروف</string>
+
+    <string name="sheet_atm_title">سحب الصراف الآلي وتوزيع الرسوم</string>
+    <string name="label_atm_target_cash">كيس النقد المستهدف</string>
+    <string name="label_atm_withdrawn">المسحب (%1$s)</string>
+    <string name="label_atm_bank_rate">سعر البنك</string>
+    <string name="label_atm_flat_fee">رسوم ثابتة (%1$s)</string>
+    <string name="label_atm_pct_fee" formatted="false">هامش FX %</string>
+    <string name="atm_amortized_preview">السعر الفعلي: %1$s (الإجمالي %2$s)</string>
+    <string name="action_apply_atm_swap">تطبيق سحب الصراف الآلي</string>
+
+    <string name="sheet_rate_override_title">سعر FX وتجاوز المكتب (%1$s)</string>
+    <string name="label_mid_market_pair">سعر السوق المتوسط (1 %1$s = ? %2$s)</string>
+    <string name="label_custom_booth_override">تجاوز سعر الشارع/المكتب المخصص (اختياري)</string>
+    <string name="action_save_rates">حفظ الأسعار</string>
+
+    <string name="scanner_sheet_title">ماسح الإيصالات وقسائم الصراف الآلي بالذكاء الاصطناعي</string>
+    <string name="scanner_sheet_subtitle">استخرج العملة والتاجر والضرائب/البقشيش ورسوم الصراف الآلي من أي إيصال أجنبي أو قسيمة.</string>
+    <string name="scanner_pro_gate_body">استخراج الإيصالات وقسائم الصراف الآلي متعدد اللغات عبر CameraX المدعوم بواسطة Gemini 2.5 Flash متضمن في FXPouch Pro.</string>
+    <string name="action_unlock_pro">فتح FXPouch Pro</string>
+    <string name="action_enable_camera">تمكين معاينة الكاميرا</string>
+    <string name="action_capture_receipt">التقاط ومسح الإيصال</string>
+    <string name="label_receipt_slip_text">نص الإيصال أو قسيمة الصراف الآلي (دون اتصال / اختبار)</string>
+    <string name="action_extract_with_gemini">استخراج الحقول المنظمة</string>
+    <string name="action_apply_receipt_to_log">استخدام في سجل المصروفات السريع</string>
+
+    <string name="paywall_title">FXPouch Pro</string>
+    <string name="paywall_subtitle">افتح ميزة استخراج الإيصالات OCR بواسطة Gemini 2.5 Flash، والمزامنة المشفرة المتعددة الأجهزة مع Firebase، وتقارير التدقيق PDF ذات العلامة التجارية، وتحليلات الرحلات المتعددة.</string>
+    <string name="plan_yearly_title">التذكرة السنوية (أفضل قيمة)</string>
+    <string name="plan_yearly_badge" formatted="false">وفر 48% مقارنة بالشهرية</string>
+    <string name="plan_monthly_title">التذكرة الشهرية</string>
+    <string name="plan_monthly_sub">تغطية مرنة رحلة برحلة</string>
+    <string name="plan_lifetime_title">جواز السفر الدائم</string>
+    <string name="plan_lifetime_sub">فتح لمرة واحدة، بدون تجديد</string>
+    <string name="action_restore_purchases">استعادة مشتريات متجر Play</string>
+    <string name="label_debug_pro_preview">وضع معاينة Pro (اختبار دون اتصال)</string>
+    <string name="subtitle_debug_pro_preview">معاينة OCR Pro وتقارير PDF وواجهة مزامنة السحابة محلياً</string>
+
+    <string name="settings_title">الإعدادات وخزنة السحابة</string>
+    <string name="settings_theme_label">المظهر</string>
+    <string name="settings_dynamic_color">الألوان الديناميكية Material You</string>
+    <string name="settings_cloud_sync_title">النسخ الاحتياطي السحابي لأجهزة متعددة</string>
+    <string name="settings_cloud_sync_optional_desc" formatted="false">اختياري 100%. تظل أظرف FX الأساسية وأدوات DCC تعمل دون اتصال أولاً مع عدم وجود جدار تسجيل إجباري.</string>
+    <string name="settings_signed_in_as">تم تسجيل الدخول باسم %1$s</string>
+    <string name="action_google_signin">تسجيل الدخول باستخدام Google</string>
+    <string name="action_sync_now">مزامنة دفتر الحسابات الآن</string>
+    <string name="action_sign_out">تسجيل الخروج</string>
+    <string name="action_privacy_policy">سياسة الخصوصية</string>
+
+    <string name="msg_csv_exported">تم تصدير دفتر CSV.</string>
+    <string name="msg_json_exported">تم تصدير النسخة الاحتياطية JSON.</string>
+    <string name="msg_import_unreadable">تعذر قراءة ملف النسخة الاحتياطية المحدد.</string>
+    <string name="msg_import_too_large">ملف النسخة الاحتياطية يتجاوز حد الأمان 2 ميجابايت.</string>
+    <string name="msg_pdf_ready">تقرير تدقيق PDF بشعار العلامة التجارية جاهز.</string>
+</resources>

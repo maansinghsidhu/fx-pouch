@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_tile_quick_fx"
+        android:shortcutId="quick_fx_log"
+        android:shortcutLongLabel="@string/shortcut_quick_log_long"
+        android:shortcutShortLabel="@string/shortcut_quick_log_short">
+        <intent
+            android:action="com.northfield.fxpouch.ACTION_QUICK_LOG"
+            android:targetClass="com.northfield.fxpouch.MainActivity"
+            android:targetPackage="com.northfield.fxpouch" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_tile_quick_fx"
+        android:shortcutId="dcc_trap_check"
+        android:shortcutLongLabel="@string/shortcut_dcc_long"
+        android:shortcutShortLabel="@string/shortcut_dcc_short">
+        <intent
+            android:action="com.northfield.fxpouch.ACTION_DCC_CHECK"
+            android:targetClass="com.northfield.fxpouch.MainActivity"
+            android:targetPackage="com.northfield.fxpouch" />
+    </shortcut>
+</shortcuts>

@@ -1,0 +1,6 @@
+FXPouch 1.0.0 Google Play 정식 출시:
+- 무제한 오프라인 멀티 통화 현금 및 카드 봉투
+- 카드 및 ATM의 숨겨진 스프레드를 노출하는 실시간 DCC 다이얼
+- ATM 고정 및 수수료율 상쇄 엔진
+- Glance 홈 화면 위젯 및 빠른 설정 타일
+- Pro Gemini 2.5 Flash 영수증 OCR, PDF 감사 보고서, Firebase 클라우드 동기화 (선택 사항)

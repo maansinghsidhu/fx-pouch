@@ -1,0 +1,22 @@
+FXPouch es la aplicación de presupuesto de viaje multidivisa y libro de cambio sin conexión para viajeros internacionales que desean claridad sobre sobres de efectivo físico, tarjetas, comisiones de cajero (ATM) y márgenes ocultos de Conversión Dinámica de Divisas (DCC).
+
+A diferencia de los rastreadores que limitan tu primer viaje o cobran por exportar CSV, FXPouch ofrece viajes ilimitados fuera de línea, sobres multidivisa y total portabilidad de datos CSV/JSON gratis, sin anuncios ni registros obligatorios.
+
+FUNCIONES GRATUITAS CLASE MUNDIAL
+• Mazo de Sobres de Divisa: Separa sobres de efectivo físico de tarjetas en más de 20 divisas con equivalencias instantáneas en origen.
+• Selector DCC en Vivo: ¿Un cajero o terminal te cobra en tu moneda? Introduce la cantidad ofrecida y ve el recargo oculto al instante para saber cuándo pagar en moneda local.
+• Amortización de Comisiones ATM: Registra retiradas con tarifas fijas y porcentajes de banco. FXPouch integra las comisiones en el tipo de cambio efectivo real automáticamente.
+• Sobrescritura de Tipo Callejero: Reemplaza estimaciones interbancarias con tipos exactos de casas de cambio locales.
+• Autonomía Diaria en Zona Horaria: Consulta tu asignación local diaria y días de margen restantes en tu zona horaria de destino.
+• Superpoderes Nativos Android: Widget de pantalla de inicio para asignación diaria + Botón de Ajustes Rápidos (Registro FX) + Accesos directos.
+• Portabilidad CSV y JSON: Exporta libros en CSV compatibles con Excel y copias JSON cuando quieras.
+
+FXPOUCH PRO (ACTUALIZACIÓN OPCIONAL)
+• OCR Multilingüe de Recibos y Tickets con Gemini 2.5 Flash: Escanea tickets de papel o recibos ATM mediante CameraX extrayendo moneda, comercio, impuestos/propina y comisiones estructuradas.
+• Copia de Seguridad Multidispositivo: Inicio de sesión opcional con Google y sincronización cifrada en Cloud Firestore.
+• Informes PDF de Auditoría y Reembolso: Genera informes PDF detallados por páginas para viajes de empresa o facturación a clientes.
+• Analítica Histórica Multiviaje: Rastrea el total de márgenes DCC evitados y totales por categoría en cada aventura.
+
+GARANTÍA DE PRIVACIDAD Y SIN CONEXIÓN
+• Funciona 100% sin conexión en aviones y sin roaming móvil.
+• Cero anuncios, cero rastreadores de comportamiento, cero muros de registro forzoso.

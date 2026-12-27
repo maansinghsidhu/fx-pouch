@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FXPouch</string>
+    <string name="tile_quick_fx_log">Registro Rápido FX</string>
+    <string name="widget_name">Asignación Diaria FXPouch</string>
+    <string name="widget_description">Muestra la asignación de viaje en moneda local de hoy y tipo de cambio</string>
+    <string name="widget_empty_trip">Sin Viaje Activo</string>
+    <string name="widget_tap_to_start">Pulsa para crear viaje</string>
+    <string name="widget_daily_allowance_label">Asignación Local de Hoy</string>
+    <string name="shortcut_quick_log_short">Registro Rápido</string>
+    <string name="shortcut_quick_log_long">Registrar gasto de viaje FX</string>
+    <string name="shortcut_dcc_short">Control DCC</string>
+    <string name="shortcut_dcc_long">Comprobar comisión oculta de tarjeta</string>
+
+    <string name="tab_envelopes">Sobres</string>
+    <string name="tab_dcc_rates">DCC y Tipos</string>
+    <string name="tab_insights">Estadísticas</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="cd_open_pro_vault">Abrir FXPouch Pro</string>
+    <string name="cd_open_settings">Abrir Ajustes y Sincronización</string>
+    <string name="cd_quick_log_dial">Alternar Selector de Registro Rápido</string>
+    <string name="cd_cycle_envelope">Siguiente sobre de divisa</string>
+    <string name="cd_edit_rate">Editar tipo de cambio del sobre</string>
+    <string name="cd_delete_expense">Eliminar entrada de gasto</string>
+
+    <string name="dial_log_expense">Registrar Gasto</string>
+    <string name="dial_atm_exchange">Cajero / Cambio en Efectivo</string>
+    <string name="dial_scan_receipt">Escanear Recibo (IA)</string>
+
+    <string name="empty_badge_offline" formatted="false">100% Listo sin Conexión</string>
+    <string name="empty_hero_title">Tu Cartera de Viaje Multidivisa</string>
+    <string name="empty_hero_subtitle">Controla sobres de efectivo físico frente a tarjetas, amortiza comisiones de cajero y expone recargos ocultos DCC sin muro de registro.</string>
+    <string name="action_create_first_trip">Crear Primer Viaje y Sobre</string>
+    <string name="action_new_trip">Nuevo Viaje</string>
+
+    <string name="metric_remaining_home">Restante en Origen</string>
+    <string name="metric_daily_allowance">Asignación de Hoy</string>
+    <string name="metric_burn_rate">Gasto Diario</string>
+    <string name="metric_runway_days">Autonomía</string>
+    <string name="metric_runway_days_value">%1$s días</string>
+
+    <string name="deck_section_title">Mazo de Sobres de Divisa</string>
+    <string name="action_add_envelope">Añadir Sobre</string>
+    <string name="empty_envelopes_title">Aún no hay sobres de divisa en este viaje.</string>
+    <string name="kind_cash_stamp">SOBRE DE EFECTIVO</string>
+    <string name="kind_card_stamp">SOBRE DE TARJETA</string>
+    <string name="kind_cash_label">Sobre de Efectivo</string>
+    <string name="kind_card_label">Sobre de Tarjeta</string>
+    <string name="envelope_home_equiv_format">%1$s  •  %2$s</string>
+    <string name="badge_effective_amortized_rate">Tipo Personalizado / Amortizado en Cajero Activo</string>
+    <string name="action_log_expense_from_envelope">Registrar Gasto desde Sobre</string>
+
+    <string name="slider_title">Vista Previa Táctil Divisoria</string>
+    <string name="action_use_split_amount">Aplicar al Registro Rápido</string>
+
+    <string name="ledger_section_title">Libro Mayor de Viaje FX</string>
+    <string name="empty_ledger_message">Sin gastos registrados aún. Pulsa el selector rápido o un sobre para anotar tu primer gasto.</string>
+    <string name="ledger_amortized_fee_note">Incluye %1$s de comisión amortizada en cajero o cambio</string>
+
+    <string name="dcc_screen_title">Selector DCC y Comisiones de Cajero</string>
+    <string name="action_dcc_sample_trap">Trampa de Aeropuerto</string>
+    <string name="dcc_dial_markup_caption">vs Tipo Interbancario</string>
+    <string name="dcc_verdict_pay_local">PAGAR EN %1$s (MONEDA LOCAL)</string>
+    <string name="dcc_verdict_fair">TIPO JUSTO — SEGURO PARA PAGAR</string>
+    <string name="dcc_loss_savings_format">Evita %1$s de recargo oculto DCC pagando en %2$s</string>
+    <string name="dcc_fair_detail_format">Valor real interbancario: %1$s</string>
+    <string name="dcc_true_mid_label">Tipo Interbancario Real</string>
+    <string name="dcc_bank_fee_total_label">Con Comisión FX de Tarjeta</string>
+    <string name="dcc_inputs_title">Comparativa de Oferta en Terminal / Cajero</string>
+    <string name="label_dcc_local_bill">Factura Local (%1$s)</string>
+    <string name="label_dcc_mid_rate">Tipo Interbancario</string>
+    <string name="label_dcc_offered_home">Ofrecido (%1$s)</string>
+    <string name="label_dcc_card_fee_pct" formatted="false">Comisión FX Tarjeta %</string>
+    <string name="rates_envelope_card_title">Tipo de Sobre: %1$s</string>
+    <string name="rates_envelope_detail">Medio: %1$s\nEfectivo: %2$s</string>
+    <string name="action_override_booth_rate">Cambio de Casa de Cambio</string>
+    <string name="action_atm_fee_calc">Cálculo Comisión Cajero</string>
+
+    <string name="insights_title">Estadísticas y Exportaciones</string>
+    <string name="insights_category_title">Gastos por Categoría</string>
+    <string name="insights_no_expenses">Registra gastos en el viaje activo para ver telemetría de categorías y márgenes FX.</string>
+    <string name="insights_multi_trip_title">Cartera FX Multi-Viaje</string>
+    <string name="insights_multi_trip_summary">%1$d viajes  •  %2$d entradas  •  DCC evitado est.: %3$s</string>
+    <string name="export_section_title">Exportaciones y Copias de Seguridad</string>
+    <string name="action_export_csv">Exportar Libro CSV (Gratis)</string>
+    <string name="action_export_pdf_pro">Exportar Informe PDF de Auditoría</string>
+    <string name="action_export_pdf_locked">Informe PDF Reembolso (Pro)</string>
+    <string name="action_export_json">Copia de Seguridad JSON</string>
+    <string name="action_import_json">Restaurar JSON</string>
+
+    <string name="sheet_create_trip_title">Nuevo Viaje Multidivisa</string>
+    <string name="label_trip_name">Nombre del Viaje</string>
+    <string name="label_home_currency">Moneda de Origen</string>
+    <string name="label_local_currency">Moneda Local Principal</string>
+    <string name="label_envelope_kind">Tipo de Sobre Inicial</string>
+    <string name="label_initial_local_budget">Presupuesto Inicial (%1$s)</string>
+    <string name="label_trip_days">Días</string>
+    <string name="action_save_trip">Crear Viaje</string>
+
+    <string name="sheet_create_envelope_title">Añadir Sobre de Divisa</string>
+    <string name="label_envelope_name">Nombre del Sobre</string>
+    <string name="action_save_envelope">Guardar Sobre</string>
+
+    <string name="sheet_quick_expense_title">Gasto Rápido FX</string>
+    <string name="label_expense_amount_local">Importe (%1$s)</string>
+    <string name="expense_home_preview">Coste en origen: %1$s (@ %2$s)</string>
+    <string name="label_expense_merchant">Comercio o Descripción</string>
+    <string name="label_expense_note">Nota Opcional</string>
+    <string name="action_save_expense">Registrar Gasto</string>
+
+    <string name="sheet_atm_title">Retirada en Cajero y Amortización de Comisión</string>
+    <string name="label_atm_target_cash">Sobre de Efectivo Destino</string>
+    <string name="label_atm_withdrawn">Retirado (%1$s)</string>
+    <string name="label_atm_bank_rate">Tipo Bancario</string>
+    <string name="label_atm_flat_fee">Comisión Fija (%1$s)</string>
+    <string name="label_atm_pct_fee" formatted="false">Recargo FX %</string>
+    <string name="atm_amortized_preview">Tipo efectivo: %1$s (Total %2$s)</string>
+    <string name="action_apply_atm_swap">Aplicar Retirada de Cajero</string>
+
+    <string name="sheet_rate_override_title">Tipo FX y Sobrescritura (%1$s)</string>
+    <string name="label_mid_market_pair">Interbancario (1 %1$s = ? %2$s)</string>
+    <string name="label_custom_booth_override">Sobrescritura Callejera / Casa de Cambio (opcional)</string>
+    <string name="action_save_rates">Guardar Tipos</string>
+
+    <string name="scanner_sheet_title">Escáner de Recibos y Tickets Gemini</string>
+    <string name="scanner_sheet_subtitle">Extrae divisa, comercio, impuestos/propina y comisiones de cajero de cualquier ticket o recibo extranjero.</string>
+    <string name="scanner_pro_gate_body">La extracción multilingüe CameraX de recibos y tickets de cajero impulsada por Gemini 2.5 Flash está incluida en FXPouch Pro.</string>
+    <string name="action_unlock_pro">Desbloquear FXPouch Pro</string>
+    <string name="action_enable_camera">Activar Vista Previa de Cámara</string>
+    <string name="action_capture_receipt">Capturar y Escanear Recibo</string>
+    <string name="label_receipt_slip_text">Texto de Recibo o Ticket (Sin Conexión / Test)</string>
+    <string name="action_extract_with_gemini">Extraer Campos Estructurados</string>
+    <string name="action_apply_receipt_to_log">Usar en Registro de Gasto Rápido</string>
+
+    <string name="paywall_title">FXPouch Pro</string>
+    <string name="paywall_subtitle">Desbloquea OCR de recibos con Gemini 2.5 Flash, sincronización cifrada multi-dispositivo Firebase, informes PDF de auditoría y análisis multi-viaje.</string>
+    <string name="plan_yearly_title">Pase Anual (Mejor Valor)</string>
+    <string name="plan_yearly_badge" formatted="false">Ahorra 48% vs mensual</string>
+    <string name="plan_monthly_title">Pase Mensual</string>
+    <string name="plan_monthly_sub">Cobertura flexible viaje a viaje</string>
+    <string name="plan_lifetime_title">Pasaporte de Por Vida</string>
+    <string name="plan_lifetime_sub">Desbloqueo único, sin renovaciones</string>
+    <string name="action_restore_purchases">Restaurar Compras de Google Play</string>
+    <string name="label_debug_pro_preview">Modo Previa Pro (Test sin Conexión)</string>
+    <string name="subtitle_debug_pro_preview">Prueba OCR Pro, informes PDF y sincronización en la nube localmente</string>
+
+    <string name="settings_title">Ajustes y Bóveda en la Nube</string>
+    <string name="settings_theme_label">Apariencia</string>
+    <string name="settings_dynamic_color">Color Dinámico Material You</string>
+    <string name="settings_cloud_sync_title">Copia de Seguridad Multi-Dispositivo</string>
+    <string name="settings_cloud_sync_optional_desc" formatted="false">100% opcional. Los sobres FX y herramientas DCC funcionan sin conexión con cero inicio de sesión obligatorio.</string>
+    <string name="settings_signed_in_as">Conectado como %1$s</string>
+    <string name="action_google_signin">Iniciar sesión con Google</string>
+    <string name="action_sync_now">Sincronizar Libro Ahora</string>
+    <string name="action_sign_out">Cerrar Sesión</string>
+    <string name="action_privacy_policy">Política de Privacidad</string>
+
+    <string name="msg_csv_exported">Libro CSV exportado.</string>
+    <string name="msg_json_exported">Copia de seguridad JSON exportada.</string>
+    <string name="msg_import_unreadable">No se pudo leer el archivo de copia seleccionado.</string>
+    <string name="msg_import_too_large">El archivo supera el límite de seguridad de 2 MB.</string>
+    <string name="msg_pdf_ready">Informe de auditoría PDF listo.</string>
+</resources>

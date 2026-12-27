@@ -1,0 +1,6 @@
+Première publication sur Google Play de FXPouch 1.0.0 :
+- Voyages hors ligne illimités et enveloppes multidevises espèces et cartes
+- Cadran DCC en direct exposant les frais cachés des DAB et terminaux
+- Moteur d'amortissement des frais fixes et en pourcentage des DAB
+- Widget d'écran d'accueil et vignette de paramètres rapides
+- Fonctionnalités Pro optionnelles avec OCR Gemini 2.5 Flash, rapports PDF et cloud

@@ -1,0 +1,6 @@
+FXPouch 1.0.0 ilk Google Play sürümü:
+- Sınırsız çevrimdışı çoklu para birimli nakit ve kart zarfları
+- Gizli kart ve ATM makaslarını açığa çıkaran canlı DCC marj kadranı
+- ATM sabit ve yüzde ücret amortisman motoru
+- Glance Ana Ekran Widget'ı ve Hızlı Ayarlar Kutucuğu
+- İsteğe bağlı Pro Gemini 2.5 Flash fiş OCR'ı, PDF denetim raporları ve Firestore bulut senkronizasyonu

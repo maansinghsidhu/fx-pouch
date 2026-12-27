@@ -1,0 +1,6 @@
+Erste Google Play Veröffentlichung von FXPouch 1.0.0:
+- Unbegrenzte Offline-Multiwährungsreisen und Bargeld-/Kartenumschläge
+- Live-DCC-Rechner zur Aufdeckung versteckter Terminal- und ATM-Gebühren
+- Amortisations-Engine für ATM-Pauschalen und Prozentgebühren
+- Homescreen-Widget und Schnelleinstellungen-Kachel
+- Optionaler Pro-Modus mit Gemini 2.5 Flash OCR, PDF-Berichten und Cloud-Sync

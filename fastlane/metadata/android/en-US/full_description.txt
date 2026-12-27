@@ -1,0 +1,22 @@
+FXPouch is the offline-first multi-currency travel budget app built for international travelers who want clarity over physical cash pouches, card envelopes, ATM fees, and hidden Dynamic Currency Conversion (DCC) markups.
+
+Unlike travel trackers that lock you into a single free trip or paywall basic CSV exports, FXPouch gives you unlimited offline trips, multi-currency envelopes, and full CSV/JSON data portability for free—with zero ads and zero forced login.
+
+CORE FREE FEATURES
+• Card-Stack Currency Envelope Deck: Separate physical Cash Pouches from Card Envelopes across 20+ global currencies with instant home-currency equivalents.
+• Live DCC Markup Dial: Facing an ATM or card terminal asking to charge your home currency? Enter the offered amount and see the hidden spread percentage instantly so you know when to tap Pay in Local Currency.
+• ATM Flat & % Fee Amortization: Log cash withdrawals with flat ATM fees and bank FX percentages. FXPouch folds those fees into your cash pouch's true effective rate automatically.
+• Custom Booth & Street Rate Override: Override mid-market estimates with exact exchange-booth rates offline.
+• Timezone-Aware Daily Runway: See today's local-currency allowance and remaining runway days in your destination timezone.
+• Android Native Superpowers: Glance Home Widget for today's local allowance + Quick Settings Tile (Quick FX Log) + App Shortcuts.
+• Free CSV & JSON Portability: Export spreadsheet-safe CSV ledgers and portable JSON backups anytime.
+
+FXPOUCH PRO (OPTIONAL UPGRADE)
+• Gemini 2.5 Flash Multilingual Receipt & ATM Slip OCR: Scan foreign receipts or ATM slips via CameraX into structured currency, merchant, tax/tip, and ATM fee fields regardless of script or language.
+• Multi-Device Cloud Backup: Optional Google Sign-In and tenant-isolated Cloud Firestore sync across devices.
+• Branded PDF Reimbursement & FX Audit Reports: Export multi-page itemized PDF reports for business travel or client billing.
+• Multi-Trip Historical FX Analytics: Track estimated DCC markups avoided and category totals across every journey.
+
+PRIVACY & OFFLINE GUARANTEE
+• Works 100% offline on flights and without mobile roaming.
+• Zero ads, zero behavioral trackers, zero forced sign-up wall.

@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FXPouch</string>
+    <string name="tile_quick_fx_log">Catatan FX Cepat</string>
+    <string name="widget_name">Tunjangan Harian FXPouch</string>
+    <string name="widget_description">Menampilkan tunjangan perjalanan mata uang lokal &amp; kurs FX hari ini</string>
+    <string name="widget_empty_trip">Tidak Ada Perjalanan Aktif</string>
+    <string name="widget_tap_to_start">Ketuk untuk membuat perjalanan</string>
+    <string name="widget_daily_allowance_label">Tunjangan Lokal Hari Ini</string>
+    <string name="shortcut_quick_log_short">Catatan FX Cepat</string>
+    <string name="shortcut_quick_log_long">Catat pengeluaran FX perjalanan</string>
+    <string name="shortcut_dcc_short">Pemeriksaan DCC</string>
+    <string name="shortcut_dcc_long">Periksa markup FX kartu tersembunyi</string>
+
+    <string name="tab_envelopes">Amplop</string>
+    <string name="tab_dcc_rates">DCC &amp; Kurs</string>
+    <string name="tab_insights">Wawasan</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="cd_open_pro_vault">Buka FXPouch Pro</string>
+    <string name="cd_open_settings">Buka Pengaturan &amp; Sinkronisasi</string>
+    <string name="cd_quick_log_dial">Beralih Dial Catatan-Cepat</string>
+    <string name="cd_cycle_envelope">Amplop mata uang berikutnya</string>
+    <string name="cd_edit_rate">Edit kurs FX amplop</string>
+    <string name="cd_delete_expense">Hapus entri pengeluaran</string>
+
+    <string name="dial_log_expense">Catat Pengeluaran</string>
+    <string name="dial_atm_exchange">ATM / Tukar Tunai</string>
+    <string name="dial_scan_receipt">Pindai Resi (AI)</string>
+
+    <string name="empty_badge_offline" formatted="false">100% Siap Offline</string>
+    <string name="empty_hero_title">Portofolio Perjalanan Multi-Mata Uang Anda</string>
+    <string name="empty_hero_subtitle">Lacak kantong uang tunai fisik vs amplop kartu, amortisasi biaya ATM, dan ungkapkan spread kartu DCC tersembunyi tanpa dinding pendaftaran.</string>
+    <string name="action_create_first_trip">Buat Perjalanan &amp; Amplop Pertama</string>
+    <string name="action_new_trip">Perjalanan Baru</string>
+
+    <string name="metric_remaining_home">Sisa Mata Uang Asal</string>
+    <string name="metric_daily_allowance">Tunjangan Hari Ini</string>
+    <string name="metric_burn_rate">Pengeluaran Harian</string>
+    <string name="metric_runway_days">Durasi Dana</string>
+    <string name="metric_runway_days_value">%1$s hari</string>
+
+    <string name="deck_section_title">Dek Amplop Mata Uang</string>
+    <string name="action_add_envelope">Tambah Kantong</string>
+    <string name="empty_envelopes_title">Belum ada amplop mata uang dalam perjalanan ini.</string>
+    <string name="kind_cash_stamp">KANTONG TUNAI</string>
+    <string name="kind_card_stamp">AMPLOP KARTU</string>
+    <string name="kind_cash_label">Kantong Tunai</string>
+    <string name="kind_card_label">Amplop Kartu</string>
+    <string name="envelope_home_equiv_format">%1$s  •  %2$s</string>
+    <string name="badge_effective_amortized_rate">Kurs Kustom / Amortisasi-ATM Aktif</string>
+    <string name="action_log_expense_from_envelope">Catat Pengeluaran dari Amplop</string>
+
+    <string name="slider_title">Pratinjau Split-Mata Uang Taktil</string>
+    <string name="action_use_split_amount">Terapkan ke Catatan Cepat</string>
+
+    <string name="ledger_section_title">Buku Besar FX Perjalanan</string>
+    <string name="empty_ledger_message">Belum ada pengeluaran yang dicatat. Ketuk Dial Catatan-Cepat atau amplop untuk merekam pengeluaran pertama Anda.</string>
+    <string name="ledger_amortized_fee_note">Termasuk spread ATM/booth teramortisasi %1$s</string>
+
+    <string name="dcc_screen_title">Dial Spread DCC &amp; ATM</string>
+    <string name="action_dcc_sample_trap">Jebakan Bandara</string>
+    <string name="dcc_dial_markup_caption">vs Kurs Pasar-Tengah</string>
+    <string name="dcc_verdict_pay_local">BAYAR DALAM %1$s (MATA UANG LOKAL)</string>
+    <string name="dcc_verdict_fair">KURS WAJAR — AMAN UNTUK DIBAYAR</string>
+    <string name="dcc_loss_savings_format">Hindari markup DCC tersembunyi %1$s dengan membayar %2$s</string>
+    <string name="dcc_fair_detail_format">Nilai pasar-tengah sebenarnya: %1$s</string>
+    <string name="dcc_true_mid_label">Pasar-Tengah Sebenarnya</string>
+    <string name="dcc_bank_fee_total_label">Dengan Biaya FX Kartu</string>
+    <string name="dcc_inputs_title">Perbandingan Penawaran Terminal / ATM</string>
+    <string name="label_dcc_local_bill">Tagihan Lokal (%1$s)</string>
+    <string name="label_dcc_mid_rate">Kurs Pasar-Tengah</string>
+    <string name="label_dcc_offered_home">Ditawarkan (%1$s)</string>
+    <string name="label_dcc_card_fee_pct" formatted="false">% Biaya FX Kartu</string>
+    <string name="rates_envelope_card_title">Kurs Amplop: %1$s</string>
+    <string name="rates_envelope_detail">Tengah: %1$s\nEfektif: %2$s</string>
+    <string name="action_override_booth_rate">Override Booth</string>
+    <string name="action_atm_fee_calc">Pertukaran Biaya ATM</string>
+
+    <string name="insights_title">Wawasan &amp; Ekspor Audit</string>
+    <string name="insights_category_title">Pengeluaran berdasarkan Kategori</string>
+    <string name="insights_no_expenses">Catat pengeluaran dalam perjalanan aktif untuk melihat telemetri kategori dan spread FX.</string>
+    <string name="insights_multi_trip_title">Portofolio FX Multi-Perjalanan</string>
+    <string name="insights_multi_trip_summary">%1$d perjalanan  •  %2$d entri  •  Perkiraan DCC dihindari: %3$s</string>
+    <string name="export_section_title">Ekspor &amp; Cadangan Buku Besar</string>
+    <string name="action_export_csv">Ekspor Buku Besar CSV (Gratis)</string>
+    <string name="action_export_pdf_pro">Ekspor Laporan Audit PDF Bermerk</string>
+    <string name="action_export_pdf_locked">Laporan Penggantian Biaya PDF (Pro)</string>
+    <string name="action_export_json">Cadangan JSON</string>
+    <string name="action_import_json">Pulihkan JSON</string>
+
+    <string name="sheet_create_trip_title">Perjalanan Multi-Mata Uang Baru</string>
+    <string name="label_trip_name">Nama Perjalanan</string>
+    <string name="label_home_currency">Mata Uang Asal</string>
+    <string name="label_local_currency">Mata Uang Lokal Utama</string>
+    <string name="label_envelope_kind">Jenis Amplop Awal</string>
+    <string name="label_initial_local_budget">Anggaran Awal (%1$s)</string>
+    <string name="label_trip_days">Hari</string>
+    <string name="action_save_trip">Buat Perjalanan</string>
+
+    <string name="sheet_create_envelope_title">Tambah Amplop Mata Uang</string>
+    <string name="label_envelope_name">Label Amplop</string>
+    <string name="action_save_envelope">Simpan Amplop</string>
+
+    <string name="sheet_quick_expense_title">Pengeluaran FX Cepat</string>
+    <string name="label_expense_amount_local">Jumlah (%1$s)</string>
+    <string name="expense_home_preview">Biaya asal: %1$s (@ %2$s)</string>
+    <string name="label_expense_merchant">Pedagang atau Deskripsi</string>
+    <string name="label_expense_note">Catatan Opsional</string>
+    <string name="action_save_expense">Rekam Pengeluaran</string>
+
+    <string name="sheet_atm_title">Penarikan ATM &amp; Amortisasi Biaya</string>
+    <string name="label_atm_target_cash">Kantong Tunai Target</string>
+    <string name="label_atm_withdrawn">Ditarik (%1$s)</string>
+    <string name="label_atm_bank_rate">Kurs Bank</string>
+    <string name="label_atm_flat_fee">Biaya Tetap (%1$s)</string>
+    <string name="label_atm_pct_fee" formatted="false">% Markup FX</string>
+    <string name="atm_amortized_preview">Kurs efektif: %1$s (Total %2$s)</string>
+    <string name="action_apply_atm_swap">Terapkan Penarikan ATM</string>
+
+    <string name="sheet_rate_override_title">Kurs FX &amp; Override Booth (%1$s)</string>
+    <string name="label_mid_market_pair">Pasar-Tengah (1 %1$s = ? %2$s)</string>
+    <string name="label_custom_booth_override">Override Jalan/Booth Kustom (opsional)</string>
+    <string name="action_save_rates">Simpan Kurs</string>
+
+    <string name="scanner_sheet_title">Pemindai Resi &amp; Slip Gemini</string>
+    <string name="scanner_sheet_subtitle">Ekstrak mata uang, pedagang, pajak/tip, dan biaya ATM dari resi atau slip asing apa pun.</string>
+    <string name="scanner_pro_gate_body">Ekstraksi resi &amp; slip ATM CameraX multilingual yang didukung oleh Gemini 2.5 Flash disertakan dalam FXPouch Pro.</string>
+    <string name="action_unlock_pro">Buka Kunci FXPouch Pro</string>
+    <string name="action_enable_camera">Aktifkan Pratinjau Kamera</string>
+    <string name="action_capture_receipt">Tangkap &amp; Pindai Resi</string>
+    <string name="label_receipt_slip_text">Teks Resi atau Slip ATM (Offline / Uji)</string>
+    <string name="action_extract_with_gemini">Ekstrak Bidang Terstruktur</string>
+    <string name="action_apply_receipt_to_log">Gunakan di Catatan Pengeluaran Cepat</string>
+
+    <string name="paywall_title">FXPouch Pro</string>
+    <string name="paywall_subtitle">Buka OCR resi Gemini 2.5 Flash, sinkronisasi Firebase multi-perangkat terenkripsi, laporan audit PDF bermerk, dan analitik multi-perjalanan.</string>
+    <string name="plan_yearly_title">Tiket Tahunan (Nilai Terbaik)</string>
+    <string name="plan_yearly_badge" formatted="false">Hemat 48% vs bulanan</string>
+    <string name="plan_monthly_title">Tiket Bulanan</string>
+    <string name="plan_monthly_sub">Cakupan fleksibel per-perjalanan</string>
+    <string name="plan_lifetime_title">Paspor Seumur Hidup</string>
+    <string name="plan_lifetime_sub">Buka kunci sekali, tanpa pembaruan</string>
+    <string name="action_restore_purchases">Pulihkan Pembelian Play</string>
+    <string name="label_debug_pro_preview">Mode Pratinjau Pro (Uji Offline)</string>
+    <string name="subtitle_debug_pro_preview">Pratinjau OCR Pro, laporan PDF, dan UI sinkronisasi cloud secara lokal</string>
+
+    <string name="settings_title">Pengaturan &amp; Vault Cloud</string>
+    <string name="settings_theme_label">Tampilan</string>
+    <string name="settings_dynamic_color">Warna Dinamis Material You</string>
+    <string name="settings_cloud_sync_title">Cadangan Cloud Multi-Perangkat</string>
+    <string name="settings_cloud_sync_optional_desc" formatted="false">100% opsional. Amplop FX inti dan alat DCC tetap offline-first tanpa paksaan masuk.</string>
+    <string name="settings_signed_in_as">Masuk sebagai %1$s</string>
+    <string name="action_google_signin">Masuk dengan Google</string>
+    <string name="action_sync_now">Sinkronkan Buku Besar Sekarang</string>
+    <string name="action_sign_out">Keluar</string>
+    <string name="action_privacy_policy">Kebijakan Privasi</string>
+
+    <string name="msg_csv_exported">Buku besar CSV diekspor.</string>
+    <string name="msg_json_exported">Cadangan JSON diekspor.</string>
+    <string name="msg_import_unreadable">Tidak dapat membaca file cadangan yang dipilih.</string>
+    <string name="msg_import_too_large">File cadangan melebihi batas keamanan 2 MB.</string>
+    <string name="msg_pdf_ready">Laporan audit PDF bermerk siap.</string>
+</resources>

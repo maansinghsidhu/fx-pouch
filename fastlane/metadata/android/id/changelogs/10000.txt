@@ -1,0 +1,6 @@
+Rilis Google Play awal FXPouch 1.0.0:
+- Tunai multi-mata uang offline tak terbatas dan amplop kartu
+- Dial markup DCC langsung yang mengekspos spread kartu dan ATM tersembunyi
+- Mesin amortisasi biaya tetap dan persentase ATM
+- Widget Layar Beranda Glance dan Ubin Pengaturan Cepat
+- OCR resi Pro Gemini 2.5 Flash opsional, laporan audit PDF, dan sinkronisasi cloud Firestore

@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FXPouch</string>
+    <string name="tile_quick_fx_log">Registrazione rapida</string>
+    <string name="widget_name">Budget giornaliero FXPouch</string>
+    <string name="widget_description">Mostra l\'indennità di viaggio in valuta locale e il tasso di cambio odierni</string>
+    <string name="widget_empty_trip">Nessun viaggio attivo</string>
+    <string name="widget_tap_to_start">Tocca per creare un viaggio</string>
+    <string name="widget_daily_allowance_label">Indennità locale di oggi</string>
+    <string name="shortcut_quick_log_short">Registrazione rapida</string>
+    <string name="shortcut_quick_log_long">Registra spesa di viaggio in valuta estera</string>
+    <string name="shortcut_dcc_short">Controllo DCC</string>
+    <string name="shortcut_dcc_long">Verifica commissioni di cambio nascoste</string>
+
+    <string name="tab_envelopes">Buste</string>
+    <string name="tab_dcc_rates">DCC e tassi</string>
+    <string name="tab_insights">Statistiche</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="cd_open_pro_vault">Apri FXPouch Pro</string>
+    <string name="cd_open_settings">Apri impostazioni e sincronizzazione</string>
+    <string name="cd_quick_log_dial">Attiva/disattiva quadrante rapido</string>
+    <string name="cd_cycle_envelope">Prossima busta di valuta</string>
+    <string name="cd_edit_rate">Modifica tasso di cambio della busta</string>
+    <string name="cd_delete_expense">Elimina voce di spesa</string>
+
+    <string name="dial_log_expense">Registra spesa</string>
+    <string name="dial_atm_exchange">Prelievo ATM / Cambio contanti</string>
+    <string name="dial_scan_receipt">Scansiona ricevuta (IA)</string>
+
+    <string name="empty_badge_offline" formatted="false">100% pronto offline</string>
+    <string name="empty_hero_title">Il tuo portafoglio di viaggio multivaluta</string>
+    <string name="empty_hero_subtitle">Tieni traccia di contanti e buste per carte, ammortizza le commissioni ATM ed esponi i ricarichi DCC nascosti senza alcun obbligo di registrazione.</string>
+    <string name="action_create_first_trip">Crea primo viaggio e busta</string>
+    <string name="action_new_trip">Nuovo viaggio</string>
+
+    <string name="metric_remaining_home">Rimasto in valuta madre</string>
+    <string name="metric_daily_allowance">Indennità di oggi</string>
+    <string name="metric_burn_rate">Spesa giornaliera</string>
+    <string name="metric_runway_days">Autonomia</string>
+    <string name="metric_runway_days_value">%1$s giorni</string>
+
+    <string name="deck_section_title">Mazzo di buste di valuta</string>
+    <string name="action_add_envelope">Aggiungi busta</string>
+    <string name="empty_envelopes_title">Nessuna busta di valuta in questo viaggio.</string>
+    <string name="kind_cash_stamp">BUSTA CONTANTI</string>
+    <string name="kind_card_stamp">BUSTA CARTA</string>
+    <string name="kind_cash_label">Busta contanti</string>
+    <string name="kind_card_label">Busta carta</string>
+    <string name="envelope_home_equiv_format">%1$s  •  %2$s</string>
+    <string name="badge_effective_amortized_rate">Tasso personalizzato / ammortizzato ATM attivo</string>
+    <string name="action_log_expense_from_envelope">Registra spesa dalla busta</string>
+
+    <string name="slider_title">Anteprima tattile valuta sdoppiata</string>
+    <string name="action_use_split_amount">Applica alla registrazione rapida</string>
+
+    <string name="ledger_section_title">Registro spese di viaggio</string>
+    <string name="empty_ledger_message">Nessuna spesa registrata. Tocca il quadrante rapido o una busta per registrare la prima spesa.</string>
+    <string name="ledger_amortized_fee_note">Include %1$s di commissioni ATM/spread ammortizzate</string>
+
+    <string name="dcc_screen_title">Quadrante DCC e commissioni ATM</string>
+    <string name="action_dcc_sample_trap">Trappola aeroporto</string>
+    <string name="dcc_dial_markup_caption">rispetto al tasso medio di mercato</string>
+    <string name="dcc_verdict_pay_local">PAGA IN %1$s (VALUTA LOCALE)</string>
+    <string name="dcc_verdict_fair">TASSO EQUO — SICURO DA PAGARE</string>
+    <string name="dcc_loss_savings_format">Evita %1$s di ricarico DCC pagando in %2$s</string>
+    <string name="dcc_fair_detail_format">Vero valore di mercato: %1$s</string>
+    <string name="dcc_true_mid_label">Medio mercato reale</string>
+    <string name="dcc_bank_fee_total_label">Con commissione carta FX</string>
+    <string name="dcc_inputs_title">Confronto offerta terminale / ATM</string>
+    <string name="label_dcc_local_bill">Conto locale (%1$s)</string>
+    <string name="label_dcc_mid_rate">Tasso medio di mercato</string>
+    <string name="label_dcc_offered_home">Offerto (%1$s)</string>
+    <string name="label_dcc_card_fee_pct" formatted="false">Commissione carta FX %</string>
+    <string name="rates_envelope_card_title">Tasso busta: %1$s</string>
+    <string name="rates_envelope_detail">Medio: %1$s\nEffettivo: %2$s</string>
+    <string name="action_override_booth_rate">Modifica sportello</string>
+    <string name="action_atm_fee_calc">Cambio commissione ATM</string>
+
+    <string name="insights_title">Statistiche ed esportazioni</string>
+    <string name="insights_category_title">Spese per categoria</string>
+    <string name="insights_no_expenses">Registra spese nel viaggio attivo per visualizzare le categorie e i dati sui tassi FX.</string>
+    <string name="insights_multi_trip_title">Portafoglio multiviaggio</string>
+    <string name="insights_multi_trip_summary">%1$d viaggi  •  %2$d voci  •  DCC evitato stimato: %3$s</string>
+    <string name="export_section_title">Esportazioni registro e backup</string>
+    <string name="action_export_csv">Esporta registro CSV (Gratis)</string>
+    <string name="action_export_pdf_pro">Esporta rapporto PDF con marchio</string>
+    <string name="action_export_pdf_locked">Rapporto rimborso PDF (Pro)</string>
+    <string name="action_export_json">Backup JSON</string>
+    <string name="action_import_json">Ripristina JSON</string>
+
+    <string name="sheet_create_trip_title">Nuovo viaggio multivaluta</string>
+    <string name="label_trip_name">Nome del viaggio</string>
+    <string name="label_home_currency">Valuta d\'origine</string>
+    <string name="label_local_currency">Valuta locale principale</string>
+    <string name="label_envelope_kind">Tipo di busta iniziale</string>
+    <string name="label_initial_local_budget">Budget iniziale (%1$s)</string>
+    <string name="label_trip_days">Giorni</string>
+    <string name="action_save_trip">Crea viaggio</string>
+
+    <string name="sheet_create_envelope_title">Aggiungi busta di valuta</string>
+    <string name="label_envelope_name">Etichetta busta</string>
+    <string name="action_save_envelope">Salva busta</string>
+
+    <string name="sheet_quick_expense_title">Spesa FX rapida</string>
+    <string name="label_expense_amount_local">Importo (%1$s)</string>
+    <string name="expense_home_preview">Costo in patria: %1$s (@ %2$s)</string>
+    <string name="label_expense_merchant">Esercente o descrizione</string>
+    <string name="label_expense_note">Nota opzionale</string>
+    <string name="action_save_expense">Registra spesa</string>
+
+    <string name="sheet_atm_title">Prelievo ATM e ammortamento commissioni</string>
+    <string name="label_atm_target_cash">Busta contanti di destinazione</string>
+    <string name="label_atm_withdrawn">Prelevato (%1$s)</string>
+    <string name="label_atm_bank_rate">Tasso bancario</string>
+    <string name="label_atm_flat_fee">Commissione fissa (%1$s)</string>
+    <string name="label_atm_pct_fee" formatted="false">Ricarico FX %</string>
+    <string name="atm_amortized_preview">Tasso effettivo: %1$s (Totale %2$s)</string>
+    <string name="action_apply_atm_swap">Applica prelievo ATM</string>
+
+    <string name="sheet_rate_override_title">Tasso FX e modifica sportello (%1$s)</string>
+    <string name="label_mid_market_pair">Medio mercato (1 %1$s = ? %2$s)</string>
+    <string name="label_custom_booth_override">Modifica sportello / strada personalizzata (opzionale)</string>
+    <string name="action_save_rates">Salva tassi</string>
+
+    <string name="scanner_sheet_title">Scanner ricevute Gemini</string>
+    <string name="scanner_sheet_subtitle">Estrai valuta, esercente, tasse/mancia e commissioni ATM da qualsiasi ricevuta o scontrino estero.</string>
+    <string name="scanner_pro_gate_body">L\'estrazione multilingue di ricevute e scontrini ATM tramite CameraX e potenziata da Gemini 2.5 Flash e inclusa in FXPouch Pro.</string>
+    <string name="action_unlock_pro">Sblocca FXPouch Pro</string>
+    <string name="action_enable_camera">Abilita anteprima fotocamera</string>
+    <string name="action_capture_receipt">Cattura e scansiona ricevuta</string>
+    <string name="label_receipt_slip_text">Testo ricevuta o scontrino ATM (Offline / Test)</string>
+    <string name="action_extract_with_gemini">Estrai campi strutturati</string>
+    <string name="action_apply_receipt_to_log">Usa nel registro spese</string>
+
+    <string name="paywall_title">FXPouch Pro</string>
+    <string name="paywall_subtitle">Sblocca l\'OCR Gemini 2.5 Flash per le ricevute, la sincronizzazione Firebase crittografata, i rapporti PDF con marchio e l\'analisi multiviaggio.</string>
+    <string name="plan_yearly_title">Pass annuale (Miglior valore)</string>
+    <string name="plan_yearly_badge" formatted="false">Risparmia il 48% rispetto al mensile</string>
+    <string name="plan_monthly_title">Pass mensile</string>
+    <string name="plan_monthly_sub">Copertura flessibile viaggio per viaggio</string>
+    <string name="plan_lifetime_title">Pass a vita</string>
+    <string name="plan_lifetime_sub">Sblocco una tantum, nessun rinnovo</string>
+    <string name="action_restore_purchases">Ripristina acquisti Google Play</string>
+    <string name="label_debug_pro_preview">Modalità anteprima Pro (Test offline)</string>
+    <string name="subtitle_debug_pro_preview">Visualizza in anteprima OCR Pro, rapporti PDF e sincronizzazione cloud localmente</string>
+
+    <string name="settings_title">Impostazioni e Cloud Vault</string>
+    <string name="settings_theme_label">Aspetto</string>
+    <string name="settings_dynamic_color">Colore dinamico Material You</string>
+    <string name="settings_cloud_sync_title">Backup cloud multi-dispositivo</string>
+    <string name="settings_cloud_sync_optional_desc" formatted="false">100% opzionale. Le buste FX e gli strumenti DCC rimangono offline senza accessi forzati.</string>
+    <string name="settings_signed_in_as">Accesso effettuato come %1$s</string>
+    <string name="action_google_signin">Accedi con Google</string>
+    <string name="action_sync_now">Sincronizza registro ora</string>
+    <string name="action_sign_out">Disconnetti</string>
+    <string name="action_privacy_policy">Informativa sulla privacy</string>
+
+    <string name="msg_csv_exported">Registro CSV esportato.</string>
+    <string name="msg_json_exported">Backup JSON esportato.</string>
+    <string name="msg_import_unreadable">Impossibile leggere il file di backup selezionato.</string>
+    <string name="msg_import_too_large">Il file di backup supera il limite di sicurezza di 2 MB.</string>
+    <string name="msg_pdf_ready">Rapporto di audit PDF con marchio pronto.</string>
+</resources>

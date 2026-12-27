@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FXPouch</string>
+    <string name="tile_quick_fx_log">Journal FX Rapide</string>
+    <string name="widget_name">Budget Quotidien FXPouch</string>
+    <string name="widget_description">Affiche l\'allocation de voyage en devise locale et le taux de change du jour</string>
+    <string name="widget_empty_trip">Aucun Voyage Actif</string>
+    <string name="widget_tap_to_start">Appuyer pour créer un voyage</string>
+    <string name="widget_daily_allowance_label">Allocation Locale du Jour</string>
+    <string name="shortcut_quick_log_short">Journal Rapide</string>
+    <string name="shortcut_quick_log_long">Enregistrer une dépense de voyage</string>
+    <string name="shortcut_dcc_short">Vérif. DCC</string>
+    <string name="shortcut_dcc_long">Vérifier les frais de carte cachés</string>
+
+    <string name="tab_envelopes">Enveloppes</string>
+    <string name="tab_dcc_rates">DCC et Taux</string>
+    <string name="tab_insights">Analyses</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="cd_open_pro_vault">Ouvrir FXPouch Pro</string>
+    <string name="cd_open_settings">Ouvrir Paramètres et Synchro</string>
+    <string name="cd_quick_log_dial">Basculer le Cadran de Journal Rapide</string>
+    <string name="cd_cycle_envelope">Enveloppe de devise suivante</string>
+    <string name="cd_edit_rate">Modifier le taux de l\'enveloppe</string>
+    <string name="cd_delete_expense">Supprimer l\'entrée de dépense</string>
+
+    <string name="dial_log_expense">Enregistrer une Dépense</string>
+    <string name="dial_atm_exchange">DAB / Change Espèces</string>
+    <string name="dial_scan_receipt">Scanner Reçu (IA)</string>
+
+    <string name="empty_badge_offline" formatted="false">100% Prêt Hors Ligne</string>
+    <string name="empty_hero_title">Votre Portefeuille de Voyage Multidevise</string>
+    <string name="empty_hero_subtitle">Gérez vos enveloppes d\'espèces et de cartes, amortissez les frais de DAB et déjouez les pièges DCC sans obligation de compte.</string>
+    <string name="action_create_first_trip">Créer Premier Voyage &amp; Enveloppe</string>
+    <string name="action_new_trip">Nouveau Voyage</string>
+
+    <string name="metric_remaining_home">Restant en Origine</string>
+    <string name="metric_daily_allowance">Allocation du Jour</string>
+    <string name="metric_burn_rate">Dépense Quotidienne</string>
+    <string name="metric_runway_days">Autonomie</string>
+    <string name="metric_runway_days_value">%1$s jours</string>
+
+    <string name="deck_section_title">Jeu d\'Enveloppes de Devises</string>
+    <string name="action_add_envelope">Ajouter une Enveloppe</string>
+    <string name="empty_envelopes_title">Aucune enveloppe de devise pour ce voyage.</string>
+    <string name="kind_cash_stamp">ENVELOPPE ESPÈCES</string>
+    <string name="kind_card_stamp">ENVELOPPE CARTE</string>
+    <string name="kind_cash_label">Enveloppe Espèces</string>
+    <string name="kind_card_label">Enveloppe Carte</string>
+    <string name="envelope_home_equiv_format">%1$s  •  %2$s</string>
+    <string name="badge_effective_amortized_rate">Taux Personnalisé / Amorti DAB Actif</string>
+    <string name="action_log_expense_from_envelope">Enregistrer une Dépense de l\'Enveloppe</string>
+
+    <string name="slider_title">Aperçu Tactile Multidevise</string>
+    <string name="action_use_split_amount">Appliquer au Journal Rapide</string>
+
+    <string name="ledger_section_title">Grand Livre de Voyage FX</string>
+    <string name="empty_ledger_message">Aucune dépense enregistrée. Appuyez sur le cadran rapide ou une enveloppe pour enregistrer votre premier achat.</string>
+    <string name="ledger_amortized_fee_note">Inclut %1$s de frais DAB / change amortis</string>
+
+    <string name="dcc_screen_title">Cadran DCC &amp; Frais DAB</string>
+    <string name="action_dcc_sample_trap">Piège d\'Aéroport</string>
+    <string name="dcc_dial_markup_caption">vs Taux Interbancaire</string>
+    <string name="dcc_verdict_pay_local">PAYER EN %1$s (DEVISE LOCALE)</string>
+    <string name="dcc_verdict_fair">TAUX ÉQUITABLE — SÛR DE PAYER</string>
+    <string name="dcc_loss_savings_format">Évitez %1$s de marge DCC cachée en payant en %2$s</string>
+    <string name="dcc_fair_detail_format">Valeur interbancaire réelle : %1$s</string>
+    <string name="dcc_true_mid_label">Taux Interbancaire Réel</string>
+    <string name="dcc_bank_fee_total_label">Avec Frais de Carte FX</string>
+    <string name="dcc_inputs_title">Comparaison d\'Offre Terminal / DAB</string>
+    <string name="label_dcc_local_bill">Facture Locale (%1$s)</string>
+    <string name="label_dcc_mid_rate">Taux Interbancaire</string>
+    <string name="label_dcc_offered_home">Offert (%1$s)</string>
+    <string name="label_dcc_card_fee_pct" formatted="false">Frais de Carte FX %</string>
+    <string name="rates_envelope_card_title">Taux de l\'Enveloppe : %1$s</string>
+    <string name="rates_envelope_detail">Moyen : %1$s\nEffectif : %2$s</string>
+    <string name="action_override_booth_rate">Override Bureau de Change</string>
+    <string name="action_atm_fee_calc">Calcul Frais DAB</string>
+
+    <string name="insights_title">Analyses et Rapports d\'Audit</string>
+    <string name="insights_category_title">Dépenses par Catégorie</string>
+    <string name="insights_no_expenses">Enregistrez des dépenses dans le voyage actif pour afficher les catégories et marges de change.</string>
+    <string name="insights_multi_trip_title">Portefeuille FX Multi-Voyage</string>
+    <string name="insights_multi_trip_summary">%1$d voyages  •  %2$d entrées  •  DCC évité est. : %3$s</string>
+    <string name="export_section_title">Exportations et Sau sauvegardes</string>
+    <string name="action_export_csv">Exporter le Grand Livre CSV (Gratuit)</string>
+    <string name="action_export_pdf_pro">Exporter le Rapport d\'Audit PDF</string>
+    <string name="action_export_pdf_locked">Rapport de Remboursement PDF (Pro)</string>
+    <string name="action_export_json">Sauvegarde JSON</string>
+    <string name="action_import_json">Restaurer JSON</string>
+
+    <string name="sheet_create_trip_title">Nouveau Voyage Multidevise</string>
+    <string name="label_trip_name">Nom du Voyage</string>
+    <string name="label_home_currency">Devise d\'Origine</string>
+    <string name="label_local_currency">Devise Locale Principale</string>
+    <string name="label_envelope_kind">Type d\'Enveloppe Initial</string>
+    <string name="label_initial_local_budget">Budget Initial (%1$s)</string>
+    <string name="label_trip_days">Jours</string>
+    <string name="action_save_trip">Créer le Voyage</string>
+
+    <string name="sheet_create_envelope_title">Ajouter une Enveloppe de Devise</string>
+    <string name="label_envelope_name">Nom de l\'Enveloppe</string>
+    <string name="action_save_envelope">Enregistrer l\'Enveloppe</string>
+
+    <string name="sheet_quick_expense_title">Dépense FX Rapide</string>
+    <string name="label_expense_amount_local">Montant (%1$s)</string>
+    <string name="expense_home_preview">Coût d\'origine : %1$s (@ %2$s)</string>
+    <string name="label_expense_merchant">Commerçant ou Description</string>
+    <string name="label_expense_note">Note Optionnelle</string>
+    <string name="action_save_expense">Enregistrer la Dépense</string>
+
+    <string name="sheet_atm_title">Retrait DAB &amp; Amortissement des Frais</string>
+    <string name="label_atm_target_cash">Enveloppe Espèces Cible</string>
+    <string name="label_atm_withdrawn">Retiré (%1$s)</string>
+    <string name="label_atm_bank_rate">Taux Bancaire</string>
+    <string name="label_atm_flat_fee">Frais Fixes (%1$s)</string>
+    <string name="label_atm_pct_fee" formatted="false">Marge FX %</string>
+    <string name="atm_amortized_preview">Taux effectif : %1$s (Total %2$s)</string>
+    <string name="action_apply_atm_swap">Appliquer le Retrait DAB</string>
+
+    <string name="sheet_rate_override_title">Taux FX &amp; Saisie Manuelle (%1$s)</string>
+    <string name="label_mid_market_pair">Interbancaire (1 %1$s = ? %2$s)</string>
+    <string name="label_custom_booth_override">Saisie Bureau de Change (optionnel)</string>
+    <string name="action_save_rates">Enregistrer les Taux</string>
+
+    <string name="scanner_sheet_title">Scanner de Reçus et Tickets Gemini</string>
+    <string name="scanner_sheet_subtitle">Extrayez la devise, le commerçant, les taxes et les frais de DAB de n\'importe quel ticket étranger.</string>
+    <string name="scanner_pro_gate_body">L\'extraction multilingue CameraX de reçus et tickets DAB propulsée par Gemini 2.5 Flash est incluse dans FXPouch Pro.</string>
+    <string name="action_unlock_pro">Débloquer FXPouch Pro</string>
+    <string name="action_enable_camera">Activer l\'Aperçu Caméra</string>
+    <string name="action_capture_receipt">Capturer &amp; Scanner le Reçu</string>
+    <string name="label_receipt_slip_text">Texte du Reçu ou Ticket (Hors ligne / Test)</string>
+    <string name="action_extract_with_gemini">Extraire les Champs Structurés</string>
+    <string name="action_apply_receipt_to_log">Utiliser dans le Journal Rapide</string>
+
+    <string name="paywall_title">FXPouch Pro</string>
+    <string name="paywall_subtitle">Débloquez l\'OCR de reçus Gemini 2.5 Flash, la synchro cloud chiffrée Firebase, les rapports PDF et les analyses multi-voyage.</string>
+    <string name="plan_yearly_title">Pass Annuel (Meilleure Valeur)</string>
+    <string name="plan_yearly_badge" formatted="false">Économisez 48% vs mensuel</string>
+    <string name="plan_monthly_title">Pass Mensuel</string>
+    <string name="plan_monthly_sub">Couverture flexible voyage par voyage</string>
+    <string name="plan_lifetime_title">Passeport à Vie</string>
+    <string name="plan_lifetime_sub">Déblocage unique, sans renouvellement</string>
+    <string name="action_restore_purchases">Restaurer les Achats Google Play</string>
+    <string name="label_debug_pro_preview">Mode Aperçu Pro (Test Hors Ligne)</string>
+    <string name="subtitle_debug_pro_preview">Testez l\'OCR Pro, les rapports PDF et la synchro cloud en local</string>
+
+    <string name="settings_title">Paramètres &amp; Coffre Cloud</string>
+    <string name="settings_theme_label">Apparence</string>
+    <string name="settings_dynamic_color">Couleur Dynamique Material You</string>
+    <string name="settings_cloud_sync_title">Sauvegarde Cloud Multi-Appareil</string>
+    <string name="settings_cloud_sync_optional_desc" formatted="false">100% optionnel. Les enveloppes et outils DCC fonctionnent hors ligne sans connexion obligatoire.</string>
+    <string name="settings_signed_in_as">Connecté en tant que %1$s</string>
+    <string name="action_google_signin">Se connecter avec Google</string>
+    <string name="action_sync_now">Synchroniser le Grand Livre</string>
+    <string name="action_sign_out">Se Déconnecter</string>
+    <string name="action_privacy_policy">Politique de Confidentialité</string>
+
+    <string name="msg_csv_exported">Grand livre CSV exporté.</string>
+    <string name="msg_json_exported">Sauvegarde JSON exportée.</string>
+    <string name="msg_import_unreadable">Impossible de lire le fichier de sauvegarde sélectionné.</string>
+    <string name="msg_import_too_large">Le fichier dépasse la limite de sécurité de 2 Mo.</string>
+    <string name="msg_pdf_ready">Rapport d\'audit PDF prêt.</string>
+</resources>
