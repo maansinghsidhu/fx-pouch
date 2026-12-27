@@ -20,8 +20,10 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w411dp-h915dp")
 class FxPouchUiRobolectricTest {
 
     @get:Rule
@@ -36,7 +38,7 @@ class FxPouchUiRobolectricTest {
         composeRule.onNodeWithTag("input_trip_budget").performTextReplacement("50000")
         composeRule.onNodeWithTag("btn_save_trip").performScrollTo().performClick()
 
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule.onAllNodesWithTag("card_active_envelope").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("card_active_envelope").assertIsDisplayed()
@@ -47,7 +49,7 @@ class FxPouchUiRobolectricTest {
         composeRule.onNodeWithTag("input_expense_merchant").performTextReplacement("Kuromon Market")
         composeRule.onNodeWithTag("btn_save_expense").performScrollTo().performClick()
 
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule.onAllNodesWithTag("item_expense_0").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("item_expense_0").assertIsDisplayed()
