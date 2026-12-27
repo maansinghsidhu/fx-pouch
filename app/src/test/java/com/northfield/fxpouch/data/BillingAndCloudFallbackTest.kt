@@ -10,6 +10,7 @@ import com.northfield.fxpouch.data.local.PreferencesStore
 import com.northfield.fxpouch.data.sync.CloudSyncRepository
 import com.northfield.fxpouch.domain.model.ExpenseCategory
 import kotlinx.coroutines.test.runTest
+import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -28,11 +29,16 @@ class BillingAndCloudFallbackTest {
         val repo = ReceiptOcrRepository(context)
         assertFalse(repo.isLiveFirebaseAvailable())
 
+        val jsonPayload = JSONObject()
+            .put("merchant", "Cafe de Flore")
+            .put("currencyCode", "EUR")
+            .put("totalLocalAmount", 18.4)
+            .put("taxOrTipLocal", 2.1)
+            .put("atmFeeLocal", 0)
+            .put("category", "FOOD")
+            .toString()
         val parsed = repo.parseGeminiJson(
-            rawResponse = """```json
-                {"merchant":"Cafe de Flore","currencyCode":"EUR",
-                "totalLocalAmount":18.4,"taxOrTipLocal":2.1,"atmFeeLocal":0,"category":"FOOD"}
-                ```""".trimIndent(),
+            rawResponse = "```json\n$jsonPayload\n```",
             fallbackCurrencyCode = "USD",
             usedLiveAi = true,
         )
@@ -66,19 +72,23 @@ class BillingAndCloudFallbackTest {
         val prefs = PreferencesStore(context)
         val billing = BillingRepository(context, prefs)
 
-        val pendingJson =
-            """{"productId":"${BillingPlan.YEARLY.productId}","purchaseState":4,""" +
-                """"acknowledged":false,"purchaseToken":"tok-pend"}"""
-        val pendingPurchase = Purchase(pendingJson, "sig")
-        billing.handlePurchases(listOf(pendingPurchase), notifyIfEmpty = false)
+        val pendingJson = JSONObject()
+            .put("productId", BillingPlan.YEARLY.productId)
+            .put("purchaseState", 4)
+            .put("acknowledged", false)
+            .put("purchaseToken", "tok-pend")
+            .toString()
+        billing.handlePurchases(listOf(Purchase(pendingJson, "sig")), notifyIfEmpty = false)
         assertFalse(billing.state.value.isPlayEntitled)
         assertTrue(billing.state.value.hasPendingPurchase)
 
-        val boughtJson =
-            """{"productId":"${BillingPlan.LIFETIME.productId}","purchaseState":1,""" +
-                """"acknowledged":true,"purchaseToken":"tok-ok"}"""
-        val boughtPurchase = Purchase(boughtJson, "sig")
-        billing.handlePurchases(listOf(boughtPurchase), notifyIfEmpty = true)
+        val boughtJson = JSONObject()
+            .put("productId", BillingPlan.LIFETIME.productId)
+            .put("purchaseState", 1)
+            .put("acknowledged", true)
+            .put("purchaseToken", "tok-ok")
+            .toString()
+        billing.handlePurchases(listOf(Purchase(boughtJson, "sig")), notifyIfEmpty = true)
         assertTrue(billing.state.value.isPlayEntitled)
         assertEquals(BillingPlan.LIFETIME.productId, billing.state.value.activeProductId)
     }

@@ -23,11 +23,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-enum class BillingPlan(
-    val productId: String,
-    val productType: String,
-    val fallbackPrice: String,
-) {
+enum class BillingPlan(val productId: String, val productType: String, val fallbackPrice: String) {
     MONTHLY(
         productId = "fxpouch_pro_monthly",
         productType = BillingClient.ProductType.SUBS,
