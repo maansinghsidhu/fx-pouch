@@ -18,9 +18,7 @@ class LedgerExportImportTest {
         assertEquals("'+cmd", LedgerExportImport.escapeCsvCell("+cmd"))
         assertEquals("'-10+20", LedgerExportImport.escapeCsvCell("-10+20"))
         assertEquals("'@HYPERLINK", LedgerExportImport.escapeCsvCell("@HYPERLINK"))
-        assertEquals("\"\t=1+1\"", "\"\t=1+1\"".let { LedgerExportImport.escapeCsvCell("\t=1+1") }.let {
-            if (it.startsWith("'")) it else it
-        })
+        assertEquals("'\t=1+1", LedgerExportImport.escapeCsvCell("\t=1+1"))
         assertTrue(LedgerExportImport.escapeCsvCell("\t=1+1").startsWith("'\t"))
         assertTrue(LedgerExportImport.escapeCsvCell("\r=1+1").contains("'\r"))
     }

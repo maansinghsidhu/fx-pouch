@@ -5,8 +5,10 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.unit.Density
 import com.northfield.fxpouch.MainActivity
@@ -32,18 +34,22 @@ class FxPouchUiRobolectricTest {
 
         composeRule.onNodeWithTag("input_trip_name").performTextReplacement("Osaka Ramen Tour")
         composeRule.onNodeWithTag("input_trip_budget").performTextReplacement("50000")
-        composeRule.onNodeWithTag("btn_save_trip").performClick()
+        composeRule.onNodeWithTag("btn_save_trip").performScrollTo().performClick()
 
-        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("card_active_envelope").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("card_active_envelope").assertIsDisplayed()
         composeRule.onNodeWithTag("card_runway_telemetry").assertIsDisplayed()
 
-        composeRule.onNodeWithTag("btn_envelope_log_expense").performClick()
+        composeRule.onNodeWithTag("btn_envelope_log_expense").performScrollTo().performClick()
         composeRule.onNodeWithTag("input_expense_amount").performTextReplacement("2500")
         composeRule.onNodeWithTag("input_expense_merchant").performTextReplacement("Kuromon Market")
-        composeRule.onNodeWithTag("btn_save_expense").performClick()
+        composeRule.onNodeWithTag("btn_save_expense").performScrollTo().performClick()
 
-        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("item_expense_0").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("item_expense_0").assertIsDisplayed()
     }
 
