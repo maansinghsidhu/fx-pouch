@@ -20,24 +20,18 @@ object LedgerExportImport {
         encodeDefaults = true
     }
 
-    fun escapeCsvCell(raw: String): String {
+    private val formulaPrefixes = listOf("=", "+", "-", "@")
+
+    private fun startsWithFormulaPrefix(raw: String): Boolean {
         val trimmedStart = raw.trimStart()
-        val formulaProtected = if (
-            trimmedStart.startsWith("=") ||
-            trimmedStart.startsWith("+") ||
-            trimmedStart.startsWith("-") ||
-            trimmedStart.startsWith("@") ||
+        return formulaPrefixes.any { trimmedStart.startsWith(it) } ||
             raw.startsWith("\t") ||
             raw.startsWith("\r")
-        ) {
-            "'$raw"
-        } else {
-            raw
-        }
-        val needsQuoting = formulaProtected.contains(',') ||
-            formulaProtected.contains('"') ||
-            formulaProtected.contains('\n') ||
-            formulaProtected.contains('\r')
+    }
+
+    fun escapeCsvCell(raw: String): String {
+        val formulaProtected = if (startsWithFormulaPrefix(raw)) "'$raw" else raw
+        val needsQuoting = listOf(",", "\"", "\n", "\r").any { formulaProtected.contains(it) }
         return if (needsQuoting) {
             "\"${formulaProtected.replace("\"", "\"\"")}\""
         } else {

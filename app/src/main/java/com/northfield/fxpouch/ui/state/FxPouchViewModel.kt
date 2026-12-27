@@ -511,15 +511,19 @@ class FxPouchViewModel @JvmOverloads constructor(
 
     fun generateActiveTripPdf(): File? {
         val state = uiState.value
-        val trip = state.activeTrip ?: return null
-        val metrics = state.runwayMetrics ?: return null
-        return AndroidPdfExporter.generateAuditReportPdf(
-            context = getApplication(),
-            trip = trip,
-            envelopes = state.activeEnvelopes,
-            expenses = state.activeExpenses,
-            metrics = metrics,
-        )
+        val trip = state.activeTrip
+        val metrics = state.runwayMetrics
+        return if (trip != null && metrics != null) {
+            AndroidPdfExporter.generateAuditReportPdf(
+                context = getApplication(),
+                trip = trip,
+                envelopes = state.activeEnvelopes,
+                expenses = state.activeExpenses,
+                metrics = metrics,
+            )
+        } else {
+            null
+        }
     }
 
     fun setThemePreference(theme: ThemePreference) {

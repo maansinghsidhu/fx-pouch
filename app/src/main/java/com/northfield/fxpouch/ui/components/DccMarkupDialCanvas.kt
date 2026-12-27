@@ -44,20 +44,8 @@ fun DccMarkupDialCanvas(
     localCurrency: String,
     modifier: Modifier = Modifier,
 ) {
-    // Map markup percentage [-2% .. +15%] to [0f .. 1f]
-    val normalized = ((evaluation.dccMarkupPercent.toFloat() + 2f) / 17f).coerceIn(0f, 1f)
-    val animatedNeedle by animateFloatAsState(
-        targetValue = normalized,
-        animationSpec = tween(durationMillis = 380),
-        label = "dccNeedle",
-    )
-
     val tealColor = MaterialTheme.colorScheme.primary
-    val amberColor = MaterialTheme.colorScheme.tertiary
     val crimsonColor = MaterialTheme.colorScheme.secondary
-    val trackBg = MaterialTheme.colorScheme.surfaceContainerHighest
-    val inkColor = MaterialTheme.colorScheme.onSurface
-
     val homeSymbol = CurrencyCatalog.symbolFor(homeCurrency)
     val localSymbol = CurrencyCatalog.symbolFor(localCurrency)
 
@@ -76,196 +64,235 @@ fun DccMarkupDialCanvas(
             modifier = Modifier.padding(18.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(175.dp),
-                contentAlignment = Alignment.BottomCenter,
-            ) {
-                Canvas(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(165.dp)
-                        .testTag("canvas_dcc_dial"),
-                ) {
-                    val strokeW = 18.dp.toPx()
-                    val diameter = (size.width * 0.72f).coerceAtMost(size.height * 1.65f)
-                    val topLeft = Offset(
-                        x = (size.width - diameter) / 2f,
-                        y = size.height - diameter / 2f - 12.dp.toPx(),
-                    )
-                    val arcSize = Size(diameter, diameter)
-
-                    drawArc(
-                        color = trackBg,
-                        startAngle = 180f,
-                        sweepAngle = 180f,
-                        useCenter = false,
-                        topLeft = topLeft,
-                        size = arcSize,
-                        style = Stroke(width = strokeW, cap = StrokeCap.Round),
-                    )
-                    // Fair zone (-2% .. +1.5% -> ~38 deg)
-                    drawArc(
-                        color = tealColor,
-                        startAngle = 180f,
-                        sweepAngle = 38f,
-                        useCenter = false,
-                        topLeft = topLeft,
-                        size = arcSize,
-                        style = Stroke(width = strokeW, cap = StrokeCap.Butt),
-                    )
-                    // Caution zone (+1.5% .. +3.5% -> ~22 deg)
-                    drawArc(
-                        color = amberColor,
-                        startAngle = 218f,
-                        sweepAngle = 24f,
-                        useCenter = false,
-                        topLeft = topLeft,
-                        size = arcSize,
-                        style = Stroke(width = strokeW, cap = StrokeCap.Butt),
-                    )
-                    // DCC Trap zone (+3.5% .. +15% -> 118 deg)
-                    drawArc(
-                        color = crimsonColor,
-                        startAngle = 242f,
-                        sweepAngle = 118f,
-                        useCenter = false,
-                        topLeft = topLeft,
-                        size = arcSize,
-                        style = Stroke(width = strokeW, cap = StrokeCap.Round),
-                    )
-
-                    // Needle angle: 180 deg (left) to 360 deg (right)
-                    val angleDeg = 180f + animatedNeedle * 180f
-                    val angleRad = angleDeg * (PI / 180.0)
-                    val center = Offset(
-                        x = topLeft.x + diameter / 2f,
-                        y = topLeft.y + diameter / 2f,
-                    )
-                    val needleLen = (diameter / 2f) - strokeW * 0.7f
-                    val tip = Offset(
-                        x = center.x + (needleLen * cos(angleRad)).toFloat(),
-                        y = center.y + (needleLen * sin(angleRad)).toFloat(),
-                    )
-                    drawLine(
-                        color = inkColor,
-                        start = center,
-                        end = tip,
-                        strokeWidth = 4.dp.toPx(),
-                        cap = StrokeCap.Round,
-                    )
-                    drawCircle(
-                        color = if (evaluation.shouldPayLocal) crimsonColor else tealColor,
-                        radius = 8.dp.toPx(),
-                        center = center,
-                    )
-                }
-
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = Modifier.padding(bottom = 24.dp),
-                ) {
-                    Text(
-                        text = "%+.2f%%".format(evaluation.dccMarkupPercent),
-                        style = FxNumericDisplayStyle,
-                        color = if (evaluation.shouldPayLocal) crimsonColor else tealColor,
-                        modifier = Modifier.testTag("text_dcc_markup_pct"),
-                    )
-                    Text(
-                        text = stringResource(R.string.dcc_dial_markup_caption),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-
+            DccGaugeArc(evaluation = evaluation)
             Spacer(Modifier.height(10.dp))
+            DccVerdictBanner(
+                evaluation = evaluation,
+                homeCurrency = homeCurrency,
+                localCurrency = localCurrency,
+                homeSymbol = homeSymbol,
+                localSymbol = localSymbol,
+            )
+            Spacer(Modifier.height(10.dp))
+            DccComparisonFooter(
+                evaluation = evaluation,
+                homeCurrency = homeCurrency,
+                homeSymbol = homeSymbol,
+            )
+        }
+    }
+}
 
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp),
-                color = if (evaluation.shouldPayLocal) {
-                    MaterialTheme.colorScheme.secondaryContainer
+@Composable
+private fun DccGaugeArc(evaluation: DccEvaluation) {
+    val normalized = ((evaluation.dccMarkupPercent.toFloat() + 2f) / 17f).coerceIn(0f, 1f)
+    val animatedNeedle by animateFloatAsState(
+        targetValue = normalized,
+        animationSpec = tween(durationMillis = 380),
+        label = "dccNeedle",
+    )
+
+    val tealColor = MaterialTheme.colorScheme.primary
+    val amberColor = MaterialTheme.colorScheme.tertiary
+    val crimsonColor = MaterialTheme.colorScheme.secondary
+    val trackBg = MaterialTheme.colorScheme.surfaceContainerHighest
+    val inkColor = MaterialTheme.colorScheme.onSurface
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(175.dp),
+        contentAlignment = Alignment.BottomCenter,
+    ) {
+        Canvas(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(165.dp)
+                .testTag("canvas_dcc_dial"),
+        ) {
+            val strokeW = 18.dp.toPx()
+            val diameter = (size.width * 0.72f).coerceAtMost(size.height * 1.65f)
+            val topLeft = Offset(
+                x = (size.width - diameter) / 2f,
+                y = size.height - diameter / 2f - 12.dp.toPx(),
+            )
+            val arcSize = Size(diameter, diameter)
+
+            drawArc(
+                color = trackBg,
+                startAngle = 180f,
+                sweepAngle = 180f,
+                useCenter = false,
+                topLeft = topLeft,
+                size = arcSize,
+                style = Stroke(width = strokeW, cap = StrokeCap.Round),
+            )
+            drawArc(
+                color = tealColor,
+                startAngle = 180f,
+                sweepAngle = 38f,
+                useCenter = false,
+                topLeft = topLeft,
+                size = arcSize,
+                style = Stroke(width = strokeW, cap = StrokeCap.Butt),
+            )
+            drawArc(
+                color = amberColor,
+                startAngle = 218f,
+                sweepAngle = 24f,
+                useCenter = false,
+                topLeft = topLeft,
+                size = arcSize,
+                style = Stroke(width = strokeW, cap = StrokeCap.Butt),
+            )
+            drawArc(
+                color = crimsonColor,
+                startAngle = 242f,
+                sweepAngle = 118f,
+                useCenter = false,
+                topLeft = topLeft,
+                size = arcSize,
+                style = Stroke(width = strokeW, cap = StrokeCap.Round),
+            )
+
+            val angleDeg = 180f + animatedNeedle * 180f
+            val angleRad = angleDeg * (PI / 180.0)
+            val center = Offset(
+                x = topLeft.x + diameter / 2f,
+                y = topLeft.y + diameter / 2f,
+            )
+            val needleLen = (diameter / 2f) - strokeW * 0.7f
+            val tip = Offset(
+                x = center.x + (needleLen * cos(angleRad)).toFloat(),
+                y = center.y + (needleLen * sin(angleRad)).toFloat(),
+            )
+            drawLine(
+                color = inkColor,
+                start = center,
+                end = tip,
+                strokeWidth = 4.dp.toPx(),
+                cap = StrokeCap.Round,
+            )
+            drawCircle(
+                color = if (evaluation.shouldPayLocal) crimsonColor else tealColor,
+                radius = 8.dp.toPx(),
+                center = center,
+            )
+        }
+
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.padding(bottom = 24.dp),
+        ) {
+            Text(
+                text = "%+.2f%%".format(evaluation.dccMarkupPercent),
+                style = FxNumericDisplayStyle,
+                color = if (evaluation.shouldPayLocal) crimsonColor else tealColor,
+                modifier = Modifier.testTag("text_dcc_markup_pct"),
+            )
+            Text(
+                text = stringResource(R.string.dcc_dial_markup_caption),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Composable
+private fun DccVerdictBanner(
+    evaluation: DccEvaluation,
+    homeCurrency: String,
+    localCurrency: String,
+    homeSymbol: String,
+    localSymbol: String,
+) {
+    val bgColor = if (evaluation.shouldPayLocal) {
+        MaterialTheme.colorScheme.secondaryContainer
+    } else {
+        MaterialTheme.colorScheme.primaryContainer
+    }
+    val textColor = if (evaluation.shouldPayLocal) {
+        MaterialTheme.colorScheme.onSecondaryContainer
+    } else {
+        MaterialTheme.colorScheme.onPrimaryContainer
+    }
+
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(14.dp),
+        color = bgColor,
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(
+                text = stringResource(
+                    if (evaluation.shouldPayLocal) {
+                        R.string.dcc_verdict_pay_local
+                    } else {
+                        R.string.dcc_verdict_fair
+                    },
+                    localCurrency,
+                ),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = textColor,
+                modifier = Modifier.testTag("text_dcc_verdict"),
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = if (evaluation.shouldPayLocal) {
+                    stringResource(
+                        R.string.dcc_loss_savings_format,
+                        "$homeSymbol${"%.2f".format(evaluation.dccHiddenCostHome)} $homeCurrency",
+                        "$localSymbol${"%,.0f".format(evaluation.localBillAmount)} $localCurrency",
+                    )
                 } else {
-                    MaterialTheme.colorScheme.primaryContainer
+                    stringResource(
+                        R.string.dcc_fair_detail_format,
+                        "$homeSymbol${"%.2f".format(evaluation.trueMidMarketHome)} $homeCurrency",
+                    )
                 },
-            ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Text(
-                        text = stringResource(
-                            if (evaluation.shouldPayLocal) {
-                                R.string.dcc_verdict_pay_local
-                            } else {
-                                R.string.dcc_verdict_fair
-                            },
-                            localCurrency,
-                        ),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = if (evaluation.shouldPayLocal) {
-                            MaterialTheme.colorScheme.onSecondaryContainer
-                        } else {
-                            MaterialTheme.colorScheme.onPrimaryContainer
-                        },
-                        modifier = Modifier.testTag("text_dcc_verdict"),
-                    )
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        text = if (evaluation.shouldPayLocal) {
-                            stringResource(
-                                R.string.dcc_loss_savings_format,
-                                "$homeSymbol${"%.2f".format(evaluation.dccHiddenCostHome)} $homeCurrency",
-                                "$localSymbol${"%,.0f".format(evaluation.localBillAmount)} $localCurrency",
-                            )
-                        } else {
-                            stringResource(
-                                R.string.dcc_fair_detail_format,
-                                "$homeSymbol${"%.2f".format(evaluation.trueMidMarketHome)} $homeCurrency",
-                            )
-                        },
-                        style = FxNumericBodyStyle,
-                        color = if (evaluation.shouldPayLocal) {
-                            MaterialTheme.colorScheme.onSecondaryContainer
-                        } else {
-                            MaterialTheme.colorScheme.onPrimaryContainer
-                        },
-                    )
-                }
-            }
+                style = FxNumericBodyStyle,
+                color = textColor,
+            )
+        }
+    }
+}
 
-            Spacer(Modifier.height(10.dp))
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Column {
-                    Text(
-                        text = stringResource(R.string.dcc_true_mid_label),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Text(
-                        text = "$homeSymbol${"%.2f".format(evaluation.trueMidMarketHome)} $homeCurrency",
-                        style = FxNumericBodyStyle,
-                    )
-                }
-                Column(horizontalAlignment = Alignment.End) {
-                    Text(
-                        text = stringResource(R.string.dcc_bank_fee_total_label),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Text(
-                        text = "$homeSymbol${"%.2f".format(evaluation.cardWithBankFeeHome)} $homeCurrency",
-                        style = FxNumericBodyStyle,
-                    )
-                }
-            }
+@Composable
+private fun DccComparisonFooter(
+    evaluation: DccEvaluation,
+    homeCurrency: String,
+    homeSymbol: String,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Column {
+            Text(
+                text = stringResource(R.string.dcc_true_mid_label),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                text = "$homeSymbol${"%.2f".format(evaluation.trueMidMarketHome)} $homeCurrency",
+                style = FxNumericBodyStyle,
+            )
+        }
+        Column(horizontalAlignment = Alignment.End) {
+            Text(
+                text = stringResource(R.string.dcc_bank_fee_total_label),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                text = "$homeSymbol${"%.2f".format(evaluation.cardWithBankFeeHome)} $homeCurrency",
+                style = FxNumericBodyStyle,
+            )
         }
     }
 }

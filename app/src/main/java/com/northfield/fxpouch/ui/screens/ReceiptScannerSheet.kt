@@ -76,7 +76,6 @@ fun ReceiptScannerSheet(
     onApplyToExpense: () -> Unit,
 ) {
     val context = LocalContext.current
-    val lifecycleOwner = LocalLifecycleOwner.current
     var hasCameraPermission by remember {
         mutableStateOf(
             ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
@@ -124,106 +123,14 @@ fun ReceiptScannerSheet(
             )
 
             if (!isProUnlocked) {
-                Surface(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(16.dp),
-                    color = MaterialTheme.colorScheme.tertiaryContainer,
-                ) {
-                    Column(
-                        modifier = Modifier.padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        Text(
-                            text = stringResource(R.string.scanner_pro_gate_body),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onTertiaryContainer,
-                        )
-                        Button(
-                            onClick = onUnlockPro,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .defaultMinSize(minHeight = 48.dp)
-                                .testTag("btn_scanner_unlock_pro"),
-                        ) {
-                            Icon(
-                                imageVector = Icons.Outlined.WorkspacePremium,
-                                contentDescription = null,
-                                modifier = Modifier.size(18.dp),
-                            )
-                            Spacer(Modifier.size(6.dp))
-                            Text(text = stringResource(R.string.action_unlock_pro))
-                        }
-                    }
-                }
+                ScannerProGateCard(onUnlockPro = onUnlockPro)
             } else {
                 if (hasCameraPermission) {
-                    Surface(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(180.dp),
-                        shape = RoundedCornerShape(16.dp),
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                    ) {
-                        AndroidView(
-                            factory = { ctx ->
-                                val previewView = PreviewView(ctx)
-                                val cameraProviderFuture = ProcessCameraProvider.getInstance(ctx)
-                                cameraProviderFuture.addListener(
-                                    {
-                                        runCatching {
-                                            val provider = cameraProviderFuture.get()
-                                            val preview = Preview.Builder().build().also {
-                                                it.surfaceProvider = previewView.surfaceProvider
-                                            }
-                                            provider.unbindAll()
-                                            provider.bindToLifecycle(
-                                                lifecycleOwner,
-                                                CameraSelector.DEFAULT_BACK_CAMERA,
-                                                preview,
-                                                imageCapture,
-                                            )
-                                        }
-                                    },
-                                    ContextCompat.getMainExecutor(ctx),
-                                )
-                                previewView
-                            },
-                            modifier = Modifier.fillMaxWidth(),
-                        )
-                    }
-                    Button(
-                        onClick = {
-                            val outFile = File(context.cacheDir, "fx_receipt_capture.jpg")
-                            val options = ImageCapture.OutputFileOptions.Builder(outFile).build()
-                            imageCapture.takePicture(
-                                options,
-                                ContextCompat.getMainExecutor(context),
-                                object : ImageCapture.OnImageSavedCallback {
-                                    override fun onImageSaved(outputFileResults: ImageCapture.OutputFileResults) {
-                                        val bmp = BitmapFactory.decodeFile(outFile.absolutePath)
-                                        onCaptureBitmap(bmp)
-                                    }
-
-                                    override fun onError(exception: ImageCaptureException) {
-                                        onCaptureBitmap(null)
-                                    }
-                                },
-                            )
-                        },
-                        enabled = !isScanning,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .defaultMinSize(minHeight = 48.dp)
-                            .testTag("btn_capture_receipt"),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.CameraAlt,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp),
-                        )
-                        Spacer(Modifier.size(8.dp))
-                        Text(text = stringResource(R.string.action_capture_receipt))
-                    }
+                    CameraReceiptPreviewCard(
+                        imageCapture = imageCapture,
+                        isScanning = isScanning,
+                        onCaptureBitmap = onCaptureBitmap,
+                    )
                 } else {
                     FilledTonalButton(
                         onClick = { permissionLauncher.launch(Manifest.permission.CAMERA) },
@@ -269,46 +176,164 @@ fun ReceiptScannerSheet(
                 }
 
                 if (lastResult != null) {
-                    Surface(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("card_receipt_result"),
-                        shape = RoundedCornerShape(16.dp),
-                        color = MaterialTheme.colorScheme.primaryContainer,
-                    ) {
-                        Column(
-                            modifier = Modifier.padding(14.dp),
-                            verticalArrangement = Arrangement.spacedBy(6.dp),
-                        ) {
-                            Text(
-                                text = "${lastResult.merchant} (${lastResult.confidenceLabel})",
-                                style = MaterialTheme.typography.titleSmall,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer,
-                            )
-                            Text(
-                                text = "%.2f %s • Tax/Tip: %.2f • ATM Fee: %.2f".format(
-                                    lastResult.totalLocalAmount,
-                                    lastResult.currencyCode,
-                                    lastResult.taxOrTipLocal,
-                                    lastResult.atmFeeLocal,
-                                ),
-                                style = FxNumericBodyStyle,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer,
-                            )
-                            Button(
-                                onClick = onApplyToExpense,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .defaultMinSize(minHeight = 48.dp)
-                                    .testTag("btn_use_scanned_receipt"),
-                            ) {
-                                Text(text = stringResource(R.string.action_apply_receipt_to_log))
-                            }
-                        }
-                    }
+                    ExtractedReceiptCard(result = lastResult, onApplyToExpense = onApplyToExpense)
                 }
             }
             Spacer(Modifier.height(10.dp))
+        }
+    }
+}
+
+@Composable
+private fun ScannerProGateCard(onUnlockPro: () -> Unit) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.tertiaryContainer,
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.scanner_pro_gate_body),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onTertiaryContainer,
+            )
+            Button(
+                onClick = onUnlockPro,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .defaultMinSize(minHeight = 48.dp)
+                    .testTag("btn_scanner_unlock_pro"),
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.WorkspacePremium,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                )
+                Spacer(Modifier.size(6.dp))
+                Text(text = stringResource(R.string.action_unlock_pro))
+            }
+        }
+    }
+}
+
+@Composable
+private fun CameraReceiptPreviewCard(
+    imageCapture: ImageCapture,
+    isScanning: Boolean,
+    onCaptureBitmap: (Bitmap?) -> Unit,
+) {
+    val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
+
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(180.dp),
+        shape = RoundedCornerShape(16.dp),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        AndroidView(
+            factory = { ctx ->
+                val previewView = PreviewView(ctx)
+                val cameraProviderFuture = ProcessCameraProvider.getInstance(ctx)
+                cameraProviderFuture.addListener(
+                    {
+                        runCatching {
+                            val provider = cameraProviderFuture.get()
+                            val preview = Preview.Builder().build().also {
+                                it.surfaceProvider = previewView.surfaceProvider
+                            }
+                            provider.unbindAll()
+                            provider.bindToLifecycle(
+                                lifecycleOwner,
+                                CameraSelector.DEFAULT_BACK_CAMERA,
+                                preview,
+                                imageCapture,
+                            )
+                        }
+                    },
+                    ContextCompat.getMainExecutor(ctx),
+                )
+                previewView
+            },
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+
+    Button(
+        onClick = {
+            val outFile = File(context.cacheDir, "fx_receipt_capture.jpg")
+            val options = ImageCapture.OutputFileOptions.Builder(outFile).build()
+            imageCapture.takePicture(
+                options,
+                ContextCompat.getMainExecutor(context),
+                object : ImageCapture.OnImageSavedCallback {
+                    override fun onImageSaved(outputFileResults: ImageCapture.OutputFileResults) {
+                        val bmp = BitmapFactory.decodeFile(outFile.absolutePath)
+                        onCaptureBitmap(bmp)
+                    }
+
+                    override fun onError(exception: ImageCaptureException) {
+                        onCaptureBitmap(null)
+                    }
+                },
+            )
+        },
+        enabled = !isScanning,
+        modifier = Modifier
+            .fillMaxWidth()
+            .defaultMinSize(minHeight = 48.dp)
+            .testTag("btn_capture_receipt"),
+    ) {
+        Icon(imageVector = Icons.Outlined.CameraAlt, contentDescription = null, modifier = Modifier.size(18.dp))
+        Spacer(Modifier.size(8.dp))
+        Text(text = stringResource(R.string.action_capture_receipt))
+    }
+}
+
+@Composable
+private fun ExtractedReceiptCard(
+    result: ReceiptExtractionResult,
+    onApplyToExpense: () -> Unit,
+) {
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("card_receipt_result"),
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.primaryContainer,
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Text(
+                text = "${result.merchant} (${result.confidenceLabel})",
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
+            Text(
+                text = "%.2f %s • Tax/Tip: %.2f • ATM Fee: %.2f".format(
+                    result.totalLocalAmount,
+                    result.currencyCode,
+                    result.taxOrTipLocal,
+                    result.atmFeeLocal,
+                ),
+                style = FxNumericBodyStyle,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
+            Button(
+                onClick = onApplyToExpense,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .defaultMinSize(minHeight = 48.dp)
+                    .testTag("btn_use_scanned_receipt"),
+            ) {
+                Text(text = stringResource(R.string.action_apply_receipt_to_log))
+            }
         }
     }
 }

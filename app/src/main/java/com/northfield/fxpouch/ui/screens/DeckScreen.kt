@@ -39,6 +39,8 @@ import androidx.compose.ui.unit.dp
 import com.northfield.fxpouch.R
 import com.northfield.fxpouch.domain.model.CurrencyCatalog
 import com.northfield.fxpouch.domain.model.FxExpense
+import com.northfield.fxpouch.domain.model.Trip
+import com.northfield.fxpouch.domain.model.TripRunwayMetrics
 import com.northfield.fxpouch.ui.components.CardStackEnvelopeDeck
 import com.northfield.fxpouch.ui.components.SplitCurrencySliderCanvas
 import com.northfield.fxpouch.ui.state.FxPouchUiState
@@ -47,7 +49,6 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun DeckScreen(
     uiState: FxPouchUiState,
@@ -65,15 +66,9 @@ fun DeckScreen(
 ) {
     val activeTrip = uiState.activeTrip
     if (activeTrip == null) {
-        EmptyPassportDeck(
-            onCreateTrip = onCreateTrip,
-            modifier = modifier,
-        )
+        EmptyPassportDeck(onCreateTrip = onCreateTrip, modifier = modifier)
         return
     }
-
-    val homeSym = CurrencyCatalog.symbolFor(activeTrip.homeCurrency)
-    val metrics = uiState.runwayMetrics
 
     LazyColumn(
         modifier = modifier.fillMaxSize(),
@@ -81,137 +76,17 @@ fun DeckScreen(
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         item {
-            FlowRow(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                uiState.trips.forEach { trip ->
-                    val selected = trip.id == activeTrip.id
-                    Surface(
-                        onClick = { onSelectTrip(trip.id) },
-                        modifier = Modifier
-                            .defaultMinSize(minHeight = 48.dp)
-                            .testTag("chip_trip_${trip.id}"),
-                        shape = RoundedCornerShape(12.dp),
-                        color = if (selected) {
-                            MaterialTheme.colorScheme.primary
-                        } else {
-                            MaterialTheme.colorScheme.surfaceContainerLow
-                        },
-                        border = BorderStroke(
-                            1.dp,
-                            if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
-                        ),
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        ) {
-                            Icon(
-                                imageVector = Icons.Outlined.FlightTakeoff,
-                                contentDescription = null,
-                                modifier = Modifier.size(16.dp),
-                                tint = if (selected) {
-                                    MaterialTheme.colorScheme.onPrimary
-                                } else {
-                                    MaterialTheme.colorScheme.onSurfaceVariant
-                                },
-                            )
-                            Text(
-                                text = "${trip.name} (${trip.homeCurrency})",
-                                style = MaterialTheme.typography.labelLarge,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                color = if (selected) {
-                                    MaterialTheme.colorScheme.onPrimary
-                                } else {
-                                    MaterialTheme.colorScheme.onSurface
-                                },
-                            )
-                        }
-                    }
-                }
-                Surface(
-                    onClick = onCreateTrip,
-                    modifier = Modifier
-                        .defaultMinSize(minHeight = 48.dp)
-                        .testTag("btn_new_trip"),
-                    shape = RoundedCornerShape(12.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainerLowest,
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.Add,
-                            contentDescription = null,
-                            modifier = Modifier.size(16.dp),
-                        )
-                        Text(
-                            text = stringResource(R.string.action_new_trip),
-                            style = MaterialTheme.typography.labelLarge,
-                        )
-                    }
-                }
-            }
+            TripSelectorBar(
+                trips = uiState.trips,
+                activeTrip = activeTrip,
+                onSelectTrip = onSelectTrip,
+                onCreateTrip = onCreateTrip,
+            )
         }
 
-        if (metrics != null) {
+        uiState.runwayMetrics?.let { metrics ->
             item {
-                val localSym = CurrencyCatalog.symbolFor(metrics.primaryLocalCurrency)
-                Surface(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("card_runway_telemetry"),
-                    shape = RoundedCornerShape(18.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainerLow,
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                ) {
-                    Column(
-                        modifier = Modifier.padding(14.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                        ) {
-                            TelemetryStat(
-                                label = stringResource(R.string.metric_remaining_home),
-                                value = "$homeSym${"%,.2f".format(metrics.totalRemainingHome)}",
-                                modifier = Modifier.weight(1f),
-                            )
-                            TelemetryStat(
-                                label = stringResource(R.string.metric_daily_allowance),
-                                value = "$localSym${"%,.0f".format(metrics.todayAllowanceLocal)} " +
-                                    metrics.primaryLocalCurrency,
-                                modifier = Modifier.weight(1f),
-                            )
-                        }
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                        ) {
-                            TelemetryStat(
-                                label = stringResource(R.string.metric_burn_rate),
-                                value = "$homeSym${"%.2f".format(metrics.avgDailyBurnHome)}/d",
-                                modifier = Modifier.weight(1f),
-                            )
-                            TelemetryStat(
-                                label = stringResource(R.string.metric_runway_days),
-                                value = stringResource(
-                                    R.string.metric_runway_days_value,
-                                    "%.1f".format(metrics.runwayDays),
-                                ),
-                                modifier = Modifier.weight(1f),
-                            )
-                        }
-                    }
-                }
+                RunwayTelemetryCard(homeCurrency = activeTrip.homeCurrency, metrics = metrics)
             }
         }
 
@@ -242,30 +117,7 @@ fun DeckScreen(
             }
         } else {
             item {
-                Surface(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(18.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainerLowest,
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                ) {
-                    Column(
-                        modifier = Modifier.padding(18.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        Text(
-                            text = stringResource(R.string.empty_envelopes_title),
-                            style = MaterialTheme.typography.titleMedium,
-                        )
-                        Button(
-                            onClick = onAddEnvelope,
-                            modifier = Modifier
-                                .defaultMinSize(minHeight = 48.dp)
-                                .testTag("btn_add_envelope"),
-                        ) {
-                            Text(text = stringResource(R.string.action_add_envelope))
-                        }
-                    }
-                }
+                EmptyEnvelopesCard(onAddEnvelope = onAddEnvelope)
             }
         }
 
@@ -304,6 +156,181 @@ fun DeckScreen(
                     index = idx,
                     onDelete = { onDeleteExpense(expense) },
                 )
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun TripSelectorBar(
+    trips: List<Trip>,
+    activeTrip: Trip,
+    onSelectTrip: (String) -> Unit,
+    onCreateTrip: () -> Unit,
+) {
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        trips.forEach { trip ->
+            val selected = trip.id == activeTrip.id
+            val borderCol = if (selected) {
+                MaterialTheme.colorScheme.primary
+            } else {
+                MaterialTheme.colorScheme.outlineVariant
+            }
+            Surface(
+                onClick = { onSelectTrip(trip.id) },
+                modifier = Modifier
+                    .defaultMinSize(minHeight = 48.dp)
+                    .testTag("chip_trip_${trip.id}"),
+                shape = RoundedCornerShape(12.dp),
+                color = if (selected) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.surfaceContainerLow
+                },
+                border = BorderStroke(1.dp, borderCol),
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.FlightTakeoff,
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp),
+                        tint = if (selected) {
+                            MaterialTheme.colorScheme.onPrimary
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        },
+                    )
+                    Text(
+                        text = "${trip.name} (${trip.homeCurrency})",
+                        style = MaterialTheme.typography.labelLarge,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        color = if (selected) {
+                            MaterialTheme.colorScheme.onPrimary
+                        } else {
+                            MaterialTheme.colorScheme.onSurface
+                        },
+                    )
+                }
+            }
+        }
+        Surface(
+            onClick = onCreateTrip,
+            modifier = Modifier
+                .defaultMinSize(minHeight = 48.dp)
+                .testTag("btn_new_trip"),
+            shape = RoundedCornerShape(12.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerLowest,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        ) {
+            Row(
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.Add,
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp),
+                )
+                Text(
+                    text = stringResource(R.string.action_new_trip),
+                    style = MaterialTheme.typography.labelLarge,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun RunwayTelemetryCard(
+    homeCurrency: String,
+    metrics: TripRunwayMetrics,
+) {
+    val homeSym = CurrencyCatalog.symbolFor(homeCurrency)
+    val localSym = CurrencyCatalog.symbolFor(metrics.primaryLocalCurrency)
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("card_runway_telemetry"),
+        shape = RoundedCornerShape(18.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                TelemetryStat(
+                    label = stringResource(R.string.metric_remaining_home),
+                    value = "$homeSym${"%,.2f".format(metrics.totalRemainingHome)}",
+                    modifier = Modifier.weight(1f),
+                )
+                TelemetryStat(
+                    label = stringResource(R.string.metric_daily_allowance),
+                    value = "$localSym${"%,.0f".format(metrics.todayAllowanceLocal)} " +
+                        metrics.primaryLocalCurrency,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                TelemetryStat(
+                    label = stringResource(R.string.metric_burn_rate),
+                    value = "$homeSym${"%.2f".format(metrics.avgDailyBurnHome)}/d",
+                    modifier = Modifier.weight(1f),
+                )
+                TelemetryStat(
+                    label = stringResource(R.string.metric_runway_days),
+                    value = stringResource(
+                        R.string.metric_runway_days_value,
+                        "%.1f".format(metrics.runwayDays),
+                    ),
+                    modifier = Modifier.weight(1f),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun EmptyEnvelopesCard(onAddEnvelope: () -> Unit) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(18.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLowest,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Column(
+            modifier = Modifier.padding(18.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.empty_envelopes_title),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Button(
+                onClick = onAddEnvelope,
+                modifier = Modifier
+                    .defaultMinSize(minHeight = 48.dp)
+                    .testTag("btn_add_envelope"),
+            ) {
+                Text(text = stringResource(R.string.action_add_envelope))
             }
         }
     }

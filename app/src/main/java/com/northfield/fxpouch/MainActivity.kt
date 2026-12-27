@@ -1,5 +1,6 @@
 package com.northfield.fxpouch
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -12,12 +13,10 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -67,6 +66,7 @@ import com.northfield.fxpouch.ui.state.FolioTab
 import com.northfield.fxpouch.ui.state.FxPouchUiState
 import com.northfield.fxpouch.ui.state.FxPouchViewModel
 import com.northfield.fxpouch.ui.theme.FxPouchTheme
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -86,10 +86,7 @@ class MainActivity : ComponentActivity() {
                 themePreference = uiState.preferences.themePreference,
                 useDynamicColor = uiState.preferences.useDynamicColor,
             ) {
-                FxPouchAppRoot(
-                    uiState = uiState,
-                    viewModel = viewModel,
-                )
+                FxPouchAppRoot(uiState = uiState, viewModel = viewModel)
             }
         }
     }
@@ -107,16 +104,15 @@ class MainActivity : ComponentActivity() {
     private fun handleDeepLinkIntent(intent: Intent?) {
         when (intent?.action) {
             ACTION_QUICK_LOG -> {
-                if (viewModel.uiState.value.activeEnvelopes.isNotEmpty()) {
-                    viewModel.openSheet(ActiveSheet.QUICK_EXPENSE)
+                val sheet = if (viewModel.uiState.value.activeEnvelopes.isNotEmpty()) {
+                    ActiveSheet.QUICK_EXPENSE
                 } else {
-                    viewModel.openSheet(ActiveSheet.CREATE_TRIP)
+                    ActiveSheet.CREATE_TRIP
                 }
+                viewModel.openSheet(sheet)
             }
 
-            ACTION_DCC_CHECK -> {
-                viewModel.selectTab(FolioTab.DCC_RATES)
-            }
+            ACTION_DCC_CHECK -> viewModel.selectTab(FolioTab.DCC_RATES)
         }
     }
 
@@ -143,9 +139,7 @@ fun FxPouchAppRoot(
             val csv = viewModel.buildActiveTripCsv().orEmpty()
             scope.launch(Dispatchers.IO) {
                 runCatching {
-                    context.contentResolver.openOutputStream(uri)?.use { out ->
-                        out.write(csv.toByteArray(Charsets.UTF_8))
-                    }
+                    context.contentResolver.openOutputStream(uri)?.use { it.write(csv.toByteArray(Charsets.UTF_8)) }
                 }.onSuccess {
                     viewModel.showBanner(context.getString(R.string.msg_csv_exported))
                 }
@@ -160,8 +154,8 @@ fun FxPouchAppRoot(
             scope.launch(Dispatchers.IO) {
                 val payload = viewModel.exportJsonBackup()
                 runCatching {
-                    context.contentResolver.openOutputStream(uri)?.use { out ->
-                        out.write(payload.toByteArray(Charsets.UTF_8))
+                    context.contentResolver.openOutputStream(uri)?.use {
+                        it.write(payload.toByteArray(Charsets.UTF_8))
                     }
                 }.onSuccess {
                     viewModel.showBanner(context.getString(R.string.msg_json_exported))
@@ -178,15 +172,12 @@ fun FxPouchAppRoot(
                 val bytes = runCatching {
                     context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
                 }.getOrNull()
-                if (bytes == null) {
-                    viewModel.showBanner(context.getString(R.string.msg_import_unreadable))
-                    return@launch
+                when {
+                    bytes == null -> viewModel.showBanner(context.getString(R.string.msg_import_unreadable))
+                    bytes.size > LedgerExportImport.MAX_IMPORT_JSON_CHARS ->
+                        viewModel.showBanner(context.getString(R.string.msg_import_too_large))
+                    else -> viewModel.importJsonBackup(bytes.toString(Charsets.UTF_8))
                 }
-                if (bytes.size > LedgerExportImport.MAX_IMPORT_JSON_CHARS) {
-                    viewModel.showBanner(context.getString(R.string.msg_import_too_large))
-                    return@launch
-                }
-                viewModel.importJsonBackup(bytes.toString(Charsets.UTF_8))
             }
         }
     }
@@ -225,77 +216,103 @@ fun FxPouchAppRoot(
             )
         },
     ) { innerPadding ->
-        Column(
+        FxPouchScreenBody(
+            uiState = uiState,
+            viewModel = viewModel,
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding),
-        ) {
-            when (uiState.selectedTab) {
-                FolioTab.DECK -> DeckScreen(
-                    uiState = uiState,
-                    onCreateTrip = { viewModel.openSheet(ActiveSheet.CREATE_TRIP) },
-                    onSelectTrip = viewModel::selectTrip,
-                    onAddEnvelope = { viewModel.openSheet(ActiveSheet.CREATE_ENVELOPE) },
-                    onSelectEnvelopeIndex = viewModel::selectEnvelopeIndex,
-                    onCycleEnvelope = viewModel::cycleNextEnvelope,
-                    onEditRate = { viewModel.openSheet(ActiveSheet.RATE_OVERRIDE) },
-                    onQuickExpense = { viewModel.openSheet(ActiveSheet.QUICK_EXPENSE) },
-                    onSplitRatioChange = viewModel::updateSplitSliderRatio,
-                    onApplySplitToLog = viewModel::applySliderSplitToQuickExpense,
-                    onDeleteExpense = viewModel::deleteExpense,
-                )
+            onExportCsv = { csvLauncher.launch("fxpouch-ledger.csv") },
+            onExportJson = { jsonExportLauncher.launch("fxpouch-backup.json") },
+            onImportJson = { jsonImportLauncher.launch(arrayOf("application/json")) },
+            onExportPdf = { shareOrPromptPdf(context, scope, uiState, viewModel) },
+        )
+    }
 
-                FolioTab.DCC_RATES -> DccRatesScreen(
-                    uiState = uiState,
-                    onUpdateDccInputs = viewModel::updateDccInputs,
-                    onLoadAirportPreset = viewModel::loadAirportTrapPreset,
-                    onOpenAtmSwap = { viewModel.openSheet(ActiveSheet.ATM_EXCHANGE) },
-                    onOpenRateOverride = { viewModel.openSheet(ActiveSheet.RATE_OVERRIDE) },
-                )
+    FxPouchActiveSheets(uiState = uiState, viewModel = viewModel)
+}
 
-                FolioTab.INSIGHTS -> InsightsExportScreen(
-                    uiState = uiState,
-                    onExportCsv = { csvLauncher.launch("fxpouch-ledger.csv") },
-                    onExportJson = { jsonExportLauncher.launch("fxpouch-backup.json") },
-                    onImportJson = { jsonImportLauncher.launch(arrayOf("application/json")) },
-                    onExportPdf = {
-                        if (!uiState.preferences.isProUnlocked) {
-                            viewModel.openSheet(ActiveSheet.PAYWALL)
-                        } else {
-                            scope.launch(Dispatchers.IO) {
-                                val file = viewModel.generateActiveTripPdf()
-                                if (file != null) {
-                                    withContext(Dispatchers.Main) {
-                                        val uri = FileProvider.getUriForFile(
-                                            context,
-                                            "${context.packageName}.fileprovider",
-                                            file,
-                                        )
-                                        val share = Intent(Intent.ACTION_SEND).apply {
-                                            type = "application/pdf"
-                                            putExtra(Intent.EXTRA_STREAM, uri)
-                                            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                                        }
-                                        runCatching {
-                                            context.startActivity(
-                                                Intent.createChooser(
-                                                    share,
-                                                    context.getString(R.string.action_export_pdf_pro),
-                                                ),
-                                            )
-                                        }
-                                    }
-                                    viewModel.showBanner(context.getString(R.string.msg_pdf_ready))
-                                }
-                            }
-                        }
-                    },
-                    onOpenPaywall = { viewModel.openSheet(ActiveSheet.PAYWALL) },
+@Composable
+private fun FxPouchScreenBody(
+    uiState: FxPouchUiState,
+    viewModel: FxPouchViewModel,
+    modifier: Modifier,
+    onExportCsv: () -> Unit,
+    onExportJson: () -> Unit,
+    onImportJson: () -> Unit,
+    onExportPdf: () -> Unit,
+) {
+    Column(modifier = modifier) {
+        when (uiState.selectedTab) {
+            FolioTab.DECK -> DeckScreen(
+                uiState = uiState,
+                onCreateTrip = { viewModel.openSheet(ActiveSheet.CREATE_TRIP) },
+                onSelectTrip = viewModel::selectTrip,
+                onAddEnvelope = { viewModel.openSheet(ActiveSheet.CREATE_ENVELOPE) },
+                onSelectEnvelopeIndex = viewModel::selectEnvelopeIndex,
+                onCycleEnvelope = viewModel::cycleNextEnvelope,
+                onEditRate = { viewModel.openSheet(ActiveSheet.RATE_OVERRIDE) },
+                onQuickExpense = { viewModel.openSheet(ActiveSheet.QUICK_EXPENSE) },
+                onSplitRatioChange = viewModel::updateSplitSliderRatio,
+                onApplySplitToLog = viewModel::applySliderSplitToQuickExpense,
+                onDeleteExpense = viewModel::deleteExpense,
+            )
+
+            FolioTab.DCC_RATES -> DccRatesScreen(
+                uiState = uiState,
+                onUpdateDccInputs = viewModel::updateDccInputs,
+                onLoadAirportPreset = viewModel::loadAirportTrapPreset,
+                onOpenAtmSwap = { viewModel.openSheet(ActiveSheet.ATM_EXCHANGE) },
+                onOpenRateOverride = { viewModel.openSheet(ActiveSheet.RATE_OVERRIDE) },
+            )
+
+            FolioTab.INSIGHTS -> InsightsExportScreen(
+                uiState = uiState,
+                onExportCsv = onExportCsv,
+                onExportJson = onExportJson,
+                onImportJson = onImportJson,
+                onExportPdf = onExportPdf,
+                onOpenPaywall = { viewModel.openSheet(ActiveSheet.PAYWALL) },
+            )
+        }
+    }
+}
+
+private fun shareOrPromptPdf(
+    context: Context,
+    scope: CoroutineScope,
+    uiState: FxPouchUiState,
+    viewModel: FxPouchViewModel,
+) {
+    if (!uiState.preferences.isProUnlocked) {
+        viewModel.openSheet(ActiveSheet.PAYWALL)
+        return
+    }
+    scope.launch(Dispatchers.IO) {
+        val file = viewModel.generateActiveTripPdf() ?: return@launch
+        withContext(Dispatchers.Main) {
+            val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+            val share = Intent(Intent.ACTION_SEND).apply {
+                type = "application/pdf"
+                putExtra(Intent.EXTRA_STREAM, uri)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            runCatching {
+                context.startActivity(
+                    Intent.createChooser(share, context.getString(R.string.action_export_pdf_pro)),
                 )
             }
         }
+        viewModel.showBanner(context.getString(R.string.msg_pdf_ready))
     }
+}
 
+@Composable
+private fun FxPouchActiveSheets(
+    uiState: FxPouchUiState,
+    viewModel: FxPouchViewModel,
+) {
+    val homeCurrency = uiState.activeTrip?.homeCurrency ?: "USD"
     when (uiState.activeSheet) {
         ActiveSheet.NONE -> Unit
 
@@ -305,7 +322,7 @@ fun FxPouchAppRoot(
         )
 
         ActiveSheet.CREATE_ENVELOPE -> CreateEnvelopeSheet(
-            homeCurrency = uiState.activeTrip?.homeCurrency ?: "USD",
+            homeCurrency = homeCurrency,
             onDismiss = viewModel::dismissSheet,
             onSave = viewModel::addEnvelope,
         )
@@ -313,7 +330,7 @@ fun FxPouchAppRoot(
         ActiveSheet.QUICK_EXPENSE -> QuickExpenseSheet(
             envelopes = uiState.activeEnvelopes,
             initialEnvelopeId = uiState.selectedEnvelope?.id,
-            homeCurrency = uiState.activeTrip?.homeCurrency ?: "USD",
+            homeCurrency = homeCurrency,
             prefillAmount = uiState.prefillExpenseAmount,
             prefillMerchant = uiState.prefillExpenseMerchant,
             prefillCategory = uiState.prefillExpenseCategory,
@@ -323,7 +340,7 @@ fun FxPouchAppRoot(
 
         ActiveSheet.ATM_EXCHANGE -> AtmExchangeSheet(
             envelopes = uiState.activeEnvelopes,
-            homeCurrency = uiState.activeTrip?.homeCurrency ?: "USD",
+            homeCurrency = homeCurrency,
             onDismiss = viewModel::dismissSheet,
             onSave = viewModel::logAtmWithdrawal,
         )
@@ -331,7 +348,7 @@ fun FxPouchAppRoot(
         ActiveSheet.RATE_OVERRIDE -> uiState.selectedEnvelope?.let { env ->
             RateOverrideSheet(
                 envelope = env,
-                homeCurrency = uiState.activeTrip?.homeCurrency ?: "USD",
+                homeCurrency = homeCurrency,
                 onDismiss = viewModel::dismissSheet,
                 onSave = viewModel::updateActiveEnvelopeRates,
             )

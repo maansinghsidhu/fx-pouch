@@ -50,6 +50,9 @@ import com.northfield.fxpouch.data.billing.BillingPlan
 import com.northfield.fxpouch.data.local.ThemePreference
 import com.northfield.fxpouch.ui.state.FxPouchUiState
 
+private const val PRIVACY_URL =
+    "https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#fx-pouch"
+
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun PaywallSheet(
@@ -82,10 +85,7 @@ fun PaywallSheet(
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                 )
-                Text(
-                    text = stringResource(R.string.paywall_title),
-                    style = MaterialTheme.typography.titleLarge,
-                )
+                Text(text = stringResource(R.string.paywall_title), style = MaterialTheme.typography.titleLarge)
             }
 
             Text(
@@ -102,7 +102,6 @@ fun PaywallSheet(
                 testTag = "btn_buy_yearly",
                 onClick = { if (activity != null) onPurchasePlan(activity, BillingPlan.YEARLY) },
             )
-
             PlanOptionCard(
                 title = stringResource(R.string.plan_monthly_title),
                 subtitle = stringResource(R.string.plan_monthly_sub),
@@ -111,7 +110,6 @@ fun PaywallSheet(
                 testTag = "btn_buy_monthly",
                 onClick = { if (activity != null) onPurchasePlan(activity, BillingPlan.MONTHLY) },
             )
-
             PlanOptionCard(
                 title = stringResource(R.string.plan_lifetime_title),
                 subtitle = stringResource(R.string.plan_lifetime_sub),
@@ -139,37 +137,11 @@ fun PaywallSheet(
                 Text(text = stringResource(R.string.action_restore_purchases))
             }
 
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp),
-                color = MaterialTheme.colorScheme.surfaceContainerLow,
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 14.dp, vertical = 10.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = stringResource(R.string.label_debug_pro_preview),
-                            style = MaterialTheme.typography.titleSmall,
-                        )
-                        Text(
-                            text = stringResource(R.string.subtitle_debug_pro_preview),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    Switch(
-                        checked = uiState.preferences.debugProOverride,
-                        onCheckedChange = onToggleDebugPro,
-                        modifier = Modifier.testTag("switch_debug_pro_paywall"),
-                    )
-                }
-            }
-
+            DebugProPreviewToggleRow(
+                checked = uiState.preferences.debugProOverride,
+                testTag = "switch_debug_pro_paywall",
+                onCheckedChange = onToggleDebugPro,
+            )
             Spacer(Modifier.height(10.dp))
         }
     }
@@ -209,11 +181,7 @@ private fun PlanOptionCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                )
+                Text(text = title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.bodySmall,
@@ -225,6 +193,44 @@ private fun PlanOptionCard(
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary,
+            )
+        }
+    }
+}
+
+@Composable
+private fun DebugProPreviewToggleRow(
+    checked: Boolean,
+    testTag: String,
+    onCheckedChange: (Boolean) -> Unit,
+) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(14.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp, vertical = 10.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(R.string.label_debug_pro_preview),
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                Text(
+                    text = stringResource(R.string.subtitle_debug_pro_preview),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Switch(
+                checked = checked,
+                onCheckedChange = onCheckedChange,
+                modifier = Modifier.testTag(testTag),
             )
         }
     }
@@ -256,15 +262,9 @@ fun SettingsSyncSheet(
                 .navigationBarsPadding(),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(
-                text = stringResource(R.string.settings_title),
-                style = MaterialTheme.typography.titleLarge,
-            )
+            Text(text = stringResource(R.string.settings_title), style = MaterialTheme.typography.titleLarge)
 
-            Text(
-                text = stringResource(R.string.settings_theme_label),
-                style = MaterialTheme.typography.labelLarge,
-            )
+            Text(text = stringResource(R.string.settings_theme_label), style = MaterialTheme.typography.labelLarge)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 ThemePreference.entries.forEach { pref ->
                     FilterChip(
@@ -283,10 +283,7 @@ fun SettingsSyncSheet(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    text = stringResource(R.string.settings_dynamic_color),
-                    style = MaterialTheme.typography.bodyLarge,
-                )
+                Text(text = stringResource(R.string.settings_dynamic_color), style = MaterialTheme.typography.bodyLarge)
                 Switch(
                     checked = uiState.preferences.useDynamicColor,
                     onCheckedChange = onDynamicColorChange,
@@ -294,120 +291,20 @@ fun SettingsSyncSheet(
                 )
             }
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(R.string.label_debug_pro_preview),
-                        style = MaterialTheme.typography.bodyLarge,
-                    )
-                    Text(
-                        text = stringResource(R.string.subtitle_debug_pro_preview),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                Switch(
-                    checked = uiState.preferences.debugProOverride,
-                    onCheckedChange = onDebugProChange,
-                    modifier = Modifier.testTag("switch_debug_pro_settings"),
-                )
-            }
+            DebugProPreviewToggleRow(
+                checked = uiState.preferences.debugProOverride,
+                testTag = "switch_debug_pro_settings",
+                onCheckedChange = onDebugProChange,
+            )
 
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(16.dp),
-                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-            ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        Icon(
-                            imageVector = if (uiState.cloudState.signedInUid != null) {
-                                Icons.Outlined.CloudDone
-                            } else {
-                                Icons.Outlined.CloudUpload
-                            },
-                            contentDescription = null,
-                        )
-                        Text(
-                            text = stringResource(R.string.settings_cloud_sync_title),
-                            style = MaterialTheme.typography.titleSmall,
-                        )
-                    }
-                    Text(
-                        text = if (uiState.cloudState.signedInUid != null) {
-                            stringResource(
-                                R.string.settings_signed_in_as,
-                                uiState.cloudState.displayEmail ?: uiState.cloudState.signedInUid.orEmpty(),
-                            )
-                        } else {
-                            stringResource(R.string.settings_cloud_sync_optional_desc)
-                        },
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-
-                    if (uiState.cloudState.signedInUid == null) {
-                        Button(
-                            onClick = { if (activity != null) onSignInGoogle(activity) },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .defaultMinSize(minHeight = 48.dp)
-                                .testTag("btn_google_signin"),
-                        ) {
-                            Text(text = stringResource(R.string.action_google_signin))
-                        }
-                    } else {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            Button(
-                                onClick = {
-                                    if (uiState.preferences.isProUnlocked) {
-                                        onSyncCloud()
-                                    } else {
-                                        onOpenPaywall()
-                                    }
-                                },
-                                enabled = !uiState.cloudState.isSyncing,
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .defaultMinSize(minHeight = 48.dp)
-                                    .testTag("btn_cloud_sync"),
-                            ) {
-                                Text(text = stringResource(R.string.action_sync_now))
-                            }
-                            OutlinedButton(
-                                onClick = onSignOutGoogle,
-                                modifier = Modifier
-                                    .defaultMinSize(minHeight = 48.dp)
-                                    .testTag("btn_google_signout"),
-                            ) {
-                                Text(text = stringResource(R.string.action_sign_out))
-                            }
-                        }
-                    }
-
-                    uiState.cloudState.statusMessage?.let { status ->
-                        Text(
-                            text = status,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                    }
-                }
-            }
+            CloudBackupSection(
+                uiState = uiState,
+                activity = activity,
+                onSignInGoogle = onSignInGoogle,
+                onSignOutGoogle = onSignOutGoogle,
+                onSyncCloud = onSyncCloud,
+                onOpenPaywall = onOpenPaywall,
+            )
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -416,10 +313,7 @@ fun SettingsSyncSheet(
             ) {
                 TextButton(
                     onClick = {
-                        val intent = Intent(
-                            Intent.ACTION_VIEW,
-                            Uri.parse("https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#fx-pouch"),
-                        )
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_URL))
                         runCatching { context.startActivity(intent) }
                     },
                     modifier = Modifier.defaultMinSize(minHeight = 48.dp),
@@ -439,6 +333,104 @@ fun SettingsSyncSheet(
                 )
             }
             Spacer(Modifier.height(10.dp))
+        }
+    }
+}
+
+@Composable
+private fun CloudBackupSection(
+    uiState: FxPouchUiState,
+    activity: Activity?,
+    onSignInGoogle: (Activity) -> Unit,
+    onSignOutGoogle: () -> Unit,
+    onSyncCloud: () -> Unit,
+    onOpenPaywall: () -> Unit,
+) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Icon(
+                    imageVector = if (uiState.cloudState.signedInUid != null) {
+                        Icons.Outlined.CloudDone
+                    } else {
+                        Icons.Outlined.CloudUpload
+                    },
+                    contentDescription = null,
+                )
+                Text(
+                    text = stringResource(R.string.settings_cloud_sync_title),
+                    style = MaterialTheme.typography.titleSmall,
+                )
+            }
+            Text(
+                text = if (uiState.cloudState.signedInUid != null) {
+                    stringResource(
+                        R.string.settings_signed_in_as,
+                        uiState.cloudState.displayEmail ?: uiState.cloudState.signedInUid.orEmpty(),
+                    )
+                } else {
+                    stringResource(R.string.settings_cloud_sync_optional_desc)
+                },
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+
+            if (uiState.cloudState.signedInUid == null) {
+                Button(
+                    onClick = { if (activity != null) onSignInGoogle(activity) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .defaultMinSize(minHeight = 48.dp)
+                        .testTag("btn_google_signin"),
+                ) {
+                    Text(text = stringResource(R.string.action_google_signin))
+                }
+            } else {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Button(
+                        onClick = {
+                            if (uiState.preferences.isProUnlocked) onSyncCloud() else onOpenPaywall()
+                        },
+                        enabled = !uiState.cloudState.isSyncing,
+                        modifier = Modifier
+                            .weight(1f)
+                            .defaultMinSize(minHeight = 48.dp)
+                            .testTag("btn_cloud_sync"),
+                    ) {
+                        Text(text = stringResource(R.string.action_sync_now))
+                    }
+                    OutlinedButton(
+                        onClick = onSignOutGoogle,
+                        modifier = Modifier
+                            .defaultMinSize(minHeight = 48.dp)
+                            .testTag("btn_google_signout"),
+                    ) {
+                        Text(text = stringResource(R.string.action_sign_out))
+                    }
+                }
+            }
+
+            uiState.cloudState.statusMessage?.let { status ->
+                Text(
+                    text = status,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
         }
     }
 }

@@ -40,7 +40,8 @@ class ReceiptOcrRepository(private val context: Context) {
             Extract structured travel receipt or ATM slip data from this image.
             Respond strictly as compact JSON with keys:
             merchant (string), currencyCode (3-letter ISO-4217), totalLocalAmount (number),
-            taxOrTipLocal (number), atmFeeLocal (number), category (one of FOOD, TRANSIT, LODGING, ACTIVITIES, SHOPPING, ATM_FEE, OTHER).
+            taxOrTipLocal (number), atmFeeLocal (number),
+            category (one of FOOD, TRANSIT, LODGING, ACTIVITIES, SHOPPING, ATM_FEE, OTHER).
         """.trimIndent()
 
         runCatching {
@@ -81,7 +82,8 @@ class ReceiptOcrRepository(private val context: Context) {
             Extract structured travel receipt or ATM slip data from the following OCR text in any script or language.
             Respond strictly as compact JSON with keys:
             merchant (string), currencyCode (3-letter ISO-4217), totalLocalAmount (number),
-            taxOrTipLocal (number), atmFeeLocal (number), category (one of FOOD, TRANSIT, LODGING, ACTIVITIES, SHOPPING, ATM_FEE, OTHER).
+            taxOrTipLocal (number), atmFeeLocal (number),
+            category (one of FOOD, TRANSIT, LODGING, ACTIVITIES, SHOPPING, ATM_FEE, OTHER).
             Text:
             $rawText
         """.trimIndent()

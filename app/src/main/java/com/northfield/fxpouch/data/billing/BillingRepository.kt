@@ -163,7 +163,8 @@ class BillingRepository(
         if (client == null || !client.isReady) {
             _state.update {
                 it.copy(
-                    statusMessage = "Google Play Store connection unavailable. Use Debug Pro Preview for offline testing.",
+                    statusMessage = "Google Play Store connection unavailable. " +
+                        "Use Debug Pro Preview for offline testing.",
                 )
             }
             connectAndReconcile()
@@ -177,20 +178,24 @@ class BillingRepository(
             queryCatalogAndPurchases(client)
             return
         }
-        val productParamsBuilder = BillingFlowParams.ProductDetailsParams.newBuilder()
-            .setProductDetails(details)
+        val flowParams = buildBillingFlowParams(plan, details)
+        if (flowParams == null) {
+            _state.update { it.copy(statusMessage = "Subscription offer not yet active on Play Console.") }
+        } else {
+            client.launchBillingFlow(activity, flowParams)
+        }
+    }
+
+    private fun buildBillingFlowParams(plan: BillingPlan, details: ProductDetails): BillingFlowParams? {
+        val builder = BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(details)
         if (plan.productType == BillingClient.ProductType.SUBS) {
             val offerToken = details.subscriptionOfferDetails?.firstOrNull()?.offerToken
-            if (offerToken.isNullOrBlank()) {
-                _state.update { it.copy(statusMessage = "Subscription offer not yet active on Play Console.") }
-                return
-            }
-            productParamsBuilder.setOfferToken(offerToken)
+            if (offerToken.isNullOrBlank()) return null
+            builder.setOfferToken(offerToken)
         }
-        val flowParams = BillingFlowParams.newBuilder()
-            .setProductDetailsParamsList(listOf(productParamsBuilder.build()))
+        return BillingFlowParams.newBuilder()
+            .setProductDetailsParamsList(listOf(builder.build()))
             .build()
-        client.launchBillingFlow(activity, flowParams)
     }
 
     fun clearStatusMessage() {
