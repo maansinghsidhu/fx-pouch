@@ -40,9 +40,10 @@ android {
                 keyAlias = System.getenv("PLAY_KEY_ALIAS")
                 keyPassword = System.getenv("PLAY_KEY_PASSWORD")
             } else if (keystorePropsFile.exists()) {
-                val props = Properties().apply {
-                    keystorePropsFile.inputStream().use { load(it) }
-                }
+                val props =
+                    Properties().apply {
+                        keystorePropsFile.inputStream().use { load(it) }
+                    }
                 val relPath = props.getProperty("storeFile", "")
                 if (relPath.isNotBlank()) {
                     storeFile = rootProject.file(relPath)
@@ -172,6 +173,7 @@ dependencies {
     implementation(libs.androidx.camera.camera2)
     implementation(libs.androidx.camera.lifecycle)
     implementation(libs.androidx.camera.view)
+    implementation(libs.guava.android)
 
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.ai)
