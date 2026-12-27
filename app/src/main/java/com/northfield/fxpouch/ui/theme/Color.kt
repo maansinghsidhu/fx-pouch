@@ -18,7 +18,7 @@ val CustomsTeal = Color(0xFF0F766E)
 val CustomsTealContainer = Color(0xFFCCFBF1)
 val OnCustomsTealContainer = Color(0xFF0D3D38)
 
-val StampCrimson = Color(0xFFE11D48)
+val StampCrimson = Color(0xFFBE123C)
 val StampCrimsonContainer = Color(0xFFFFE4E6)
 val OnStampCrimsonContainer = Color(0xFF881337)
 

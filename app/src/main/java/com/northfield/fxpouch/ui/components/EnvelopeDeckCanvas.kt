@@ -91,6 +91,9 @@ fun CardStackEnvelopeDeck(
                 text = stringResource(R.string.deck_section_title),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onBackground,
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(end = 8.dp),
             )
             FilledTonalButton(
                 onClick = onAddEnvelope,
@@ -521,10 +524,11 @@ fun SplitCurrencySliderCanvas(
 
             Spacer(Modifier.height(8.dp))
 
-            Row(
+            @OptIn(ExperimentalLayoutApi::class)
+            FlowRow(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     listOf(0.10f, 0.25f, 0.50f).forEach { preset ->
@@ -559,7 +563,7 @@ fun SplitCurrencySliderCanvas(
                 ) {
                     Text(
                         text = stringResource(R.string.action_use_split_amount),
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }

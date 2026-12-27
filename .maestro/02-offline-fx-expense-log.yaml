@@ -1,0 +1,64 @@
+appId: com.northfield.fxpouch
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "btn_empty_create_trip"
+- tapOn:
+    id: "btn_empty_create_trip"
+- scrollUntilVisible:
+    element:
+      id: "btn_save_trip"
+    direction: DOWN
+- tapOn:
+    id: "btn_save_trip"
+- assertVisible:
+    id: "card_active_envelope"
+- scrollUntilVisible:
+    element:
+      id: "btn_apply_split_to_log"
+    direction: DOWN
+- tapOn:
+    id: "btn_apply_split_to_log"
+- assertVisible:
+    id: "input_expense_merchant"
+- tapOn:
+    id: "input_expense_merchant"
+- inputText: "Shinjuku Coffee"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "chip_cat_FOOD"
+    direction: DOWN
+- tapOn:
+    id: "chip_cat_FOOD"
+- scrollUntilVisible:
+    element:
+      id: "btn_save_expense"
+    direction: DOWN
+- tapOn:
+    id: "btn_save_expense"
+- scrollUntilVisible:
+    element:
+      id: "item_expense_0"
+    direction: DOWN
+- assertVisible:
+    id: "item_expense_0"
+- takeScreenshot: "02-expense-logged"
+- tapOn:
+    id: "fab_quick_log_dial"
+- assertVisible:
+    id: "dial_action_atm"
+- tapOn:
+    id: "dial_action_atm"
+- scrollUntilVisible:
+    element:
+      id: "btn_save_atm"
+    direction: DOWN
+- tapOn:
+    id: "btn_save_atm"
+- tapOn:
+    id: "tab_insights"
+- assertVisible:
+    id: "btn_export_csv"
+- takeScreenshot: "02-insights-export"

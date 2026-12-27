@@ -68,6 +68,9 @@ fun DccRatesScreen(
                 Text(
                     text = stringResource(R.string.dcc_screen_title),
                     style = MaterialTheme.typography.titleLarge,
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(end = 8.dp),
                 )
                 FilledTonalButton(
                     onClick = onLoadAirportPreset,
