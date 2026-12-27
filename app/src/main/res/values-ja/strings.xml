@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FXPouch</string>
+    <string name="tile_quick_fx_log">クイックFX記録</string>
+    <string name="widget_name">FXPouch 日別利用枠</string>
+    <string name="widget_description">現地の旅費予算と為替レートを表示します</string>
+    <string name="widget_empty_trip">アクティブな旅行なし</string>
+    <string name="widget_tap_to_start">タップして旅行を作成</string>
+    <string name="widget_daily_allowance_label">本日の現地利用枠</string>
+    <string name="shortcut_quick_log_short">クイック記録</string>
+    <string name="shortcut_quick_log_long">旅行中の外貨支出を記録</string>
+    <string name="shortcut_dcc_short">DCCチェック</string>
+    <string name="shortcut_dcc_long">隠れたカード為替手数料を確認</string>
+
+    <string name="tab_envelopes">エンベロープ</string>
+    <string name="tab_dcc_rates">DCCとレート</string>
+    <string name="tab_insights">インサイト</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="cd_open_pro_vault">FXPouch Proを開く</string>
+    <string name="cd_open_settings">設定と同期を開く</string>
+    <string name="cd_quick_log_dial">クイック記録ダイヤルを切り替え</string>
+    <string name="cd_cycle_envelope">次の通貨エンベロープ</string>
+    <string name="cd_edit_rate">エンベロープの為替レートを編集</string>
+    <string name="cd_delete_expense">支出項目を削除</string>
+
+    <string name="dial_log_expense">支出を記録</string>
+    <string name="dial_atm_exchange">ATM / 現金両替</string>
+    <string name="dial_scan_receipt">レシートスキャン (AI)</string>
+
+    <string name="empty_badge_offline" formatted="false">完全オフライン対応</string>
+    <string name="empty_hero_title">マルチ通貨トラベルフォリオ</string>
+    <string name="empty_hero_subtitle">現金ポーチとカードエンベロープを管理し、ATM手数料を償却し、ログイン不要で隠れたDCC上乗せを暴きます。</string>
+    <string name="action_create_first_trip">最初の旅行とエンベロープを作成</string>
+    <string name="action_new_trip">新しい旅行</string>
+
+    <string name="metric_remaining_home">母国通貨の残り</string>
+    <string name="metric_daily_allowance">本日の利用枠</string>
+    <string name="metric_burn_rate">1日の消化額</string>
+    <string name="metric_runway_days">残日数</string>
+    <string name="metric_runway_days_value">残り %1$s 日</string>
+
+    <string name="deck_section_title">通貨エンベロープデッキ</string>
+    <string name="action_add_envelope">ポーチを追加</string>
+    <string name="empty_envelopes_title">この旅行には通貨エンベロープがありません。</string>
+    <string name="kind_cash_stamp">現金ポーチ</string>
+    <string name="kind_card_stamp">カードエンベロープ</string>
+    <string name="kind_cash_label">現金ポーチ</string>
+    <string name="kind_card_label">カードエンベロープ</string>
+    <string name="envelope_home_equiv_format">%1$s  •  %2$s</string>
+    <string name="badge_effective_amortized_rate">カスタム / ATM償却レート適用中</string>
+    <string name="action_log_expense_from_envelope">エンベロープから支出を記録</string>
+
+    <string name="slider_title">タッチ分割通貨プレビュー</string>
+    <string name="action_use_split_amount">クイック記録に適用</string>
+
+    <string name="ledger_section_title">旅行FX台帳</string>
+    <string name="empty_ledger_message">支出はまだ記録されていません。クイックダイヤルまたはエンベロープをタップして最初の支出を記録してください。</string>
+    <string name="ledger_amortized_fee_note">%1$s のATM手数料・スプレッド償却を含む</string>
+
+    <string name="dcc_screen_title">DCC &amp; ATMスプレッドダイヤル</string>
+    <string name="action_dcc_sample_trap">空港の罠</string>
+    <string name="dcc_dial_markup_caption">ミッドマーケットレート対比</string>
+    <string name="dcc_verdict_pay_local">%1$s で支払う (現地通貨)</string>
+    <string name="dcc_verdict_fair">適正レート — 支払い安全</string>
+    <string name="dcc_loss_savings_format">%2$s で支払い、隠れたDCC上乗せ %1$s を回避</string>
+    <string name="dcc_fair_detail_format">真の市場価値: %1$s</string>
+    <string name="dcc_true_mid_label">真のミッドマーケット</string>
+    <string name="dcc_bank_fee_total_label">カードFX手数料込み</string>
+    <string name="dcc_inputs_title">端末 / ATM提示額の比較</string>
+    <string name="label_dcc_local_bill">現地請求額 (%1$s)</string>
+    <string name="label_dcc_mid_rate">ミッドマーケットレート</string>
+    <string name="label_dcc_offered_home">提示額 (%1$s)</string>
+    <string name="label_dcc_card_fee_pct" formatted="false">カードFX手数料 %</string>
+    <string name="rates_envelope_card_title">エンベロープレート: %1$s</string>
+    <string name="rates_envelope_detail">ミッド: %1$s\n実効: %2$s</string>
+    <string name="action_override_booth_rate">両替商の上書き</string>
+    <string name="action_atm_fee_calc">ATM手数料スワップ</string>
+
+    <string name="insights_title">インサイト &amp; 監査エクスポート</string>
+    <string name="insights_category_title">カテゴリ別支出</string>
+    <string name="insights_no_expenses">有効な旅行で支出を記録すると、カテゴリおよびFXスプレッドのテレメトリが表示されます。</string>
+    <string name="insights_multi_trip_title">マルチトリップFXポートフォリオ</string>
+    <string name="insights_multi_trip_summary">%1$d 回の旅行  •  %2$s 件のエントリ  •  回避したDCC推定額: %3$s</string>
+    <string name="export_section_title">台帳エクスポート &amp; バックアップ</string>
+    <string name="action_export_csv">CSV台帳をエクスポート (無料)</string>
+    <string name="action_export_pdf_pro">ブランド付PDF監査レポートをエクスポート</string>
+    <string name="action_export_pdf_locked">PDF経費精算レポート (Pro)</string>
+    <string name="action_export_json">JSONバックアップ</string>
+    <string name="action_import_json">JSON復元</string>
+
+    <string name="sheet_create_trip_title">新しいマルチ通貨旅行</string>
+    <string name="label_trip_name">旅行名</string>
+    <string name="label_home_currency">母国通貨</string>
+    <string name="label_local_currency">主要現地通貨</string>
+    <string name="label_envelope_kind">初期エンベロープタイプ</string>
+    <string name="label_initial_local_budget">初期予算 (%1$s)</string>
+    <string name="label_trip_days">日数</string>
+    <string name="action_save_trip">旅行を作成</string>
+
+    <string name="sheet_create_envelope_title">通貨エンベロープを追加</string>
+    <string name="label_envelope_name">エンベロープ名</string>
+    <string name="action_save_envelope">エンベロープを保存</string>
+
+    <string name="sheet_quick_expense_title">クイックFX支出</string>
+    <string name="label_expense_amount_local">金額 (%1$s)</string>
+    <string name="expense_home_preview">母国コスト: %1$s (@ %2$s)</string>
+    <string name="label_expense_merchant">加盟店または説明</string>
+    <string name="label_expense_note">任意のメモ</string>
+    <string name="action_save_expense">支出を記録</string>
+
+    <string name="sheet_atm_title">ATM出金と手数料償却</string>
+    <string name="label_atm_target_cash">対象現金ポーチ</string>
+    <string name="label_atm_withdrawn">出金額 (%1$s)</string>
+    <string name="label_atm_bank_rate">銀行レート</string>
+    <string name="label_atm_flat_fee">固定手数料 (%1$s)</string>
+    <string name="label_atm_pct_fee" formatted="false">FX上乗せ %</string>
+    <string name="atm_amortized_preview">実効レート: %1$s (合計 %2$s)</string>
+    <string name="action_apply_atm_swap">ATM出金を適用</string>
+
+    <string name="sheet_rate_override_title">FXレートと両替商上書き (%1$s)</string>
+    <string name="label_mid_market_pair">ミッドマーケット (1 %1$s = ? %2$s)</string>
+    <string name="label_custom_booth_override">カスタム市中/両替商上書き (任意)</string>
+    <string name="action_save_rates">レートを保存</string>
+
+    <string name="scanner_sheet_title">Gemini レシート &amp; スリップスキャナー</string>
+    <string name="scanner_sheet_subtitle">海外のレシートやATMスリップから通貨、加盟店、税金/チップ、ATM手数料を抽出します。</string>
+    <string name="scanner_pro_gate_body">Gemini 2.5 Flash駆動のCameraX多言語レシート・ATMスリップ抽出はFXPouch Proに含まれています。</string>
+    <string name="action_unlock_pro">FXPouch Proをアンロック</string>
+    <string name="action_enable_camera">カメラプレビューを有効化</string>
+    <string name="action_capture_receipt">レシートを撮影してスキャン</string>
+    <string name="label_receipt_slip_text">レシートまたはATMスリップのテキスト (オフライン / テスト)</string>
+    <string name="action_extract_with_gemini">構造化フィールドを抽出</string>
+    <string name="action_apply_receipt_to_log">クイック支出ログに使用</string>
+
+    <string name="paywall_title">FXPouch Pro</string>
+    <string name="paywall_subtitle">Gemini 2.5 FlashレシートOCR、暗号化マルチデバイスFirebase同期、ブランド付PDF監査レポート、マルチトリップ分析をアンロックします。</string>
+    <string name="plan_yearly_title">年間パス (ベストバリュー)</string>
+    <string name="plan_yearly_badge" formatted="false">月間より48%お得</string>
+    <string name="plan_monthly_title">月間パス</string>
+    <string name="plan_monthly_sub">旅行ごとに柔軟なカバレッジ</string>
+    <string name="plan_lifetime_title">生涯パスポート</string>
+    <string name="plan_lifetime_sub">一度限りの購入、更新なし</string>
+    <string name="action_restore_purchases">Google Playの購入を復元</string>
+    <string name="label_debug_pro_preview">Proプレビューモード (オフラインテスト)</string>
+    <string name="subtitle_debug_pro_preview">Pro OCR、PDFレポート、クラウド同期UIをローカルでプレビュー</string>
+
+    <string name="settings_title">設定 &amp; クラウドvault</string>
+    <string name="settings_theme_label">外観</string>
+    <string name="settings_dynamic_color">Material You ダイナミックカラー</string>
+    <string name="settings_cloud_sync_title">マルチデバイスクラウドバックアップ</string>
+    <string name="settings_cloud_sync_optional_desc" formatted="false">完全任意。コアとなるFXエンベロープとDCCツールは強制ログインなしでオフライン動作します。</string>
+    <string name="settings_signed_in_as">%1$s としてサインイン中</string>
+    <string name="action_google_signin">Googleでサインイン</string>
+    <string name="action_sync_now">今すぐ台帳を同期</string>
+    <string name="action_sign_out">サインアウト</string>
+    <string name="action_privacy_policy">プライバシーポリシー</string>
+
+    <string name="msg_csv_exported">CSV台帳をエクスポートしました。</string>
+    <string name="msg_json_exported">JSONバックアップをエクスポートしました。</string>
+    <string name="msg_import_unreadable">選択したバックアップファイルを読み込めませんでした。</string>
+    <string name="msg_import_too_large">バックアップファイルが安全制限の 2 MB を超えています。</string>
+    <string name="msg_pdf_ready">ブランド付PDF監査レポートの準備ができました。</string>
+</resources>

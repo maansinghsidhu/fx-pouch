@@ -1,0 +1,22 @@
+FXPouch, fiziksel nakit keseleri, kart zarfları, ATM ücretleri ve gizli Dinamik Para Birimi Dönüşümü (DCC) marjları konusunda netlik isteyen uluslararası seyahatçiler için üretilmiş çevrimdışı öncelikli çoklu para birimli seyahat bütçesi uygulamasıdır.
+
+Sizi tek bir ücretsiz seyahatle sınırlayan veya temel CSV dışa aktarımlarını ücretlendiren seyahat takipçilerinin aksine FXPouch; sıfır reklam ve sıfır zorunlu oturum açma duvarıyla size sınırsız çevrimdışı seyahat, çoklu para birimi zarfları ve tam CSV/JSON veri taşınabilirliği sunar.
+
+ÜCRETSİZ TEMEL ÖZELLİKLER
+• Kart Desteli Para Birimi Zarfı: Anlık ana para birimi karşılıklarıyla 20+ küresel para biriminde fiziksel Nakit Keselerini Kart Zarflarından ayırın.
+• Canlı DCC Marj Kadranı: Bir ATM veya kart terminali ana para biriminizde çekim yapmayı mı teklif ediyor? Teklif edilen tutarı girin ve gizli makas yüzdesini anında görerek Yerel Para Biriminde Öde seçeneğine ne zaman dokunacağınızı bilin.
+• ATM Sabit & % Ücret Amortizasyonu: ATM sabit ücretleri ve banka FX yüzdeleriyle nakit çekimlerini kaydedin. FXPouch bu ücretleri nakit kesenizin gerçek efektif kuruna otomatik olarak yansıtır.
+• Özel Büro & Sokak Kuru Geçersiz Kılma: Çevrimdışı olarak tam döviz bürosu kurlarıyla orta piyasa tahminlerini geçersiz kılın.
+• Zaman Dilimi Duyarlı Günlük Bütçe Süresi: Gideceğiniz yerin zaman diliminde bugünkü yerel para birimi ödeneğinizi ve kalan bütçe sürenizi görün.
+• Android Yerel Özellikleri: Bugünkü yerel ödenek için Glance Ana Ekran Widget'ı + Hızlı Ayarlar Kutucuğu (Hızlı FX Günlüğü) + Uygulama Kısayolları.
+• Ücretsiz CSV & JSON Taşınabilirliği: E-tablo güvenli CSV defterlerini ve taşınabilir JSON yedeklerini istediğiniz zaman dışa aktarın.
+
+FXPOUCH PRO (İSTEĞE BAĞLI YÜKSELTME)
+• Gemini 2.5 Flash Çok Dilli Fiş & ATM Belgesi OCR: Komut dosyası veya dilden bağımsız olarak CameraX aracılığıyla yabancı fişleri veya ATM belgelerini yapılandırılmış para birimi, işyeri, vergi/bahşiş ve ATM ücreti alanlarına tarayın.
+• Çoklu Cihaz Bulut Yedeği: İsteğe bağlı Google ile Oturum Açma ve Cloud Firestore senkronizasyonu.
+• Markalı PDF Masraf Beyanı & Denetim Raporları: İş seyahati veya müşteri faturalaması için çok sayfalı kalem kalem PDF raporları dışa aktarın.
+• Çoklu Seyahat Geçmişsel FX Analitiği: Her seyahatte kaçınılan tahmini DCC marjlarını ve kategori toplamlarını takip edin.
+
+GİZLİLİK & ÇEVRİMDIŞI GARANTİSİ
+• Uçaklarda ve mobil dolaşım olmadan %100 çevrimdışı çalışır.
+• Sıfır reklam, sıfır davranışsal takipçi, sıfır zorunlu kayıt duvarı.

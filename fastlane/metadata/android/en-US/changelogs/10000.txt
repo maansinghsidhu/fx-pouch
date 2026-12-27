@@ -1,0 +1,6 @@
+Initial Google Play release of FXPouch 1.0.0:
+- Unlimited offline multi-currency cash and card envelopes
+- Live DCC Markup Dial exposing hidden card and ATM spreads
+- ATM flat and percentage fee amortization engine
+- Glance Home Screen Widget and Quick Settings Tile
+- Optional Pro Gemini 2.5 Flash receipt OCR, PDF audit reports, and Firebase cloud sync

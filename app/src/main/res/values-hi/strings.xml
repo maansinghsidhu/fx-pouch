@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FXPouch</string>
+    <string name="tile_quick_fx_log">त्वरित FX लॉग</string>
+    <string name="widget_name">FXPouch दैनिक भत्ता</string>
+    <string name="widget_description">आज का स्थानीय-मुद्रा यात्रा भत्ता और FX दर दिखाता है</string>
+    <string name="widget_empty_trip">कोई सक्रिय यात्रा नहीं</string>
+    <string name="widget_tap_to_start">यात्रा बनाने के लिए टैप करें</string>
+    <string name="widget_daily_allowance_label">आज का स्थानीय भत्ता</string>
+    <string name="shortcut_quick_log_short">त्वरित FX लॉग</string>
+    <string name="shortcut_quick_log_long">यात्रा FX खर्च लॉग करें</string>
+    <string name="shortcut_dcc_short">DCC जाँच</string>
+    <string name="shortcut_dcc_long">छिपे हुए कार्ड FX मार्कअप की जाँच करें</string>
+
+    <string name="tab_envelopes">लिफाफे</string>
+    <string name="tab_dcc_rates">DCC और दरें</string>
+    <string name="tab_insights">अंतर्दृष्टि</string>
+
+    <string name="badge_pro">प्रो</string>
+    <string name="cd_open_pro_vault">FXPouch प्रो खोलें</string>
+    <string name="cd_open_settings">सेटिंग्स और सिंक खोलें</string>
+    <string name="cd_quick_log_dial">त्वरित-लॉग डायल टॉगल करें</string>
+    <string name="cd_cycle_envelope">अगली मुद्रा लिफाफा</string>
+    <string name="cd_edit_rate">लिफाफा FX दर संपादित करें</string>
+    <string name="cd_delete_expense">खर्च प्रविष्टि हटाएँ</string>
+
+    <string name="dial_log_expense">खर्च लॉग करें</string>
+    <string name="dial_atm_exchange">ATM / नकद अदला-बदली</string>
+    <string name="dial_scan_receipt">रसीद स्कैन करें (AI)</string>
+
+    <string name="empty_badge_offline" formatted="false">100% ऑफ़लाइन तैयार</string>
+    <string name="empty_hero_title">आपका बहु-मुद्रा यात्रा पोर्टफोलियो</string>
+    <string name="empty_hero_subtitle">भौतिक नकदी पाउच बनाम कार्ड लिफाफे को ट्रैक करें, ATM शुल्क को amortize करें, और शून्य साइन-अप दीवार के साथ छिपे हुए DCC कार्ड स्प्रेड को उजागर करें।</string>
+    <string name="action_create_first_trip">पहली यात्रा और लिफाफा बनाएँ</string>
+    <string name="action_new_trip">नई यात्रा</string>
+
+    <string name="metric_remaining_home">शेष गृह मुद्रा</string>
+    <string name="metric_daily_allowance">आज का भत्ता</string>
+    <string name="metric_burn_rate">दैनिक खर्च दर</string>
+    <string name="metric_runway_days">रनवे</string>
+    <string name="metric_runway_days_value">%1$s दिन</string>
+
+    <string name="deck_section_title">मुद्रा लिफाफा डेक</string>
+    <string name="action_add_envelope">पाउच जोड़ें</string>
+    <string name="empty_envelopes_title">इस यात्रा में अभी तक कोई मुद्रा लिफाफा नहीं है।</string>
+    <string name="kind_cash_stamp">नकद पाउच</string>
+    <string name="kind_card_stamp">कार्ड लिफाफा</string>
+    <string name="kind_cash_label">नकद पाउच</string>
+    <string name="kind_card_label">कार्ड लिफाफा</string>
+    <string name="envelope_home_equiv_format">%1$s  •  %2$s</string>
+    <string name="badge_effective_amortized_rate">कस्टम / ATM-अमोर्टीकृत दर सक्रिय</string>
+    <string name="action_log_expense_from_envelope">लिफाफे से खर्च लॉग करें</string>
+
+    <string name="slider_title">स्पर्शनीय विभाजित-मुद्रा पूर्वावलोकन</string>
+    <string name="action_use_split_amount">त्वरित लॉग पर लागू करें</string>
+
+    <string name="ledger_section_title">यात्रा FX बहीखाता</string>
+    <string name="empty_ledger_message">अभी तक कोई खर्च लॉग नहीं किया गया है। अपना पहला खर्च दर्ज करने के लिए त्वरित-लॉग डायल या लिफाफे पर टैप करें।</string>
+    <string name="ledger_amortized_fee_note">इसमें %1$s अमोर्टीकृत ATM/बूथ स्प्रेड शामिल है</string>
+
+    <string name="dcc_screen_title">DCC और ATM स्प्रेड डायल</string>
+    <string name="action_dcc_sample_trap">एयरपोर्ट ट्रैप</string>
+    <string name="dcc_dial_markup_caption">मध्य-बाजार दर के मुकाबले</string>
+    <string name="dcc_verdict_pay_local">%1$s में भुगतान करें (स्थानीय मुद्रा)</string>
+    <string name="dcc_verdict_fair">उचित दर — भुगतान करने के लिए सुरक्षित</string>
+    <string name="dcc_loss_savings_format">%2$s भुगतान करके %1$s छिपे हुए DCC मार्कअप से बचें</string>
+    <string name="dcc_fair_detail_format">वास्तविक मध्य-बाजार मूल्य: %1$s</string>
+    <string name="dcc_true_mid_label">वास्तविक मध्य-बाजार</string>
+    <string name="dcc_bank_fee_total_label">कार्ड FX शुल्क के साथ</string>
+    <string name="dcc_inputs_title">टर्मिनल / ATM ऑफ़र तुलना</string>
+    <string name="label_dcc_local_bill">स्थानीय बिल (%1$s)</string>
+    <string name="label_dcc_mid_rate">मध्य-बाजार दर</string>
+    <string name="label_dcc_offered_home">ऑफ़र किया गया (%1$s)</string>
+    <string name="label_dcc_card_fee_pct" formatted="false">कार्ड FX शुल्क %</string>
+    <string name="rates_envelope_card_title">लिफाफा दर: %1$s</string>
+    <string name="rates_envelope_detail">मध्य: %1$s\nप्रभावी: %2$s</string>
+    <string name="action_override_booth_rate">बूथ ओवरराइड</string>
+    <string name="action_atm_fee_calc">ATM शुल्क अदला-बदली</string>
+
+    <string name="insights_title">अंतर्दृष्टि और ऑडिट निर्यात</string>
+    <string name="insights_category_title">श्रेणी के अनुसार खर्च</string>
+    <string name="insights_no_expenses">श्रेणी और FX स्प्रेड टेलीमेट्री देखने के लिए सक्रिय यात्रा में खर्च लॉग करें।</string>
+    <string name="insights_multi_trip_title">बहु-यात्रा FX पोर्टफोलियो</string>
+    <string name="insights_multi_trip_summary">%1$d यात्राएँ  •  %2$d प्रविष्टियाँ  •  अनुमानित DCC बचाई गई: %3$s</string>
+    <string name="export_section_title">बहीखाता निर्यात और बैकअप</string>
+    <string name="action_export_csv">CSV बहीखाता निर्यात करें (मुफ्त)</string>
+    <string name="action_export_pdf_pro">ब्रांडेड PDF ऑडिट रिपोर्ट निर्यात करें</string>
+    <string name="action_export_pdf_locked">PDF प्रतिपूर्ति रिपोर्ट (प्रो)</string>
+    <string name="action_export_json">JSON बैकअप</string>
+    <string name="action_import_json">JSON पुनर्स्थापित करें</string>
+
+    <string name="sheet_create_trip_title">नई बहु-मुद्रा यात्रा</string>
+    <string name="label_trip_name">यात्रा का नाम</string>
+    <string name="label_home_currency">गृह मुद्रा</string>
+    <string name="label_local_currency">प्राथमिक स्थानीय मुद्रा</string>
+    <string name="label_envelope_kind">प्रारंभिक लिफाफा प्रकार</string>
+    <string name="label_initial_local_budget">प्रारंभिक बजट (%1$s)</string>
+    <string name="label_trip_days">दिन</string>
+    <string name="action_save_trip">यात्रा बनाएँ</string>
+
+    <string name="sheet_create_envelope_title">मुद्रा लिफाफा जोड़ें</string>
+    <string name="label_envelope_name">लिफाफा लेबल</string>
+    <string name="action_save_envelope">लिफाफा सहेजें</string>
+
+    <string name="sheet_quick_expense_title">त्वरित FX खर्च</string>
+    <string name="label_expense_amount_local">राशि (%1$s)</string>
+    <string name="expense_home_preview">गृह लागत: %1$s (@ %2$s)</string>
+    <string name="label_expense_merchant">व्यापारी या विवरण</string>
+    <string name="label_expense_note">वैकल्पिक नोट</string>
+    <string name="action_save_expense">खर्च दर्ज करें</string>
+
+    <string name="sheet_atm_title">ATM निकासी और शुल्क अमॉर्टाइजेशन</string>
+    <string name="label_atm_target_cash">लक्ष्य नकद पाउच</string>
+    <string name="label_atm_withdrawn">निकासी की गई (%1$s)</string>
+    <string name="label_atm_bank_rate">बैंक दर</string>
+    <string name="label_atm_flat_fee">फ्लैट शुल्क (%1$s)</string>
+    <string name="label_atm_pct_fee" formatted="false">FX मार्कअप %</string>
+    <string name="atm_amortized_preview">प्रभावी दर: %1$s (कुल %2$s)</string>
+    <string name="action_apply_atm_swap">ATM निकासी लागू करें</string>
+
+    <string name="sheet_rate_override_title">FX दर और बूथ ओवरराइड (%1$s)</string>
+    <string name="label_mid_market_pair">मध्य-बाजार (1 %1$s = ? %2$s)</string>
+    <string name="label_custom_booth_override">कस्टम स्ट्रीट/बूथ ओवरराइड (वैकल्पिक)</string>
+    <string name="action_save_rates">दरें सहेजें</string>
+
+    <string name="scanner_sheet_title">जेमिनी रसीद और पर्ची स्कैनर</string>
+    <string name="scanner_sheet_subtitle">किसी भी विदेशी रसीद या पर्ची से मुद्रा, व्यापारी, कर/टिप और ATM शुल्क निकालें।</string>
+    <string name="scanner_pro_gate_body">जेमिनी 2.5 फ्लैश द्वारा संचालित बहुभाषी कैमराएक्स रसीद और ATM पर्ची निष्कर्षण FXPouch प्रो में शामिल है।</string>
+    <string name="action_unlock_pro">FXPouch प्रो अनलॉक करें</string>
+    <string name="action_enable_camera">कैमरा पूर्वावलोकन सक्षम करें</string>
+    <string name="action_capture_receipt">रसीद कैप्चर और स्कैन करें</string>
+    <string name="label_receipt_slip_text">रसीद या ATM पर्ची पाठ (ऑफ़लाइन / परीक्षण)</string>
+    <string name="action_extract_with_gemini">संरचित फ़ील्ड निकालें</string>
+    <string name="action_apply_receipt_to_log">त्वरित खर्च लॉग में उपयोग करें</string>
+
+    <string name="paywall_title">FXPouch प्रो</string>
+    <string name="paywall_subtitle">जेमिनी 2.5 फ्लैश रसीद OCR, एन्क्रिप्टेड बहु-डिवाइस फ़ायरबेस सिंक, ब्रांडेड PDF ऑडिट रिपोर्ट, और बहु-यात्रा विश्लेषिकी अनलॉक करें।</string>
+    <string name="plan_yearly_title">वार्षिक पास (सर्वोत्तम मूल्य)</string>
+    <string name="plan_yearly_badge" formatted="false">मासिक की तुलना में 48% बचाएँ</string>
+    <string name="plan_monthly_title">मासिक पास</string>
+    <string name="plan_monthly_sub">लचीला यात्रा-दर-यात्रा कवरेज</string>
+    <string name="plan_lifetime_title">आजीवन पासपोर्ट</string>
+    <string name="plan_lifetime_sub">एक बार अनलॉक, शून्य नवीनीकरण</string>
+    <string name="action_restore_purchases">प्ले खरीदारी पुनर्स्थापित करें</string>
+    <string name="label_debug_pro_preview">प्रो पूर्वावलोकन मोड (ऑफ़लाइन परीक्षण)</string>
+    <string name="subtitle_debug_pro_preview">स्थानीय रूप से प्रो OCR, PDF रिपोर्ट और क्लाउड सिंक UI का पूर्वावलोकन करें</string>
+
+    <string name="settings_title">सेटिंग्स और क्लाउड वॉल्ट</string>
+    <string name="settings_theme_label">रूप रंग</string>
+    <string name="settings_dynamic_color">मटेरियल यू डायनेमिक कलर</string>
+    <string name="settings_cloud_sync_title">बहु-डिवाइस क्लाउड बैकअप</string>
+    <string name="settings_cloud_sync_optional_desc" formatted="false">100% वैकल्पिक। कोर FX लिफाफे और DCC टूल शून्य बाध्यकारी साइन-इन के साथ ऑफ़लाइन-प्रथम रहते हैं।</string>
+    <string name="settings_signed_in_as">%1$s के रूप में साइन इन किया गया</string>
+    <string name="action_google_signin">Google के साथ साइन इन करें</string>
+    <string name="action_sync_now">बहीखाता अभी सिंक करें</string>
+    <string name="action_sign_out">साइन आउट करें</string>
+    <string name="action_privacy_policy">गोपनीयता नीति</string>
+
+    <string name="msg_csv_exported">CSV बहीखाता निर्यात किया गया।</string>
+    <string name="msg_json_exported">JSON बैकअप निर्यात किया गया।</string>
+    <string name="msg_import_unreadable">चयनित बैकअप फ़ाइल नहीं पढ़ी जा सकी।</string>
+    <string name="msg_import_too_large">बैकअप फ़ाइल 2 MB सुरक्षा सीमा से अधिक है।</string>
+    <string name="msg_pdf_ready">ब्रांडेड PDF ऑडिट रिपोर्ट तैयार है।</string>
+</resources>

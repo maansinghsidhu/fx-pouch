@@ -1,0 +1,6 @@
+FXPouch 1.0.0 Google Play 首次发布：
+- 无限离线多币种现金与卡片信封
+- 实时 DCC 溢价转盘，识破隐藏卡片与 ATM 点差
+- ATM 固定与比例手续费摊销引擎
+- Glance 桌面小组件与快速设置磁贴
+- 可选 Pro Gemini 2.5 Flash 收据 OCR、PDF 审计报告及 Firebase 云同步

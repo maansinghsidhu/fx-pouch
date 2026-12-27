@@ -1,0 +1,6 @@
+Rilascio iniziale Google Play di FXPouch 1.0.0:
+- Buste contanti e carte multivaluta offline illimitate
+- Quadrante DCC in tempo reale per smascherare commissioni e spread nascosti
+- Motore di ammortamento commissioni ATM fisse e percentuali
+- Widget Glance per schermata iniziale e Tile Impostazioni rapide
+- OCR Pro opzionale con Gemini 2.5 Flash, report PDF e sincronizzazione cloud Firebase

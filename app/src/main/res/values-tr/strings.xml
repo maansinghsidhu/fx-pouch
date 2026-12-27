@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FXPouch</string>
+    <string name="tile_quick_fx_log">Hızlı FX Günlüğü</string>
+    <string name="widget_name">FXPouch Günlük Ödenek</string>
+    <string name="widget_description">Bugünün yerel para birimi seyahat ödeneğini ve FX kurunu gösterir</string>
+    <string name="widget_empty_trip">Aktif Seyahat Yok</string>
+    <string name="widget_tap_to_start">Seyahat oluşturmak için dokun</string>
+    <string name="widget_daily_allowance_label">Bugünkü Yerel Ödenek</string>
+    <string name="shortcut_quick_log_short">Hızlı FX Günlüğü</string>
+    <string name="shortcut_quick_log_long">Seyahat FX giderini kaydet</string>
+    <string name="shortcut_dcc_short">DCC Kontrolü</string>
+    <string name="shortcut_dcc_long">Gizli kart FX marjını kontrol et</string>
+
+    <string name="tab_envelopes">Zarflar</string>
+    <string name="tab_dcc_rates">DCC &amp; Kurlar</string>
+    <string name="tab_insights">İçgörüler</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="cd_open_pro_vault">FXPouch Pro\'yu Aç</string>
+    <string name="cd_open_settings">Ayarlar ve Senkronizasyonu Aç</string>
+    <string name="cd_quick_log_dial">Hızlı Günlük Kadranını Değiştir</string>
+    <string name="cd_cycle_envelope">Sonraki para birimi zarfı</string>
+    <string name="cd_edit_rate">Zarf FX kurunu düzenle</string>
+    <string name="cd_delete_expense">Gider kaydını sil</string>
+
+    <string name="dial_log_expense">Gider Kaydet</string>
+    <string name="dial_atm_exchange">ATM / Nakit Takası</string>
+    <string name="dial_scan_receipt">Fiş Tara (AI)</string>
+
+    <string name="empty_badge_offline" formatted="false">%100 Çevrimdışı Hazır</string>
+    <string name="empty_hero_title">Çoklu Para Birimli Seyahat Portföyünüz</string>
+    <string name="empty_hero_subtitle">Fiziksel nakit keselerini kart zarflarıyla karşılaştırın, ATM ücretlerini amorti edin ve kayıt duvarı olmadan gizli DCC kart makaslarını ortaya çıkarın.</string>
+    <string name="action_create_first_trip">İlk Seyahat &amp; Zarfı Oluştur</string>
+    <string name="action_new_trip">Yeni Seyahat</string>
+
+    <string name="metric_remaining_home">Kalan Ana Para</string>
+    <string name="metric_daily_allowance">Bugünkü Ödenek</string>
+    <string name="metric_burn_rate">Günlük Harcama</string>
+    <string name="metric_runway_days">Bütçe Süresi</string>
+    <string name="metric_runway_days_value">%1$s gün</string>
+
+    <string name="deck_section_title">Para Birimi Zarf Destesi</string>
+    <string name="action_add_envelope">Kese Ekle</string>
+    <string name="empty_envelopes_title">Bu seyahatte henüz para birimi zarfı yok.</string>
+    <string name="kind_cash_stamp">NAKİT KESESİ</string>
+    <string name="kind_card_stamp">KART ZARFI</string>
+    <string name="kind_cash_label">Nakit Kesesi</string>
+    <string name="kind_card_label">Kart Zarfı</string>
+    <string name="envelope_home_equiv_format">%1$s  •  %2$s</string>
+    <string name="badge_effective_amortized_rate">Özel / ATM-Amorti Edilmiş Kur Aktif</string>
+    <string name="action_log_expense_from_envelope">Zarftan Gider Kaydet</string>
+
+    <string name="slider_title">Dokunmatik Bölünmüş Para Birimi Önizlemesi</string>
+    <string name="action_use_split_amount">Hızlı Günlüğe Uygula</string>
+
+    <string name="ledger_section_title">Seyahat FX Defteri</string>
+    <string name="empty_ledger_message">Henüz gider kaydedilmedi. İlk harcamanızı kaydetmek için Hızlı Günlük Kadranına veya bir zarfa dokunun.</string>
+    <string name="ledger_amortized_fee_note">%1$s amorti edilmiş ATM/büro makası dahildir</string>
+
+    <string name="dcc_screen_title">DCC &amp; ATM Makas Kadranı</string>
+    <string name="action_dcc_sample_trap">Havalimanı Tuzağı</string>
+    <string name="dcc_dial_markup_caption">Orta Piyasa Kuruna Karşı</string>
+    <string name="dcc_verdict_pay_local">%1$s CİNSİNDEN ÖDE (YEREL PARA BİRİMİ)</string>
+    <string name="dcc_verdict_fair">ADİL KUR — ÖDEMEK GÜVENLİ</string>
+    <string name="dcc_loss_savings_format">%2$s ödeyerek %1$s gizli DCC marjından kaçının</string>
+    <string name="dcc_fair_detail_format">Gerçek orta piyasa değeri: %1$s</string>
+    <string name="dcc_true_mid_label">Gerçek Orta Piyasa</string>
+    <string name="dcc_bank_fee_total_label">Kart FX Ücreti İle</string>
+    <string name="dcc_inputs_title">Terminal / ATM Teklif Karşılaştırması</string>
+    <string name="label_dcc_local_bill">Yerel Fatura (%1$s)</string>
+    <string name="label_dcc_mid_rate">Orta Piyasa Kuru</string>
+    <string name="label_dcc_offered_home">Teklif Edilen (%1$s)</string>
+    <string name="label_dcc_card_fee_pct" formatted="false">Kart FX Ücreti %</string>
+    <string name="rates_envelope_card_title">Zarf Kuru: %1$s</string>
+    <string name="rates_envelope_detail">Orta: %1$s\nEfektif: %2$s</string>
+    <string name="action_override_booth_rate">Büro Geçersiz Kılma</string>
+    <string name="action_atm_fee_calc">ATM Ücret Takası</string>
+
+    <string name="insights_title">İçgörüler &amp; Denetim Dışa Aktarımları</string>
+    <string name="insights_category_title">Kategoriye Göre Harcama</string>
+    <string name="insights_no_expenses">Kategori ve FX makas telemetrisini görmek için aktif seyahatte gider kaydedin.</string>
+    <string name="insights_multi_trip_title">Çoklu Seyahat FX Portföyü</string>
+    <string name="insights_multi_trip_summary">%1$d seyahat  •  %2$d kayıt  •  Tahmini kaçınılan DCC: %3$s</string>
+    <string name="export_section_title">Defter Dışa Aktarımları &amp; Yedekler</string>
+    <string name="action_export_csv">CSV Defterini Dışa Aktar (Ücretsiz)</string>
+    <string name="action_export_pdf_pro">Markalı PDF Denetim Raporunu Dışa Aktar</string>
+    <string name="action_export_pdf_locked">PDF Masraf Beyanı Raporu (Pro)</string>
+    <string name="action_export_json">JSON Yedeği</string>
+    <string name="action_import_json">JSON Geri Yükle</string>
+
+    <string name="sheet_create_trip_title">Yeni Çoklu Para Birimli Seyahat</string>
+    <string name="label_trip_name">Seyahat Adı</string>
+    <string name="label_home_currency">Ana Para Birimi</string>
+    <string name="label_local_currency">Birincil Yerel Para Birimi</string>
+    <string name="label_envelope_kind">Başlangıç Zarf Türü</string>
+    <string name="label_initial_local_budget">Başlangıç Bütçesi (%1$s)</string>
+    <string name="label_trip_days">Gün</string>
+    <string name="action_save_trip">Seyahat Oluştur</string>
+
+    <string name="sheet_create_envelope_title">Para Birimi Zarfı Ekle</string>
+    <string name="label_envelope_name">Zarf Etiketi</string>
+    <string name="action_save_envelope">Zarfı Kaydet</string>
+
+    <string name="sheet_quick_expense_title">Hızlı FX Gideri</string>
+    <string name="label_expense_amount_local">Tutar (%1$s)</string>
+    <string name="expense_home_preview">Ana maliyet: %1$s (@ %2$s)</string>
+    <string name="label_expense_merchant">İşyeri veya Açıklama</string>
+    <string name="label_expense_note">İsteğe Bağlı Not</string>
+    <string name="action_save_expense">Gideri Kaydet</string>
+
+    <string name="sheet_atm_title">ATM Para Çekme &amp; Ücret Amortizasyonu</string>
+    <string name="label_atm_target_cash">Hedef Nakit Kesesi</string>
+    <string name="label_atm_withdrawn">Çekilen (%1$s)</string>
+    <string name="label_atm_bank_rate">Banka Kuru</string>
+    <string name="label_atm_flat_fee">Sabit Ücret (%1$s)</string>
+    <string name="label_atm_pct_fee" formatted="false">FX Marjı %</string>
+    <string name="atm_amortized_preview">Efektif kur: %1$s (Toplam %2$s)</string>
+    <string name="action_apply_atm_swap">ATM Para Çekmeyi Uygula</string>
+
+    <string name="sheet_rate_override_title">FX Kuru &amp; Büro Geçersiz Kılma (%1$s)</string>
+    <string name="label_mid_market_pair">Orta Piyasa (1 %1$s = ? %2$s)</string>
+    <string name="label_custom_booth_override">Özel Sokak/Büro Geçersiz Kılma (isteğe bağlı)</string>
+    <string name="action_save_rates">Kurları Kaydet</string>
+
+    <string name="scanner_sheet_title">Gemini Fiş &amp; Fatura Tarayıcı</string>
+    <string name="scanner_sheet_subtitle">Herhangi bir yabancı fiş veya belgeden para birimi, işyeri, vergi/bahşiş ve ATM ücretlerini çıkarın.</string>
+    <string name="scanner_pro_gate_body">Gemini 2.5 Flash tarafından desteklenen çok dilli CameraX fiş ve ATM belgesi çıkarma özelliği FXPouch Pro\'ya dahildir.</string>
+    <string name="action_unlock_pro">FXPouch Pro\'nun Kilidini Aç</string>
+    <string name="action_enable_camera">Kamera Önizlemesini Etkinleştir</string>
+    <string name="action_capture_receipt">Fiş Yakala &amp; Tara</string>
+    <string name="label_receipt_slip_text">Fiş veya ATM Belge Metni (Çevrimdışı / Test)</string>
+    <string name="action_extract_with_gemini">Yapılandırılmış Alanları Çıkar</string>
+    <string name="action_apply_receipt_to_log">Hızlı Gider Günlüğünde Kullan</string>
+
+    <string name="paywall_title">FXPouch Pro</string>
+    <string name="paywall_subtitle">Gemini 2.5 Flash fiş OCR\'ı, şifreli çoklu cihaz Firebase senkronizasyonu, markalı PDF denetim raporları ve çoklu seyahat analitiğinin kilidini açın.</string>
+    <string name="plan_yearly_title">Yıllık Geçiş (En İyi Değer)</string>
+    <string name="plan_yearly_badge" formatted="false">Aylığa kıyasla %48 tasarruf edin</string>
+    <string name="plan_monthly_title">Aylık Geçiş</string>
+    <string name="plan_monthly_sub">Esnek seyahat bazında kapsam</string>
+    <string name="plan_lifetime_title">Ömür Boyu Pasaport</string>
+    <string name="plan_lifetime_sub">Tek seferlik kilit açma, yenileme yok</string>
+    <string name="action_restore_purchases">Play Satın Alımlarını Geri Yükle</string>
+    <string name="label_debug_pro_preview">Pro Önizleme Modu (Çevrimdışı Test)</string>
+    <string name="subtitle_debug_pro_preview">Pro OCR\'ı, PDF raporlarını ve bulut senkronizasyon arayüzünü yerel olarak önizleyin</string>
+
+    <string name="settings_title">Ayarlar &amp; Bulut Kasası</string>
+    <string name="settings_theme_label">Görünüm</string>
+    <string name="settings_dynamic_color">Material You Dinamik Renk</string>
+    <string name="settings_cloud_sync_title">Çoklu Cihaz Bulut Yedeği</string>
+    <string name="settings_cloud_sync_optional_desc" formatted="false">%100 isteğe bağlı. Temel FX zarfları ve DCC araçları zorunlu oturum açma olmadan çevrimdışı kalır.</string>
+    <string name="settings_signed_in_as">%1$s olarak oturum açıldı</string>
+    <string name="action_google_signin">Google ile Oturum Aç</string>
+    <string name="action_sync_now">Defteri Şimdi Senkronize Et</string>
+    <string name="action_sign_out">Oturumu Kapat</string>
+    <string name="action_privacy_policy">Gizlilik Politikası</string>
+
+    <string name="msg_csv_exported">CSV defteri dışa aktarıldı.</string>
+    <string name="msg_json_exported">JSON yedeği dışa aktarıldı.</string>
+    <string name="msg_import_unreadable">Seçilen yedek dosyası okunamadı.</string>
+    <string name="msg_import_too_large">Yedek dosyası 2 MB güvenlik sınırını aşıyor.</string>
+    <string name="msg_pdf_ready">Markalı PDF denetim raporu hazır.</string>
+</resources>

@@ -1,0 +1,6 @@
+Lançamento inicial na Google Play do FXPouch 1.0.0:
+- Viagens offline ilimitadas e envelopes multimoeda em espécie e cartão
+- Seletor DCC ao vivo expondo taxas ocultas em caixas e terminais
+- Mecanismo de amortização de taxas fixas e percentuais de ATM
+- Widget de tela inicial e bloco de configurações rápidas
+- Recursos opcionais Pro com OCR Gemini 2.5 Flash, relatórios em PDF e nuvem

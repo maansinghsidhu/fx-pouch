@@ -1,0 +1,19 @@
+**FXPouch** è l'applicazione offline per la gestione del budget di viaggio e dei tassi di cambio esteri, progettata con Kotlin e Jetpack Compose. Separa i contanti fisici dalle buste per carte, ammortizza le commissioni ATM fisse e percentuali nel tuo vero tasso di spesa locale ed espone i ricarichi nascosti della Conversione Valuta Dinamica (DCC) presso terminali e sportelli automatici.
+
+### Funzionalità principali
+
+#### Versione gratuita (100% offline, zero annunci, nessun login obbligatorio)
+- **Viaggi e buste illimitate:** Tieni traccia di contanti e buste per carte di credito/debito in oltre 20 valute.
+- **Ammortamento commissioni ATM:** Incorpora le commissioni fisse e le percentuali bancarie direttamente nel tasso di cambio effettivo della tua busta di contanti.
+- **Quadrante DCC in tempo reale:** Confronta l'offerta in valuta d'origine di un terminale di pagamento con il tasso medio di mercato per individuare i ricarichi nascosti prima di toccare **Paga in valuta locale**.
+- **Autonomia giornaliera sensibile al fuso orario:** Calcola le indennità giornaliere in valuta locale e i giorni di autonomia residua nel fuso orario di destinazione.
+- **Superpoteri nativi Android:** Widget Glance per la schermata iniziale + Tile Impostazioni rapide (Registrazione rapida FX) + Collegamenti app.
+- **Esportazione CSV e JSON gratuita:** Esporta registri CSV sicuri e backup JSON in qualsiasi momento.
+
+#### FXPouch Pro (Aggiornamento opzionale)
+- **OCR multilingue scontrini e ATM con Gemini 2.5 Flash:** Scansiona ricevute cartacee e scontrini ATM tramite CameraX convertendoli in campi strutturati di valuta, esercente, tasse/mancia e commissioni.
+- **Sincronizzazione cloud crittografata:** Accesso Google opzionale e backup protetto su Cloud Firestore.
+- **Rapporti di audit PDF con marchio:** Genera report PDF dettagliati per rimborsi aziendali o fatturazione ai clienti.
+
+### Garanzia sulla privacy
+FXPouch funziona completamente offline sugli aeroplani e senza roaming dati. Nessuna rete pubblicitaria di terze parti o tracciamento comportamentale. La sincronizzazione cloud è rigorosamente facoltativa.

@@ -1,0 +1,22 @@
+FXPouch adalah aplikasi anggaran perjalanan multi-mata uang offline-first yang dibuat untuk pelancong internasional yang menginginkan kejelasan atas kantong uang tunai fisik, amplop kartu, biaya ATM, dan markup Konversi Mata Uang Dinamis (DCC) tersembunyi.
+
+Tidak seperti pelacak perjalanan yang mengunci Anda dalam satu perjalanan gratis atau mengenakan bayar untuk ekspor CSV dasar, FXPouch memberi Anda perjalanan offline tak terbatas, amplop multi-mata uang, dan portabilitas data CSV/JSON lengkap secara gratis—dengan nol iklan dan nol dinding login wajib.
+
+FITUR GRATIS UTAMA
+• Dek Amplop Mata Uang Tumpukan Kartu: Pisahkan Kantong Tunai fisik dari Amplop Kartu di 20+ mata uang global dengan kesതേ/eekuivalen mata uang asal instan.
+• Dial Markup DCC Langsung: Menghadapi ATM atau terminal kartu yang meminta untuk menagih dalam mata uang asal Anda? Masukkan jumlah yang ditawarkan dan lihat persentase spread tersembunyi secara instan sehingga Anda tahu kapan harus mengetuk Bayar dalam Mata Uang Lokal.
+• Amortisasi Biaya Tetap & % ATM: Catat penarikan tunai dengan biaya tetap ATM dan persentase FX bank. FXPouch melipat biaya tersebut ke dalam kurs efektif kantong tunai Anda secara otomatis.
+• Override Booth Kustom & Kurs Jalan: Override perkiraan pasar-tengah dengan kurs penukaran-booth persis secara offline.
+• Runway Harian Sadar Zona Waktu: Lihat tunjangan mata uang lokal hari ini dan sisa hari runway di zona waktu tujuan Anda.
+• Superpower Native Android: Widget Beranda Glance untuk tunjangan lokal hari ini + Ubin Pengaturan Cepat (Catatan FX Cepat) + Pintasan Aplikasi.
+• Portabilitas CSV & JSON Gratis: Ekspor buku besar CSV yang aman untuk spreadsheet dan cadangan JSON portabel kapan saja.
+
+FXPOUCH PRO (PENINGKATAN OPSIONAL)
+• OCR Resi & Slip ATM Multilingual Gemini 2.5 Flash: Pindai resi kertas atau slip ATM melalui CameraX ke dalam bidang mata uang, pedagang, pajak/tip, dan biaya ATM terstruktur terlepas dari skrip atau bahasa.
+• Cadangan Cloud Multi-Perangkat: Masuk Google opsional dan sinkronisasi Cloud Firestore.
+• Laporan Audit PDF & Penggantian Biaya Bermerk: Ekspor laporan PDF item multi-halaman untuk perjalanan bisnis atau penagihan klien.
+• Analitik FX Historis Multi-Perjalanan: Lacak perkiraan markup DCC yang dihindari dan total kategori di setiap perjalanan.
+
+GARANSI PRIVASI & OFFLINE
+• Bekerja 100% offline di pesawat dan tanpa roaming seluler.
+• Nol iklan, nol pelacak perilaku, nol dinding pendaftaran wajib.

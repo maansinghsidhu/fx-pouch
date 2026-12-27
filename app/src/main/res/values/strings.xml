@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FXPouch</string>
+    <string name="tile_quick_fx_log">Quick FX Log</string>
+    <string name="widget_name">FXPouch Daily Allowance</string>
+    <string name="widget_description">Shows today\'s local-currency travel allowance and FX rate</string>
+    <string name="widget_empty_trip">No Active Trip</string>
+    <string name="widget_tap_to_start">Tap to create trip</string>
+    <string name="widget_daily_allowance_label">Today\'s Local Allowance</string>
+    <string name="shortcut_quick_log_short">Quick FX Log</string>
+    <string name="shortcut_quick_log_long">Log travel FX expense</string>
+    <string name="shortcut_dcc_short">DCC Check</string>
+    <string name="shortcut_dcc_long">Check hidden card FX markup</string>
+
+    <string name="tab_envelopes">Envelopes</string>
+    <string name="tab_dcc_rates">DCC &amp; Rates</string>
+    <string name="tab_insights">Insights</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="cd_open_pro_vault">Open FXPouch Pro</string>
+    <string name="cd_open_settings">Open Settings and Sync</string>
+    <string name="cd_quick_log_dial">Toggle Quick-Log Dial</string>
+    <string name="cd_cycle_envelope">Next currency envelope</string>
+    <string name="cd_edit_rate">Edit envelope FX rate</string>
+    <string name="cd_delete_expense">Delete expense entry</string>
+
+    <string name="dial_log_expense">Log Expense</string>
+    <string name="dial_atm_exchange">ATM / Cash Swap</string>
+    <string name="dial_scan_receipt">Scan Receipt (AI)</string>
+
+    <string name="empty_badge_offline" formatted="false">100% Offline Ready</string>
+    <string name="empty_hero_title">Your Multi-Currency Travel Folio</string>
+    <string name="empty_hero_subtitle">Track physical cash pouches vs card envelopes, amortize ATM fees, and expose hidden DCC card spreads with zero sign-up wall.</string>
+    <string name="action_create_first_trip">Create First Trip &amp; Envelope</string>
+    <string name="action_new_trip">New Trip</string>
+
+    <string name="metric_remaining_home">Remaining Home</string>
+    <string name="metric_daily_allowance">Today\'s Allowance</string>
+    <string name="metric_burn_rate">Daily Burn</string>
+    <string name="metric_runway_days">Runway</string>
+    <string name="metric_runway_days_value">%1$s days</string>
+
+    <string name="deck_section_title">Currency Envelope Deck</string>
+    <string name="action_add_envelope">Add Pouch</string>
+    <string name="empty_envelopes_title">No currency envelopes in this trip yet.</string>
+    <string name="kind_cash_stamp">CASH POUCH</string>
+    <string name="kind_card_stamp">CARD ENVELOPE</string>
+    <string name="kind_cash_label">Cash Pouch</string>
+    <string name="kind_card_label">Card Envelope</string>
+    <string name="envelope_home_equiv_format">%1$s  •  %2$s</string>
+    <string name="badge_effective_amortized_rate">Custom / ATM-Amortized Rate Active</string>
+    <string name="action_log_expense_from_envelope">Log Expense from Envelope</string>
+
+    <string name="slider_title">Tactile Split-Currency Preview</string>
+    <string name="action_use_split_amount">Apply to Quick Log</string>
+
+    <string name="ledger_section_title">Trip FX Ledger</string>
+    <string name="empty_ledger_message">No expenses logged yet. Tap the Quick-Log Dial or an envelope to record your first spend.</string>
+    <string name="ledger_amortized_fee_note">Includes %1$s amortized ATM/booth spread</string>
+
+    <string name="dcc_screen_title">DCC &amp; ATM Spread Dial</string>
+    <string name="action_dcc_sample_trap">Airport Trap</string>
+    <string name="dcc_dial_markup_caption">vs Mid-Market Rate</string>
+    <string name="dcc_verdict_pay_local">PAY IN %1$s (LOCAL CURRENCY)</string>
+    <string name="dcc_verdict_fair">FAIR RATE — SAFE TO PAY</string>
+    <string name="dcc_loss_savings_format">Avoid %1$s hidden DCC markup by paying %2$s</string>
+    <string name="dcc_fair_detail_format">True mid-market value: %1$s</string>
+    <string name="dcc_true_mid_label">True Mid-Market</string>
+    <string name="dcc_bank_fee_total_label">With Card FX Fee</string>
+    <string name="dcc_inputs_title">Terminal / ATM Offer Comparison</string>
+    <string name="label_dcc_local_bill">Local Bill (%1$s)</string>
+    <string name="label_dcc_mid_rate">Mid-Market Rate</string>
+    <string name="label_dcc_offered_home">Offered (%1$s)</string>
+    <string name="label_dcc_card_fee_pct" formatted="false">Card FX Fee %</string>
+    <string name="rates_envelope_card_title">Envelope Rate: %1$s</string>
+    <string name="rates_envelope_detail">Mid: %1$s\nEffective: %2$s</string>
+    <string name="action_override_booth_rate">Booth Override</string>
+    <string name="action_atm_fee_calc">ATM Fee Swap</string>
+
+    <string name="insights_title">Insights &amp; Audit Exports</string>
+    <string name="insights_category_title">Spending by Category</string>
+    <string name="insights_no_expenses">Log expenses in the active trip to view category and FX spread telemetry.</string>
+    <string name="insights_multi_trip_title">Multi-Trip FX Portfolio</string>
+    <string name="insights_multi_trip_summary">%1$d trips  •  %2$d entries  •  Est. DCC avoided: %3$s</string>
+    <string name="export_section_title">Ledger Exports &amp; Backups</string>
+    <string name="action_export_csv">Export CSV Ledger (Free)</string>
+    <string name="action_export_pdf_pro">Export Branded PDF Audit Report</string>
+    <string name="action_export_pdf_locked">PDF Reimbursement Report (Pro)</string>
+    <string name="action_export_json">Backup JSON</string>
+    <string name="action_import_json">Restore JSON</string>
+
+    <string name="sheet_create_trip_title">New Multi-Currency Trip</string>
+    <string name="label_trip_name">Trip Name</string>
+    <string name="label_home_currency">Home Currency</string>
+    <string name="label_local_currency">Primary Local Currency</string>
+    <string name="label_envelope_kind">Initial Envelope Type</string>
+    <string name="label_initial_local_budget">Initial Budget (%1$s)</string>
+    <string name="label_trip_days">Days</string>
+    <string name="action_save_trip">Create Trip</string>
+
+    <string name="sheet_create_envelope_title">Add Currency Envelope</string>
+    <string name="label_envelope_name">Envelope Label</string>
+    <string name="action_save_envelope">Save Envelope</string>
+
+    <string name="sheet_quick_expense_title">Quick FX Expense</string>
+    <string name="label_expense_amount_local">Amount (%1$s)</string>
+    <string name="expense_home_preview">Home cost: %1$s (@ %2$s)</string>
+    <string name="label_expense_merchant">Merchant or Description</string>
+    <string name="label_expense_note">Optional Note</string>
+    <string name="action_save_expense">Record Expense</string>
+
+    <string name="sheet_atm_title">ATM Withdrawal &amp; Fee Amortization</string>
+    <string name="label_atm_target_cash">Target Cash Pouch</string>
+    <string name="label_atm_withdrawn">Withdrawn (%1$s)</string>
+    <string name="label_atm_bank_rate">Bank Rate</string>
+    <string name="label_atm_flat_fee">Flat Fee (%1$s)</string>
+    <string name="label_atm_pct_fee" formatted="false">FX Markup %</string>
+    <string name="atm_amortized_preview">Effective rate: %1$s (Total %2$s)</string>
+    <string name="action_apply_atm_swap">Apply ATM Withdrawal</string>
+
+    <string name="sheet_rate_override_title">FX Rate &amp; Booth Override (%1$s)</string>
+    <string name="label_mid_market_pair">Mid-Market (1 %1$s = ? %2$s)</string>
+    <string name="label_custom_booth_override">Custom Street/Booth Override (optional)</string>
+    <string name="action_save_rates">Save Rates</string>
+
+    <string name="scanner_sheet_title">Gemini Receipt &amp; Slip Scanner</string>
+    <string name="scanner_sheet_subtitle">Extract currency, merchant, tax/tip, and ATM fees from any foreign receipt or slip.</string>
+    <string name="scanner_pro_gate_body">Multilingual CameraX receipt and ATM slip extraction powered by Gemini 2.5 Flash is included in FXPouch Pro.</string>
+    <string name="action_unlock_pro">Unlock FXPouch Pro</string>
+    <string name="action_enable_camera">Enable Camera Preview</string>
+    <string name="action_capture_receipt">Capture &amp; Scan Receipt</string>
+    <string name="label_receipt_slip_text">Receipt or ATM Slip Text (Offline / Test)</string>
+    <string name="action_extract_with_gemini">Extract Structured Fields</string>
+    <string name="action_apply_receipt_to_log">Use in Quick Expense Log</string>
+
+    <string name="paywall_title">FXPouch Pro</string>
+    <string name="paywall_subtitle">Unlock Gemini 2.5 Flash receipt OCR, encrypted multi-device Firebase sync, branded PDF audit reports, and multi-trip analytics.</string>
+    <string name="plan_yearly_title">Annual Pass (Best Value)</string>
+    <string name="plan_yearly_badge" formatted="false">Save 48% vs monthly</string>
+    <string name="plan_monthly_title">Monthly Pass</string>
+    <string name="plan_monthly_sub">Flexible trip-by-trip coverage</string>
+    <string name="plan_lifetime_title">Lifetime Passport</string>
+    <string name="plan_lifetime_sub">One-time unlock, zero renewals</string>
+    <string name="action_restore_purchases">Restore Play Purchases</string>
+    <string name="label_debug_pro_preview">Pro Preview Mode (Offline Test)</string>
+    <string name="subtitle_debug_pro_preview">Preview Pro OCR, PDF reports, and cloud sync UI locally</string>
+
+    <string name="settings_title">Settings &amp; Cloud Vault</string>
+    <string name="settings_theme_label">Appearance</string>
+    <string name="settings_dynamic_color">Material You Dynamic Color</string>
+    <string name="settings_cloud_sync_title">Multi-Device Cloud Backup</string>
+    <string name="settings_cloud_sync_optional_desc" formatted="false">100% optional. Core FX envelopes and DCC tools stay offline-first with zero forced sign-in.</string>
+    <string name="settings_signed_in_as">Signed in as %1$s</string>
+    <string name="action_google_signin">Sign in with Google</string>
+    <string name="action_sync_now">Sync Ledger Now</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="action_privacy_policy">Privacy Policy</string>
+
+    <string name="msg_csv_exported">CSV ledger exported.</string>
+    <string name="msg_json_exported">JSON backup exported.</string>
+    <string name="msg_import_unreadable">Could not read selected backup file.</string>
+    <string name="msg_import_too_large">Backup file exceeds 2 MB safety limit.</string>
+    <string name="msg_pdf_ready">Branded PDF audit report ready.</string>
+</resources>

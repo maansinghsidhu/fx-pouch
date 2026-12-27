@@ -1,0 +1,22 @@
+FXPouch est l'application de budget de voyage et grand livre de change hors ligne conçue pour les voyageurs internationaux souhaitant une clarté totale sur les enveloppes d'espèces, les cartes, les frais de distributeur (DAB) et les marges cachées de Conversion Dynamique de Devise (DCC).
+
+Contrairement aux applications qui limitent votre premier voyage ou facturent l'export CSV, FXPouch propose des voyages hors ligne illimités, des enveloppes multidevises et une portabilité complète des données CSV/JSON gratuitement, sans publicité ni connexion obligatoire.
+
+FONCTIONNALITÉS GRATUITES DE PREMIER PLAN
+• Jeu d'Enveloppes de Devises : Séparez les espèces physiques des cartes dans plus de 20 devises avec équivalences instantanées en origine.
+• Cadran DCC en Direct : Un distributeur ou terminal facture dans votre devise ? Entrez le montant offert et visualisez instantanément la marge cachée pour savoir quand payer en devise locale.
+• Amortissement des Frais DAB : Enregistrez les retraits avec frais fixes et taux bancaires. FXPouch intègre ces frais dans votre taux effectif réel automatiquement.
+• Saisie Personnalisée de Change : Remplacez les estimations interbancaires par les taux exacts des bureaux de change locaux hors ligne.
+• Autonomie Quotidienne en Fuseau Horaire : Consultez votre allocation locale quotidienne et les jours restants dans votre fuseau de destination.
+• Superpouvoirs Android Natifs : Widget d'écran d'accueil pour l'allocation quotidienne + Vignette de Paramètres Rapides (Journal FX) + Raccourcis d'application.
+• Portabilité CSV et JSON : Exportez des grands livres CSV compatibles tableur et des sauvegardes JSON à tout moment.
+
+FXPOUCH PRO (MISE À NIVEAU OPTIONNELLE)
+• OCR Multilingue de Reçus avec Gemini 2.5 Flash : Scannez des tickets papier ou reçus DAB via CameraX pour extraire devise, commerçant, taxes et frais structurés.
+• Sauvegarde Cloud Multi-Appareil : Connexion Google optionnelle et synchronisation Cloud Firestore chiffrée.
+• Rapports d'Audit et Remboursement en PDF : Générez des rapports PDF détaillés par page pour voyages d'affaires ou facturation client.
+• Analyses Historiques Multi-Voyage : Suivez les marges DCC évitées et les totaux par catégorie pour chaque aventure.
+
+GARANTIE DE CONFIDENTIALITÉ ET HORS LIGNE
+• Fonctionne à 100 % hors ligne en avion et sans itinérance mobile.
+• Zéro publicité, zéro traqueur comportemental, zéro barrière d'inscription forcée.
