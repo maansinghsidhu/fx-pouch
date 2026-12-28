@@ -1,0 +1,38 @@
+appId: com.northfield.fxpouch
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "tab_dcc"
+- tapOn:
+    id: "tab_dcc"
+- assertVisible:
+    id: "card_dcc_dial"
+- assertVisible:
+    id: "canvas_dcc_dial"
+- assertVisible:
+    id: "btn_dcc_sample_trap"
+- tapOn:
+    id: "btn_dcc_sample_trap"
+- assertVisible:
+    id: "text_dcc_markup_pct"
+- assertVisible:
+    id: "text_dcc_verdict"
+- takeScreenshot: "03-dcc-trap-exposed"
+- tapOn:
+    id: "btn_header_pro"
+- assertVisible:
+    id: "btn_buy_yearly"
+- scrollUntilVisible:
+    element:
+      id: "switch_debug_pro_paywall"
+    direction: DOWN
+- tapOn:
+    id: "switch_debug_pro_paywall"
+- takeScreenshot: "03-pro-paywall"
+- pressKey: back
+- tapOn:
+    id: "tab_insights"
+- assertVisible:
+    id: "btn_export_pdf"
+- takeScreenshot: "03-pro-insights-unlocked"

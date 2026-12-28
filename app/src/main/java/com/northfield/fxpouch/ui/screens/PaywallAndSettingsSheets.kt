@@ -33,6 +33,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -66,7 +67,8 @@ fun PaywallSheet(
     val activity = context as? Activity
     val prices = uiState.billingState.formattedPrices
 
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -137,11 +139,13 @@ fun PaywallSheet(
                 Text(text = stringResource(R.string.action_restore_purchases))
             }
 
-            DebugProPreviewToggleRow(
-                checked = uiState.preferences.debugProOverride,
-                testTag = "switch_debug_pro_paywall",
-                onCheckedChange = onToggleDebugPro,
-            )
+            if (BuildConfig.DEBUG) {
+                DebugProPreviewToggleRow(
+                    checked = uiState.preferences.debugProOverride,
+                    testTag = "switch_debug_pro_paywall",
+                    onCheckedChange = onToggleDebugPro,
+                )
+            }
             Spacer(Modifier.height(10.dp))
         }
     }
@@ -185,14 +189,22 @@ private fun PlanOptionCard(
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = if (highlighted) {
+                        MaterialTheme.colorScheme.onPrimaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
                 )
             }
             Text(
                 text = price,
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary,
+                color = if (highlighted) {
+                    MaterialTheme.colorScheme.onPrimaryContainer
+                } else {
+                    MaterialTheme.colorScheme.primary
+                },
             )
         }
     }
@@ -252,7 +264,8 @@ fun SettingsSyncSheet(
     val context = LocalContext.current
     val activity = context as? Activity
 
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -283,7 +296,13 @@ fun SettingsSyncSheet(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(text = stringResource(R.string.settings_dynamic_color), style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    text = stringResource(R.string.settings_dynamic_color),
+                    style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(end = 12.dp),
+                )
                 Switch(
                     checked = uiState.preferences.useDynamicColor,
                     onCheckedChange = onDynamicColorChange,
@@ -291,11 +310,13 @@ fun SettingsSyncSheet(
                 )
             }
 
-            DebugProPreviewToggleRow(
-                checked = uiState.preferences.debugProOverride,
-                testTag = "switch_debug_pro_settings",
-                onCheckedChange = onDebugProChange,
-            )
+            if (BuildConfig.DEBUG) {
+                DebugProPreviewToggleRow(
+                    checked = uiState.preferences.debugProOverride,
+                    testTag = "switch_debug_pro_settings",
+                    onCheckedChange = onDebugProChange,
+                )
+            }
 
             CloudBackupSection(
                 uiState = uiState,

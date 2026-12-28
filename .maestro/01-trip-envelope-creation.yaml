@@ -1,0 +1,36 @@
+appId: com.northfield.fxpouch
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "card_empty_onboarding"
+- tapOn:
+    id: "btn_empty_create_trip"
+- assertVisible:
+    id: "input_trip_name"
+- scrollUntilVisible:
+    element:
+      id: "btn_save_trip"
+    direction: DOWN
+- tapOn:
+    id: "btn_save_trip"
+- assertVisible:
+    id: "card_runway_telemetry"
+- assertVisible:
+    id: "card_active_envelope"
+- assertVisible:
+    id: "text_active_envelope_balance"
+- takeScreenshot: "01-trip-created"
+- tapOn:
+    id: "btn_add_envelope"
+- assertVisible:
+    id: "input_env_label"
+- scrollUntilVisible:
+    element:
+      id: "btn_save_envelope"
+    direction: DOWN
+- tapOn:
+    id: "btn_save_envelope"
+- assertVisible:
+    id: "card_active_envelope"
+- takeScreenshot: "01-envelope-stacked"

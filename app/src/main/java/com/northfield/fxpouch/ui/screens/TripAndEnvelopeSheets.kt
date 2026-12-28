@@ -27,7 +27,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
@@ -61,12 +61,12 @@ fun CreateTripSheet(
         durationDays: Int,
     ) -> Unit,
 ) {
-    var tripName by remember { mutableStateOf("Tokyo Autumn") }
-    var homeCurrency by remember { mutableStateOf("USD") }
-    var localCurrency by remember { mutableStateOf("JPY") }
-    var budgetText by remember { mutableStateOf("80000") }
-    var daysText by remember { mutableStateOf("7") }
-    var kind by remember { mutableStateOf(EnvelopeKind.CASH) }
+    var tripName by rememberSaveable { mutableStateOf("Tokyo Autumn") }
+    var homeCurrency by rememberSaveable { mutableStateOf("USD") }
+    var localCurrency by rememberSaveable { mutableStateOf("JPY") }
+    var budgetText by rememberSaveable { mutableStateOf("80000") }
+    var daysText by rememberSaveable { mutableStateOf("7") }
+    var kind by rememberSaveable { mutableStateOf(EnvelopeKind.CASH) }
 
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
@@ -212,11 +212,11 @@ fun CreateEnvelopeSheet(
         midRate: Double,
     ) -> Unit,
 ) {
-    var currencyCode by remember { mutableStateOf("EUR") }
-    var kind by remember { mutableStateOf(EnvelopeKind.CARD) }
-    var label by remember { mutableStateOf("Travel Card") }
-    var amountText by remember { mutableStateOf("1000") }
-    var rateText by remember {
+    var currencyCode by rememberSaveable { mutableStateOf("EUR") }
+    var kind by rememberSaveable { mutableStateOf(EnvelopeKind.CARD) }
+    var label by rememberSaveable { mutableStateOf("Travel Card") }
+    var amountText by rememberSaveable { mutableStateOf("1000") }
+    var rateText by rememberSaveable {
         mutableStateOf("%.4f".format(CurrencyCatalog.estimateRate(homeCurrency, "EUR")))
     }
 
@@ -340,12 +340,12 @@ fun QuickExpenseSheet(
     ) -> Unit,
 ) {
     if (envelopes.isEmpty()) return
-    var selectedEnvId by remember { mutableStateOf(initialEnvelopeId ?: envelopes.first().id) }
+    var selectedEnvId by rememberSaveable { mutableStateOf(initialEnvelopeId ?: envelopes.first().id) }
     val selectedEnv = envelopes.firstOrNull { it.id == selectedEnvId } ?: envelopes.first()
-    var merchant by remember { mutableStateOf(prefillMerchant) }
-    var amountText by remember { mutableStateOf(prefillAmount) }
-    var category by remember { mutableStateOf(prefillCategory) }
-    var note by remember { mutableStateOf("") }
+    var merchant by rememberSaveable { mutableStateOf(prefillMerchant) }
+    var amountText by rememberSaveable { mutableStateOf(prefillAmount) }
+    var category by rememberSaveable { mutableStateOf(prefillCategory) }
+    var note by rememberSaveable { mutableStateOf("") }
 
     val parsedLocal = amountText.toDoubleOrNull() ?: 0.0
     val homePreview = FxLedgerEngine.localToHome(parsedLocal, selectedEnv.effectiveLocalPerHome)
@@ -471,14 +471,14 @@ fun AtmExchangeSheet(
     val cardEnvelopes = envelopes.filter { it.kind == EnvelopeKind.CARD }
     if (cashEnvelopes.isEmpty()) return
 
-    var targetCashId by remember { mutableStateOf(cashEnvelopes.first().id) }
-    var sourceCardId by remember { mutableStateOf<String?>(cardEnvelopes.firstOrNull()?.id) }
+    var targetCashId by rememberSaveable { mutableStateOf(cashEnvelopes.first().id) }
+    var sourceCardId by rememberSaveable { mutableStateOf<String?>(cardEnvelopes.firstOrNull()?.id) }
     val targetEnv = cashEnvelopes.firstOrNull { it.id == targetCashId } ?: cashEnvelopes.first()
 
-    var withdrawnText by remember { mutableStateOf("20000") }
-    var bankRateText by remember { mutableStateOf("%.2f".format(targetEnv.midMarketLocalPerHome)) }
-    var flatFeeText by remember { mutableStateOf("5.00") }
-    var pctFeeText by remember { mutableStateOf("2.0") }
+    var withdrawnText by rememberSaveable { mutableStateOf("20000") }
+    var bankRateText by rememberSaveable { mutableStateOf("%.2f".format(targetEnv.midMarketLocalPerHome)) }
+    var flatFeeText by rememberSaveable { mutableStateOf("5.00") }
+    var pctFeeText by rememberSaveable { mutableStateOf("2.0") }
 
     val (effectiveRate, totalHome) = FxLedgerEngine.computeAtmAmortizedRate(
         withdrawnLocal = withdrawnText.toDoubleOrNull() ?: 1.0,
@@ -613,8 +613,8 @@ fun RateOverrideSheet(
     onDismiss: () -> Unit,
     onSave: (midMarketRate: Double, customBoothRate: Double?) -> Unit,
 ) {
-    var midText by remember { mutableStateOf("%.4f".format(envelope.midMarketLocalPerHome)) }
-    var boothText by remember {
+    var midText by rememberSaveable { mutableStateOf("%.4f".format(envelope.midMarketLocalPerHome)) }
+    var boothText by rememberSaveable {
         mutableStateOf(envelope.customRateOverride?.let { "%.4f".format(it) }.orEmpty())
     }
 
@@ -624,6 +624,7 @@ fun RateOverrideSheet(
             modifier = Modifier
                 .fillMaxWidth()
                 .semantics { testTagsAsResourceId = true }
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp, vertical = 8.dp)
                 .navigationBarsPadding()
                 .imePadding(),
